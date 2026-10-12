@@ -1,19 +1,5 @@
-/* Colores de marca Dataging: turquesa #22b8bb y verde #8bd841 */
-:root,
-[data-md-color-scheme="default"] {
-  --md-primary-fg-color: #22b8bb;
-  --md-primary-fg-color--light: #7ad4d6;
-  --md-primary-fg-color--dark: #1a8f91;
-  --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: #6fb52c;
-}
-
-[data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #1a8f91;
-  --md-primary-fg-color--light: #22b8bb;
-  --md-primary-fg-color--dark: #136b6d;
-  --md-accent-fg-color: #8bd841;
-}
+/* Los colores y la tipografía vienen de assets/brand/dataging.css (dataging-brand).
+   Aquí solo van los componentes propios de este curso. */
 
 /* Recuadros "Pruébalo", "Idea clave", "Cuidado"... (citas de Markdown) */
 .md-typeset blockquote {
@@ -43,11 +29,4 @@
   background: #ffffff;
   padding: 0.5rem;
   border-radius: 0.3rem;
-}
-
-/* Icono de la cabecera sobre fondo blanco para que se vea sobre el turquesa */
-.md-header__button.md-logo img {
-  background: #ffffff;
-  border-radius: 0.25rem;
-  padding: 0.1rem;
 }

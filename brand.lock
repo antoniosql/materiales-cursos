@@ -1,0 +1,18 @@
+{
+  "dataging-brand": "1.0.1",
+  "git": "v1.0.0-dirty",
+  "copiado": "2026-10-12",
+  "cursos": [
+    "Intro-Python",
+    "rag-copilot-studio",
+    "seminario-fabric"
+  ],
+  "ficheros": [
+    "dataging-isotype-color.svg",
+    "dataging-isotype-mono-white.svg",
+    "dataging-logo-full-color.svg",
+    "dataging-logo-full-negative.svg",
+    "dataging.css",
+    "favicon.svg"
+  ]
+}

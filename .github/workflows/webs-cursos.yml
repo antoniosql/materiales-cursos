@@ -64,7 +64,7 @@ jobs:
             echo '<!doctype html><html lang="es"><head><meta charset="utf-8">'
             echo '<meta name="viewport" content="width=device-width, initial-scale=1">'
             echo '<title>Materiales de cursos · Dataging</title>'
-            echo '<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#1f2933;background:#fff}a{color:#1a8f91}li{margin:.5rem 0}</style>'
+            echo '<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#0B1111;background:#fff}a{color:#05787A}li{margin:.5rem 0}</style>'
             echo '</head><body>'
             echo '<img src="logo-dataging.png" alt="Dataging" width="220">'
             echo '<h1>Materiales de cursos</h1>'

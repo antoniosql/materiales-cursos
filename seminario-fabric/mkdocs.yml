@@ -3,6 +3,26 @@ site_url: ""
 theme:
   name: material
   language: es
+  font:
+    text: Poppins
+    code: JetBrains Mono
+  logo: assets/brand/dataging-isotype-mono-white.svg
+  favicon: assets/brand/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
   features:
     - navigation.expand
     - navigation.sections
@@ -18,3 +38,5 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.details
 docs_dir: docs
+extra_css:
+  - assets/brand/dataging.css

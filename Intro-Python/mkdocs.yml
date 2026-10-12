@@ -9,8 +9,11 @@ docs_dir: docs
 theme:
   name: material
   language: es
-  logo: assets/icono-dataging.png
-  favicon: assets/icono-dataging.png
+  font:
+    text: Poppins
+    code: JetBrains Mono
+  logo: assets/brand/dataging-isotype-mono-white.svg
+  favicon: assets/brand/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -36,6 +39,7 @@ theme:
     - content.code.copy
 
 extra_css:
+  - assets/brand/dataging.css
   - assets/dataging.css
 
 markdown_extensions:
