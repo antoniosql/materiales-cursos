@@ -23,7 +23,8 @@ Un agente capaz de:
 1. Responder preguntas internas con **citaciones** desde conocimiento controlado.
 2. Consultar datos en Dataverse mediante **Tools** y devolver métricas con supuestos claros.
 3. Integrar “métrica + definición/política” en respuestas mixtas.
-4. Pasar una evaluación básica con test sets y aplicar controles mínimos de seguridad.
+4. Recordar lo que pasó con cada cliente en una **memoria episódica** que escribe el propio agente, con el glosario de negocio en sus instrucciones.
+5. Pasar una evaluación básica con test sets y aplicar controles mínimos de seguridad.
 
 ## Índice de laboratorios
 
@@ -38,6 +39,9 @@ Un agente capaz de:
 
 - [LAB 5 — Arquitectura híbrida: Tools (Dataverse) + RAG (documentos)](LAB5_Arquitectura_Hibrida_Tools_y_RAG.md)  
   Añadir Tools de Dataverse (solo lectura), crear topic métrico y responder preguntas con datos + definiciones.
+
+- [LAB 5b — Cuatro piezas: RAG, memoria, glosario y datos vivos](LAB5b_Memoria_Glosario_y_Datos_Vivos.md)  
+  Ver fallar "RAG como memoria", crear una tabla de memoria episódica con herramientas de leer y añadir, y mover el glosario a las instrucciones.
 
 - [LAB 6 — Evaluación, seguridad y gobierno del asistente](LAB6_Evaluacion_Seguridad_y_Gobierno.md)  
   Ejecutar evaluaciones con test sets, diagnosticar fallos y aplicar acciones correctivas.
@@ -169,6 +173,16 @@ Referencia rápida para:
 
 ---
 
+## 08_Test_Memoria
+
+- **FS-KB-11_Transcripciones_Atencion_NO_PROD.docx**  
+  Estado: **NO_PROD** (solo formación).  
+  Conversaciones de atención exportadas como texto, sin fecha y con un compromiso que luego se anuló.  
+  Sirve para ver fallar el antipatrón "RAG como memoria".  
+  ⚠ Debe retirarse al terminar el paso 1 del LAB 5b.
+
+---
+
 # 2️⃣ Recomendación de carga por laboratorio
 
 ---
@@ -212,12 +226,21 @@ Se preparan tablas y CSV.
 
 ---
 
+## LAB 5b (Memoria, glosario y datos vivos)
+
+- Subir temporalmente **FS-KB-11** para ver fallar "RAG como memoria" y retirarlo después.
+- Mantener FS-KB-01, FS-KB-03 y FS-KB-07 para comprobar que la política y la fuente oficial del glosario se siguen citando.
+- Datos: importar `FS_InteraccionesCliente.csv` como tabla de memoria episódica.
+
+---
+
 ## LAB 6 (Evaluación y gobierno)
 
 Preparar "modo producción":
 
 - Retirar FS-KB-02
 - Retirar FS-KB-10
+- Retirar FS-KB-11 (si sigue cargado)
 - Dejar solo documentos **VIGENTES**
 
 ---

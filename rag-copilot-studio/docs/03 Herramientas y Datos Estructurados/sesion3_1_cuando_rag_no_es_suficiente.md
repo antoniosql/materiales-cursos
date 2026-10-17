@@ -180,6 +180,7 @@ Y después:
 - Si busca **estado actual** → Tool / Data.
 - Si busca **operar** → Tool.
 - Si busca **consulta precisa** sobre registros → Data.
+- Si busca **lo que pasó o se acordó** con un cliente concreto → memoria episódica (ver [1.4 Memoria y RAG](<../01 Fundamentos RAG/sesion1_4_memoria_y_rag.md>)).
 
 ---
 

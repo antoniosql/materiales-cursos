@@ -1,0 +1,18 @@
+InteractionID,InteractionDate,CustomerID,Channel,Topic,RelatedID,Summary,Commitment,Status,DueDate,Supersedes,RecordedBy
+I0001,2026-01-02,C0045,Tienda,Devolución,R000009,Devuelve 2 jardineras porque no encajan en su terraza. Se tramita devolución voluntaria en BCN01.,Reembolso a tarjeta en 5 días hábiles,Pendiente,2026-01-09,,EMP-BCN-014
+I0002,2026-01-08,C0045,Teléfono,Devolución,R000009,Llama porque no ve el reembolso de las jardineras. Se comprueba que se emitió el 2026-01-07.,,Cumplido,,I0001,EMP-ATC-003
+I0003,2026-01-09,C0018,Tienda,Devolución,R000057,Mesa con defecto en una pata. Se acepta devolución por defecto en BCN01.,Reembolso a tarjeta en 5 días hábiles,Pendiente,2026-01-16,,EMP-BCN-014
+I0004,2026-01-14,C0012,Chat,Entrega,R000050,El textil llegó dañado en el transporte. Se registra la incidencia dentro del plazo de 72 horas.,Recogida del artículo dañado el 2026-01-17 y reembolso tras inspección,Pendiente,2026-01-17,,AGENTE-FS
+I0005,2026-01-15,C0030,Tienda,Devolución,R000089,Sofá con piezas faltantes (VLC01). Se ofrece enviar las piezas en lugar de la devolución y el cliente acepta.,Envío de las piezas en 10 días,Pendiente,2026-01-25,,EMP-VLC-002
+I0006,2026-01-16,C0018,Email,Devolución,R000057,Finanzas confirma el reembolso de la mesa.,,Cumplido,,I0003,EMP-ATC-007
+I0007,2026-01-19,C0012,Chat,Entrega,R000050,Artículo recogido e inspeccionado. Reembolso emitido.,,Cumplido,,I0004,AGENTE-FS
+I0008,2026-01-26,C0030,Teléfono,Devolución,R000089,Las piezas no han llegado. El cliente pide la devolución completa del sofá y se acepta.,Recogida del sofá el 2026-02-02 y reembolso tras la recogida,Pendiente,2026-02-02,I0005,EMP-ATC-003
+I0009,2026-02-03,C0030,Teléfono,Devolución,R000089,Sofá recogido el 2026-02-02. Reembolso emitido.,,Cumplido,,I0008,EMP-ATC-003
+I0010,2026-02-04,C0007,Tienda,Devolución,R000172,Sofá con piezas faltantes (BCN01). Pago mixto: se reembolsa primero a tarjeta y el resto en efectivo.,,Cumplido,,,EMP-BCN-014
+I0011,2026-02-05,C0018,Teléfono,Devolución,,"Quiere devolver por cambio de opinión un sofá ya montado. Se le indica que, como cliente Oro, puede usar la excepción de devolución del semestre.",Aplicar la excepción de devolución Oro al sofá montado,Pendiente,2026-02-12,,EMP-ATC-007
+I0012,2026-02-10,C0012,Chat,Fidelización,,Cliente Platino pregunta por la excepción de devolución. Se le confirma que dispone de una por semestre.,Aplicar la excepción de devolución en su próxima devolución voluntaria,Pendiente,2026-06-30,,AGENTE-FS
+I0013,2026-02-12,C0018,Email,Devolución,,Operaciones no valida la devolución voluntaria del sofá montado porque presenta uso visible; la excepción no se aplica. Se ofrece una compensación.,"Cupón del 10 % en la próxima compra, válido hasta 2026-03-31",Pendiente,2026-03-31,I0011,EMP-ATC-007
+I0014,2026-02-13,C0045,Tienda,Devolución,R000213,Jardinera con defecto. Se acepta devolución por defecto en BCN01.,Reembolso a tarjeta en 5 días hábiles,Pendiente,2026-02-20,,EMP-BCN-014
+I0015,2026-02-16,C0030,Tienda,Devolución,R000226,Mesa con error de preparación en MAD01. Se acuerda cambiarla por el modelo correcto.,Entrega de la mesa correcta el 2026-02-23,Pendiente,2026-02-23,,EMP-MAD-005
+I0016,2026-02-17,C0018,Tienda,Devolución,R000233,El sofá presenta un defecto en la estructura. Se abre devolución por defecto en VLC01 (no es devolución voluntaria). El cupón del 10 % sigue vigente.,Recogida a domicilio el 2026-02-24 en franja de tarde,Pendiente,2026-02-24,,EMP-VLC-002
+I0017,2026-02-18,C0045,Teléfono,Entrega,,Pregunta por la entrega de un pedido nuevo. Indica que prefiere entregas y recogidas por la tarde.,Programar sus entregas en franja de tarde,Cumplido,,,AGENTE-FS

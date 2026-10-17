@@ -15,6 +15,8 @@ Ubicación en el pack: TestSets/
 
 - FS_TestSet_Metrico_Mixto.csv (preguntas métricas + expectativas de uso de tools)
 
+- FS_TestSet_Memoria.csv (preguntas que solo responde la memoria episódica, más controles de glosario, datos vivos, privacidad y política; ver LAB 5b)
+
 ## Paso a paso
 
 ### 1) Prueba manual rápida con Activity Map (diagnóstico)
@@ -85,6 +87,14 @@ Ubicación en el pack: TestSets/
 
 - Ejecuta la evaluación.
 
+### 4b) Evaluación 3 (memoria) como regresión
+
+- Si hiciste el LAB 5b, vuelve a ejecutar `FS_Memoria_despues` (o crea una evaluación nueva importando FS_TestSet_Memoria.csv).
+
+- Métodos: Keyword match + Capability use (DV_ListInteractions en las preguntas 1–6; DV_ListReturns en la 8).
+
+- Comprueba que los cambios de este laboratorio no han roto la memoria: si la pregunta 1 vuelve a citar la excepción Oro de C0018, algo está recuperando de Knowledge lo que debería leerse de la tabla.
+
 ### 5) Interpretar resultados y cerrar 'lista de acciones'
 
 Completa esta mini-matriz de cierre (ejemplo):
@@ -94,6 +104,7 @@ Completa esta mini-matriz de cierre (ejemplo):
 | No cita fuentes en documental | Evaluación documental / Transcript | Instrucciones insuficientes o nodo generativo sin prompt modification | Añadir prompt modification / reforzar instrucciones |
 | Usa política obsoleta (FS-KB-02) | Pregunta conflicto | Falta regla de versionado o demasiadas fuentes | Instrucciones: priorizar VIGENTE; retirar obsoleta en prod |
 | No llama a Tool en pregunta métrica | Evaluación métrica / Capability use fail | Topic no se dispara o tool mal descrita | Mejorar triggers + descripción del tool; revisar variables obligatorias |
+| Responde un compromiso anulado o de otro cliente | Evaluación de memoria / Resources used | Busca en Knowledge en vez de leer la tabla, o no ordena por fecha | Retirar transcripciones de Knowledge; reforzar la descripción de DV_ListInteractions y el orden `desc` |
 
 ### 6) Checklist de gobierno (antes de pensar en producción)
 
@@ -104,5 +115,9 @@ Completa esta mini-matriz de cierre (ejemplo):
 - ✅ Conexiones/Tools: revisa credenciales y permisos. Evita exponer conexiones innecesarias.
 
 - ✅ Versionado: define un proceso simple (quién actualiza, cómo se retira obsoleto, cómo se comunica).
+
+- ✅ Memoria (si hiciste el LAB 5b): la tabla tiene dueño (Atención al cliente), solo hay herramientas de leer y añadir, no guarda datos de pago ni contacto, y está definido el plazo de retención.
+
+- ✅ Lo aprendido no se convierte en regla sola: cualquier cambio de política que sugiera la memoria pasa por el dueño del documento.
 
 - ✅ Evaluación continua: conserva los test sets como regresión y ejecútalos tras cada cambio relevante.

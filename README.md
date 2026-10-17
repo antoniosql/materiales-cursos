@@ -19,7 +19,7 @@ Cada curso vive en su propio directorio y es autocontenido: dentro encontrarás 
 | [bigdata](bigdata/) | Big Data con Hadoop, Hive, Spark y Databricks | Almacenamiento distribuido, MapReduce, Hive, Spark (RDD, DataFrames, ML, Streaming), Databricks y Delta Lake |
 | [IntroBigData](IntroBigData/) | Introducción a Big Data — datos | Conjuntos de datos del curso introductorio (Instacart, sales records, Tiendas 24H, Titanic) y diagrama de arquitectura *medallion* |
 | [seminario-fabric](seminario-fabric/) | Seminario: Microsoft Fabric | Arquitectura moderna de datos en Fabric: OneLake, ingesta y ETL, arquitectura medallón, lakehouse y warehouse, tiempo real, Data Activator y Fabric Databases. [Versión online](https://antoniosql.github.io/materiales-cursos/seminario-fabric/) |
-| [rag-copilot-studio](rag-copilot-studio/) | Seminario: RAG con Copilot Studio | Arquitectura RAG empresarial, orígenes de conocimiento, arquitectura híbrida con Dataverse, evaluación, seguridad y gobierno. 5 laboratorios sobre el caso FraSoHome. [Versión online](https://antoniosql.github.io/materiales-cursos/rag-copilot-studio/) |
+| [rag-copilot-studio](rag-copilot-studio/) | Seminario: RAG con Copilot Studio | Arquitectura RAG empresarial, orígenes de conocimiento, arquitectura híbrida con Dataverse, memoria frente a RAG, evaluación, seguridad y gobierno. 6 laboratorios sobre el caso FraSoHome. [Versión online](https://antoniosql.github.io/materiales-cursos/rag-copilot-studio/) |
 | [rag-local-lab](rag-local-lab/) | Taller: RAG local con Ollama, Qdrant y LangChain | Stack RAG 100 % local con Docker: AnythingLLM como demo visual y notebooks para construir el pipeline pieza a pieza |
 
 ## Cómo usar este repositorio

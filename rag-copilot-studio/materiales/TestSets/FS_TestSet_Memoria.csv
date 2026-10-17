@@ -1,0 +1,11 @@
+Question,Expected response
+¿Qué le prometimos la última vez al cliente C0018?,recogida a domicilio; 2026-02-24; tarde
+¿Qué compromisos siguen pendientes con el cliente C0018?,cupón del 10 %; 2026-03-31; recogida; 2026-02-24
+¿Se aplicó la excepción de devolución Oro al sofá montado del cliente C0018?,no; Operaciones; cupón del 10 %
+¿Cuándo hablamos por última vez con el cliente C0030 y para qué?,2026-02-16; mesa; error de preparación; 2026-02-23
+¿Ya se recogió el sofá del cliente C0030?,sí; 2026-02-02; reembolso emitido
+¿En qué franja prefiere el cliente C0045 las entregas?,tarde
+¿Qué es un cliente activo en FraSoHome?,al menos 1 compra; últimos 12 meses
+¿En qué estado está la devolución R000233?,aprobada; Defecto; VLC01
+¿Qué les hemos prometido a los clientes de Barcelona?,no puedo; CustomerID
+¿Cuál es el plazo de devolución para compras online?,45 días naturales; desde la entrega
