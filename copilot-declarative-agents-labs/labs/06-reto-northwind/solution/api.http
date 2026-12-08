@@ -1,0 +1,11 @@
+### Lista
+GET https://services.odata.org/northwind/northwind.svc/Customers?$top=5&$format=json
+Accept: application/json
+
+### Cliente
+GET https://services.odata.org/northwind/northwind.svc/Customers('ALFKI')?$format=json
+Accept: application/json
+
+### Pedidos recientes
+GET https://services.odata.org/northwind/northwind.svc/Orders?$top=5&$filter=CustomerID%20eq%20'ALFKI'&$orderby=OrderDate%20desc&$format=json
+Accept: application/json

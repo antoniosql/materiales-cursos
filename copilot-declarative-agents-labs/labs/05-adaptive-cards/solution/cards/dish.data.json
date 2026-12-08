@@ -1,0 +1,12 @@
+{
+  "id": 10,
+  "name": "Cappuccino",
+  "description": "A perfect blend of espresso and steamed milk with a thick, velvety foam topping.",
+  "image_url": "https://raw.githubusercontent.com/pnp/copilot-pro-dev-samples/main/samples/da-ristorante-api/assets/cappuccino.jpeg",
+  "price": 3.99,
+  "allergens": [
+    "dairy"
+  ],
+  "course": "breakfast",
+  "type": "drink"
+}

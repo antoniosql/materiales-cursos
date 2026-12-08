@@ -1,0 +1,68 @@
+[
+  {
+    "id": "02-01",
+    "path": "labs/02-primer-agente/01-crear",
+    "module": 2,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agents-build-your-first/3-exercise-create-declarative-agent"
+  },
+  {
+    "id": "02-02",
+    "path": "labs/02-primer-agente/02-conocimiento",
+    "module": 2,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agents-build-your-first/5-exercise-custom-knowledge"
+  },
+  {
+    "id": "02-03",
+    "path": "labs/02-primer-agente/03-iniciadores",
+    "module": 2,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agents-build-your-first/7-exercise-conversation-starters"
+  },
+  {
+    "id": "03",
+    "path": "labs/03-reto-documentos/solution",
+    "module": 3,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-challenge-chat-with-docs/3-exercise"
+  },
+  {
+    "id": "04",
+    "path": "labs/04-acciones-api/solution",
+    "module": 4,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-action-api-plugin-vsc/3-exercise-create-declarative-agent-api-plugin"
+  },
+  {
+    "id": "05",
+    "path": "labs/05-adaptive-cards/solution",
+    "module": 5,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-action-api-plugin-adaptive-cards-vsc/3-exercise-return-rich-responses-adaptive-cards"
+  },
+  {
+    "id": "06",
+    "path": "labs/06-reto-northwind/solution",
+    "module": 6,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-challenge-chat-with-data/3-exercise"
+  },
+  {
+    "id": "07",
+    "path": "labs/07-conector-politicas/agent",
+    "module": 7,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-graph-connector-vsc/3-exercise-create-declarative-agent-copilot-connector"
+  },
+  {
+    "id": "07-connector",
+    "path": "labs/07-conector-politicas/connector",
+    "module": 7,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-graph-connector-vsc/3-exercise-create-declarative-agent-copilot-connector"
+  },
+  {
+    "id": "08",
+    "path": "labs/08-reto-contenido-externo/solution/agent",
+    "module": 8,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-challenge-chat-with-external-data/5-exercise"
+  },
+  {
+    "id": "08-connector",
+    "path": "labs/08-reto-contenido-externo/solution/connector",
+    "module": 8,
+    "source": "https://learn.microsoft.com/en-us/training/modules/copilot-declarative-agent-challenge-chat-with-external-data/3-exercise"
+  }
+]

@@ -21,6 +21,8 @@ Cada curso vive en su propio directorio y es autocontenido: dentro encontrarás 
 | [seminario-fabric](seminario-fabric/) | Seminario: Microsoft Fabric | Arquitectura moderna de datos en Fabric: OneLake, ingesta y ETL, arquitectura medallón, lakehouse y warehouse, tiempo real, Data Activator y Fabric Databases. [Versión online](https://antoniosql.github.io/materiales-cursos/seminario-fabric/) |
 | [rag-copilot-studio](rag-copilot-studio/) | Seminario: RAG con Copilot Studio | Arquitectura RAG empresarial, orígenes de conocimiento, arquitectura híbrida con Dataverse, evaluación, seguridad y gobierno. 5 laboratorios sobre el caso FraSoHome. [Versión online](https://antoniosql.github.io/materiales-cursos/rag-copilot-studio/) |
 | [rag-local-lab](rag-local-lab/) | Taller: RAG local con Ollama, Qdrant y LangChain | Stack RAG 100 % local con Docker: AnythingLLM como demo visual y notebooks para construir el pipeline pieza a pieza |
+| [mslearn-ai-agents](mslearn-ai-agents/) | Desarrollo de agentes con Microsoft Foundry | Laboratorios de herramientas, conocimiento empresarial, orquestación y evaluación de agentes en Python |
+| [copilot-declarative-agents-labs](copilot-declarative-agents-labs/) | Agentes declarativos de Microsoft 365 Copilot | Prácticas y soluciones con documentos de SharePoint, acciones de API, tarjetas adaptables y conectores de Microsoft Graph |
 
 ## Cómo usar este repositorio
 

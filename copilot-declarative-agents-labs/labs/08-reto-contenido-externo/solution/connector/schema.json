@@ -1,0 +1,29 @@
+{
+  "baseType": "microsoft.graph.externalItem",
+  "properties": [
+    {
+      "name": "title",
+      "type": "string",
+      "isSearchable": true,
+      "isQueryable": true,
+      "isRetrievable": true,
+      "labels": [
+        "title"
+      ]
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "isRetrievable": true,
+      "labels": [
+        "url"
+      ]
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "isQueryable": true,
+      "isRetrievable": true
+    }
+  ]
+}

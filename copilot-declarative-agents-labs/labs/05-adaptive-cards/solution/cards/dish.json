@@ -1,0 +1,33 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Image",
+      "url": "${image_url}",
+      "size": "Large"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${name}",
+      "weight": "Bolder",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${description}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Alérgenos: ${if(count(allergens) > 0, join(allergens, ', '), 'ninguno indicado')}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Precio: €${formatNumber(price, 2)}",
+      "wrap": true
+    }
+  ]
+}

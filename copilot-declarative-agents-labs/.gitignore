@@ -1,0 +1,13 @@
+node_modules/
+.work/
+**/dist/
+**/appPackage/build/
+**/.env
+**/.env.*.user
+**/.localConfigs
+**/local.settings.json
+*.log
+.DS_Store
+**/_storage_emulator/
+**/.env.local
+!**/env/.env.local

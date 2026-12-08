@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.3/schema.json",
+  "version": "v1.3",
+  "name": "Northwind consultas",
+  "description": "Práctica docente: Northwind consultas",
+  "instructions": "$[file('instruction.txt')]",
+  "actions": [
+    {
+      "id": "northwind",
+      "file": "ai-plugin.json"
+    }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Cliente",
+      "text": "Consulta el cliente ALFKI"
+    },
+    {
+      "title": "Pedidos",
+      "text": "Muéstrame los cinco pedidos más recientes de ALFKI"
+    },
+    {
+      "title": "Clientes",
+      "text": "Muéstrame cinco clientes de Alemania"
+    }
+  ]
+}

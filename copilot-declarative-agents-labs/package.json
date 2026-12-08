@@ -1,0 +1,17 @@
+{
+  "name": "copilot-declarative-agents-labs-es",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prácticas y soluciones docentes de la ruta Microsoft Learn de agentes declarativos",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run validate && npm test",
+    "demo:restaurant": "node scripts/restaurant-server.mjs",
+    "check:northwind": "node scripts/check-northwind.mjs"
+  }
+}

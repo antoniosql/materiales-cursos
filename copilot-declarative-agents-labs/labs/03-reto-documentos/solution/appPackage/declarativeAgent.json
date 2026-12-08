@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.3/schema.json",
+  "version": "v1.3",
+  "name": "Reto documentos",
+  "description": "Práctica docente: Reto documentos",
+  "instructions": "$[file('instruction.txt')]",
+  "capabilities": [
+    {
+      "name": "OneDriveAndSharePoint",
+      "items_by_url": [
+        {
+          "url": "${{DOCUMENTS_URL}}"
+        }
+      ]
+    }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Producto",
+      "text": "Háblame del Eagle Air"
+    },
+    {
+      "title": "Comparar",
+      "text": "Compara Eagle Air y Contoso Quad"
+    },
+    {
+      "title": "Garantía",
+      "text": "¿Qué cubre la garantía?"
+    }
+  ]
+}
