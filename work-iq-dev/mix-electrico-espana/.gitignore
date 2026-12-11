@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+appPackage/build/
+*.env.*.user
+!env/
+env/*
+!env/.env.dev
+!env/.env.demo

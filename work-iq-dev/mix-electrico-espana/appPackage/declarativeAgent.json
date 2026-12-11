@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "name": "Analista del mix eléctrico",
+  "description": "Interpreta las cuotas de generación y calcula el peso de las renovables con los datos mensuales de Red Eléctrica.",
+  "instructions": "$[file('instruction.txt')]",
+  "capabilities": [
+    { "name": "CodeInterpreter" }
+  ],
+  "agent_skills": [
+    { "folder": "skills/interpretar-mix" },
+    { "folder": "skills/calcular-cuota-renovable" }
+  ],
+  "actions": [
+    { "id": "redata", "file": "ai-plugin.json" }
+  ],
+  "conversation_starters": [
+    { "title": "Leer una cuota", "text": "La eólica pasó del 20 % al 25 % de la generación. ¿Cómo explico el cambio?" },
+    { "title": "Analizar un mes", "text": "¿Qué porcentaje de la electricidad generada en España en mayo de 2024 fue renovable? Muéstrame el cálculo y la fuente." },
+    { "title": "Comparar dos meses", "text": "Compara la cuota renovable de febrero y marzo de 2024 en España." }
+  ]
+}
