@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "REData España",
+  "description_for_human": "Consulta la generación eléctrica nacional de un mes por tecnología.",
+  "description_for_model": "Usa obtener_mix_mensual para recuperar de REData un mes de generación nacional. Conserva todas las series de included para el cálculo.",
+  "namespace": "redatamix",
+  "functions": [
+    {
+      "name": "obtener_mix_mensual",
+      "description": "Consulta la generación española por tecnología, en MWh, para un mes natural.",
+      "capabilities": {
+        "response_semantics": { "data_path": "$" }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": { "type": "None" },
+      "spec": { "url": "apiSpecificationFile/redata.json" },
+      "run_for_functions": ["obtener_mix_mensual"]
+    }
+  ]
+}

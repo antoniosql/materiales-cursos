@@ -1,0 +1,99 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Generación eléctrica de España",
+    "version": "1.0.0",
+    "description": "Consulta la generación nacional por tecnología de un mes natural en la API pública REData de Red Eléctrica."
+  },
+  "servers": [
+    { "url": "https://apidatos.ree.es" }
+  ],
+  "security": [],
+  "paths": {
+    "/es/datos/generacion/estructura-generacion": {
+      "get": {
+        "operationId": "obtener_mix_mensual",
+        "summary": "Consultar la generación eléctrica nacional de un mes",
+        "description": "Usa el primer y el último día del mismo mes con agregación mensual. Devuelve los MWh por tecnología y una serie con la generación total. Para comparar meses, haz una llamada por mes.",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": true,
+            "description": "Primer día del mes a las 00:00, en el formato AAAA-MM-DDTHH:mm.",
+            "schema": { "type": "string" },
+            "example": "2024-05-01T00:00"
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": true,
+            "description": "Último día natural del mismo mes a las 23:59, en el formato AAAA-MM-DDTHH:mm.",
+            "schema": { "type": "string" },
+            "example": "2024-05-31T23:59"
+          },
+          {
+            "name": "time_trunc",
+            "in": "query",
+            "required": true,
+            "description": "Agregación mensual de REData. Envía el valor month.",
+            "schema": { "type": "string", "enum": ["month"], "default": "month" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Desglose en MWh del sistema nacional, incluida la serie de generación total.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["included"],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": { "type": { "type": "string", "description": "Nombre del indicador publicado." } }
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Serie" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": { "description": "REData no pudo devolver los datos para el intervalo solicitado." }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Serie": {
+        "type": "object",
+        "required": ["type", "attributes"],
+        "properties": {
+          "type": { "type": "string", "description": "Tecnología o fila de generación total." },
+          "attributes": {
+            "type": "object",
+            "required": ["type", "values"],
+            "properties": {
+              "type": { "type": "string", "description": "Grupo publicado por REData, por ejemplo Renovable, No-Renovable o total." },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["datetime", "value"],
+                  "properties": {
+                    "datetime": { "type": "string", "format": "date-time", "description": "Inicio del periodo con su desfase horario." },
+                    "value": { "type": "number", "nullable": true, "description": "Generación en MWh." }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

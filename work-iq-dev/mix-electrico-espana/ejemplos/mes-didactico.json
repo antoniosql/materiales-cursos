@@ -1,0 +1,21 @@
+{
+  "data": { "type": "Ejercicio ficticio con la estructura de REData" },
+  "included": [
+    {
+      "type": "Eólica",
+      "attributes": { "type": "Renovable", "values": [{ "datetime": "2024-05-01T00:00:00+02:00", "value": 300 }] }
+    },
+    {
+      "type": "Solar fotovoltaica",
+      "attributes": { "type": "Renovable", "values": [{ "datetime": "2024-05-01T00:00:00+02:00", "value": 100 }] }
+    },
+    {
+      "type": "Nuclear",
+      "attributes": { "type": "No-Renovable", "values": [{ "datetime": "2024-05-01T00:00:00+02:00", "value": 600 }] }
+    },
+    {
+      "type": "Generación total",
+      "attributes": { "type": "total", "values": [{ "datetime": "2024-05-01T00:00:00+02:00", "value": 1000 }] }
+    }
+  ]
+}

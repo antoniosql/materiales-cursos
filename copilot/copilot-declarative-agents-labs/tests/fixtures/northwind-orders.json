@@ -1,0 +1,12 @@
+{
+  "value": [
+    {
+      "OrderID": 10643,
+      "CustomerID": "ALFKI",
+      "OrderDate": "1997-08-25T00:00:00",
+      "ShipName": "Alfreds Futterkiste",
+      "ShipCountry": "Germany",
+      "Freight": "29.4600"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Este repositorio no tiene dependencias de Python.
+# En la raiz, usa Git y Node.js >=24.0.0. Ejecuta npm run check;
+# package.json no declara paquetes que instalar en la raiz.
+#
+# Para las APIs y el conector PnP, ejecuta npm ci y luego npm run build
+# dentro de la copia de trabajo del proyecto correspondiente (.work/<ID>).
+# Los manifiestos y archivos de bloqueo se conservan en:
+# - labs/04-acciones-api/starter y labs/04-acciones-api/solution
+# - labs/05-adaptive-cards/starter y labs/05-adaptive-cards/solution
+# - labs/07-conector-politicas/connector
+# - upstream/ristorante-api, upstream/ristorante-cards y upstream/policies-connector
+#
+# Para depurar en Microsoft 365: VS Code y Microsoft 365 Agents Toolkit.
+# Para ejecutar las APIs y el conector PnP localmente: Azure Functions Core
+# Tools v4 y un runtime de Node compatible con Functions y Toolkit.
+# En el equipo de validacion, Core Tools 4.0.6610 arranco ambas APIs con
+# Node 20.20.2. Usa ese runtime solo para el host si tienes la misma version
+# de Core Tools. Los scripts de la raiz se probaron con Node 24.16.0.
+# El conector PnP temporizado tambien usa Azurite. Su package.json declara
+# Azurite y Azure Functions Core Tools como dependencias de desarrollo.
+# El conector del modulo 8 no requiere paquetes npm ni Azure Functions.
+# Consulta docs/preparacion.md para configurar la cuenta y los permisos.

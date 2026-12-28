@@ -1,0 +1,30 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Pedido de demostración",
+      "weight": "Bolder",
+      "size": "Large"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Pedido",
+          "value": "${order_id} "
+        },
+        {
+          "title": "Estado",
+          "value": "${status}"
+        },
+        {
+          "title": "Total",
+          "value": "€${formatNumber(total_price, 2)}"
+        }
+      ]
+    }
+  ]
+}

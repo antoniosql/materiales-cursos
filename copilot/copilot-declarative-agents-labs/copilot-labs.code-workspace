@@ -1,0 +1,15 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "extensions": {
+    "recommendations": [
+      "TeamsDevApp.ms-teams-vscode-extension",
+      "ms-azuretools.vscode-azurefunctions",
+      "TeamsDevApp.vscode-adaptive-cards",
+      "humao.rest-client"
+    ]
+  }
+}

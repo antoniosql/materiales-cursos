@@ -1,0 +1,939 @@
+{
+  "retrieved": "2026-12-07",
+  "sources": [
+    {
+      "repository": "microsoft/learn-declarative-agent-vscode",
+      "tree_sha": "6edd9acb1dad70bf304c82319942aa6039928382",
+      "directory": "upstream/first-agent",
+      "files": [
+        {
+          "path": ".gitignore",
+          "source_path": ".gitignore",
+          "git_blob_sha": "e56779951913311c17efe1691147cf1c13b878d6",
+          "sha256": "51621489773147a0155cde93b1e21c5e9d3a50fbb69e5430968bbfc7f8328b61"
+        },
+        {
+          "path": ".vscode/extensions.json",
+          "source_path": ".vscode/extensions.json",
+          "git_blob_sha": "aac0a6e34700c81b1beaa30d3c90d40b4f77a5b0",
+          "sha256": "0c490512ee6f5d2cbd49ec6bfb84dcb5e51c8820ea979f371cb35c9bca6daacb"
+        },
+        {
+          "path": ".vscode/launch.json",
+          "source_path": ".vscode/launch.json",
+          "git_blob_sha": "de1b02ec6abbcd842acee5c0cd4ea0674bb0ada6",
+          "sha256": "f4ee89ae29009e95e161fe7a27eb24f311b5fb1e1890991eb76196a697befb13"
+        },
+        {
+          "path": ".vscode/settings.json",
+          "source_path": ".vscode/settings.json",
+          "git_blob_sha": "4299620253e6ca269acfa633d6b9d09208543ec0",
+          "sha256": "7b74cb315b5a5251654395698dd160b939a8fccdc75ffa7edf36fbfd8393f151"
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "source_path": "CODE_OF_CONDUCT.md",
+          "git_blob_sha": "f9ba8cf65f3e3104dd061c178066ec8247811f33",
+          "sha256": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444"
+        },
+        {
+          "path": "LICENSE",
+          "source_path": "LICENSE",
+          "git_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        },
+        {
+          "path": "README.md",
+          "source_path": "README.md",
+          "git_blob_sha": "3dc3fe41c2c0986dc19db71b3a43fecc4cd727ec",
+          "sha256": "f021aa7c4bda7405bdf27797c180793bd65d066c89075427f7059a2baa3ae754"
+        },
+        {
+          "path": "SECURITY.md",
+          "source_path": "SECURITY.md",
+          "git_blob_sha": "b3c89efc852e22f71eabf5dfbc6ac62493425eb6",
+          "sha256": "7b6976eec43edfa68b79a459dd089c56b7a395916dbf1a01bd11e6d86e12128f"
+        },
+        {
+          "path": "SUPPORT.md",
+          "source_path": "SUPPORT.md",
+          "git_blob_sha": "756f2c19d1fec82c06fbb4407aa1a5cf43583187",
+          "sha256": "e520e26efc68325bf38bf5590366ba800d487f1308059ab82e5d9652d37ea5e5"
+        },
+        {
+          "path": "appPackage/color.png",
+          "source_path": "appPackage/color.png",
+          "git_blob_sha": "11e255fa0b831ca86ff380e109882ffdca5dc3d2",
+          "sha256": "94b9906e10f66fc445128360886f30a35a58aab073169b8c63b46f147303deb8"
+        },
+        {
+          "path": "appPackage/declarativeAgent.json",
+          "source_path": "appPackage/declarativeAgent.json",
+          "git_blob_sha": "8a964e0f291482461ce1b1a863f1212896e436bc",
+          "sha256": "38719652f92e539ac1397be1822e67d8846ba690b2b6e04ca670c69a192d7d32"
+        },
+        {
+          "path": "appPackage/instruction.txt",
+          "source_path": "appPackage/instruction.txt",
+          "git_blob_sha": "ffa81399d7f3efd45aee9514fb0d003fdc5b2887",
+          "sha256": "6742ebd81a31309f952a8c6f79aa81eb4cae298fe305b5fe36f85a593760c22d"
+        },
+        {
+          "path": "appPackage/manifest.json",
+          "source_path": "appPackage/manifest.json",
+          "git_blob_sha": "051743c7189317c98b2d427a29a1e16d1544a091",
+          "sha256": "c157451cedbd130b780763182fc487b88d8fd0f5a5d10ade5d97119f0e5c0de6"
+        },
+        {
+          "path": "appPackage/outline.png",
+          "source_path": "appPackage/outline.png",
+          "git_blob_sha": "f7a4c864475f219c8ff252e15ee250cd2308c9f5",
+          "sha256": "2a888afff5b4669cc3e335e847f1ee67dbcb0cf44f9477b3e15e71b3368eb6dc"
+        },
+        {
+          "path": "assets/Contoso Quad.docx",
+          "source_path": "assets/Contoso Quad.docx",
+          "git_blob_sha": "b66bf3cb91d1e2ff60e7b4f721bb4c317153badf",
+          "sha256": "7f51fea0b6658ff1881c8d7b187b81df9ceeac7caa83197b65e4093315537e34"
+        },
+        {
+          "path": "assets/Eagle Air.docx",
+          "source_path": "assets/Eagle Air.docx",
+          "git_blob_sha": "5d287b0162049fe6c82ec6668f6323e5e7c766ef",
+          "sha256": "a722deb5790cabf57b21a23466893d1b49c04a7f9ba2533f1a50884a71cb580b"
+        },
+        {
+          "path": "assets/Gimbal Case.docx",
+          "source_path": "assets/Gimbal Case.docx",
+          "git_blob_sha": "72ef605fe4ba43aec284084c65243d7a416a2dd9",
+          "sha256": "b259d71266c8e881a79f7ec89f9a16255f4fd9235c759259ad2aa4cb7676b9f2"
+        },
+        {
+          "path": "assets/Mark8 controller.docx",
+          "source_path": "assets/Mark8 controller.docx",
+          "git_blob_sha": "331fc70131b29ec74611a4dcec2f710798399628",
+          "sha256": "dd025fc432eb359dcecc86d8eda2913b743dd4ca115f4a3762a95457f3ac9282"
+        },
+        {
+          "path": "assets/Mark8.docx",
+          "source_path": "assets/Mark8.docx",
+          "git_blob_sha": "f49552e400ae54e94d12919f3c94008b27439875",
+          "sha256": "f51bd6584cc0acc2dad3b2d018be88124f0b664848969061c48a8d072bc4a273"
+        },
+        {
+          "path": "assets/Repairs.docx",
+          "source_path": "assets/Repairs.docx",
+          "git_blob_sha": "42cb7647d6973b66ca7d4831e00e70b1d2a15cdf",
+          "sha256": "8cfa3545d0c82c174f11b03579685c6bf8d19595934bc487ed9d528cb3dc29df"
+        },
+        {
+          "path": "assets/Returns.docx",
+          "source_path": "assets/Returns.docx",
+          "git_blob_sha": "954f3e5b10885b14dc42523692ebd084c773f484",
+          "sha256": "ba9ed30ebc1246126fccfcddbfe516838ae7036b9be92b5f0e6fcc4689290305"
+        },
+        {
+          "path": "assets/Warranty.docx",
+          "source_path": "assets/Warranty.docx",
+          "git_blob_sha": "cd5e35df6235a6c630d7f1b684e48cd7a9285493",
+          "sha256": "df4565809998b1fe0a664108b6af3938fb97d2a11a37df1ff443bf47a96913d0"
+        },
+        {
+          "path": "env/.env.dev",
+          "source_path": "env/.env.dev",
+          "git_blob_sha": "d0896d3498831e8532ac77ecc0cb9790c5cc8b68",
+          "sha256": "5d4416cc30f11961eedc3c5bf5512d6f05423413a302ee7c1beb5107e54db7bf"
+        },
+        {
+          "path": "teamsapp.yml",
+          "source_path": "teamsapp.yml",
+          "git_blob_sha": "ea6563fe10ed002d9473235d70a0efdd5477f2ec",
+          "sha256": "962dfdbea9f8a69b662f4245ffc38a109e09c4d132e64d00cf5dda0c57832356"
+        }
+      ]
+    },
+    {
+      "repository": "microsoft/learn-declarative-agent-api-plugin-typescript",
+      "tree_sha": "765b9575167fc2aad2534f30891ad3f77258efa3",
+      "directory": "upstream/ristorante-api",
+      "files": [
+        {
+          "path": ".funcignore",
+          "source_path": ".funcignore",
+          "git_blob_sha": "8af9cc62273832057b9d874242e4d96ad97906b9",
+          "sha256": "aee9c35b8bfc11ec4d01530293e9d43916033b621e7feb59f9ba8e2938ab3217"
+        },
+        {
+          "path": ".gitignore",
+          "source_path": ".gitignore",
+          "git_blob_sha": "2393da70045cef1e812e4f20663ab43b675fa0c9",
+          "sha256": "7e35e8a479cbd98e23a317f54d220ebc1d8fc8af53379515c1c5302f8de81934"
+        },
+        {
+          "path": ".vscode/extensions.json",
+          "source_path": ".vscode/extensions.json",
+          "git_blob_sha": "45da21cc766f555f8dd6331e448e521f348cd7be",
+          "sha256": "4cdbc08abaa7a5e197f6cb08f46b503eea1fcf596b5a7891a41ca41f96ed693c"
+        },
+        {
+          "path": ".vscode/launch.json",
+          "source_path": ".vscode/launch.json",
+          "git_blob_sha": "910cce13c412c81d3c2500f5bd43c9ec1e33dfe4",
+          "sha256": "966297ecc3bd88998499ff7e3f7589ed59218ab885f07c944b49654ce3f01b5b"
+        },
+        {
+          "path": ".vscode/settings.json",
+          "source_path": ".vscode/settings.json",
+          "git_blob_sha": "0ed7b2e7387a76120e1de8967d9a687655b4a49f",
+          "sha256": "c39f652753552f3287a9e17b22da5467ff2f04d0264844586ca90c9e41c8b3b6"
+        },
+        {
+          "path": ".vscode/tasks.json",
+          "source_path": ".vscode/tasks.json",
+          "git_blob_sha": "dbc7dc25dfd207c497ec8b756f6c82ed79383b87",
+          "sha256": "d483ed79eb9a84274a29a89507f77e7575ad9bc4b3a0d145aa83f791578667bb"
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "source_path": "CODE_OF_CONDUCT.md",
+          "git_blob_sha": "f9ba8cf65f3e3104dd061c178066ec8247811f33",
+          "sha256": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444"
+        },
+        {
+          "path": "LICENSE",
+          "source_path": "LICENSE",
+          "git_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        },
+        {
+          "path": "README.md",
+          "source_path": "README.md",
+          "git_blob_sha": "dd69066e7024f26a9df8acd93333da12340d3f95",
+          "sha256": "1f78d2fc9f1f6e10ae2d81bbc838e84ce94364e6dcf397aea69126a40088a46c"
+        },
+        {
+          "path": "SECURITY.md",
+          "source_path": "SECURITY.md",
+          "git_blob_sha": "b3c89efc852e22f71eabf5dfbc6ac62493425eb6",
+          "sha256": "7b6976eec43edfa68b79a459dd089c56b7a395916dbf1a01bd11e6d86e12128f"
+        },
+        {
+          "path": "SUPPORT.md",
+          "source_path": "SUPPORT.md",
+          "git_blob_sha": "291d4d43733f4c15a81ff598ec1c99fd6c18f64c",
+          "sha256": "149773411caf2c59cb1a6bfb2c6f070d1d054f1f018e7a80be319a8c384eeaf5"
+        },
+        {
+          "path": "api.http",
+          "source_path": "api.http",
+          "git_blob_sha": "286f75a06a9093e95422298dfd41a89b2b430aec",
+          "sha256": "dc457b452b796eb76eae63369a8f76468e5b497e8aada394f1be093a093b920a"
+        },
+        {
+          "path": "appPackage/apiSpecificationFile/ristorante.yml",
+          "source_path": "appPackage/apiSpecificationFile/ristorante.yml",
+          "git_blob_sha": "052f12473db4bda4afb68ceb3ad9c459ff74b0a1",
+          "sha256": "ccbeceb3d78ad0d2b2e1cba592812c1aceae2c2a8ca8615e9162decbe6654026"
+        },
+        {
+          "path": "appPackage/color.png",
+          "source_path": "appPackage/color.png",
+          "git_blob_sha": "11e255fa0b831ca86ff380e109882ffdca5dc3d2",
+          "sha256": "94b9906e10f66fc445128360886f30a35a58aab073169b8c63b46f147303deb8"
+        },
+        {
+          "path": "appPackage/declarativeAgent.json",
+          "source_path": "appPackage/declarativeAgent.json",
+          "git_blob_sha": "7994a93b629c1aae94c2294d5bac3ae1ceae5f4c",
+          "sha256": "cafcc2a423b934d18f29cc57195c5c52028451d2af8de9b685b185c1d3f94ecf"
+        },
+        {
+          "path": "appPackage/instruction.txt",
+          "source_path": "appPackage/instruction.txt",
+          "git_blob_sha": "ffa81399d7f3efd45aee9514fb0d003fdc5b2887",
+          "sha256": "6742ebd81a31309f952a8c6f79aa81eb4cae298fe305b5fe36f85a593760c22d"
+        },
+        {
+          "path": "appPackage/manifest.json",
+          "source_path": "appPackage/manifest.json",
+          "git_blob_sha": "af127091685500b70c4a75605d5ac21ba7441bbe",
+          "sha256": "e37dd8834aa9c88c597e583a98bbb99570ad8121c0086854a8d7cdd696069036"
+        },
+        {
+          "path": "appPackage/outline.png",
+          "source_path": "appPackage/outline.png",
+          "git_blob_sha": "f7a4c864475f219c8ff252e15ee250cd2308c9f5",
+          "sha256": "2a888afff5b4669cc3e335e847f1ee67dbcb0cf44f9477b3e15e71b3368eb6dc"
+        },
+        {
+          "path": "assets/screenshot-menu.png",
+          "source_path": "assets/screenshot-menu.png",
+          "git_blob_sha": "b8d0c1b49e0a2c4586ec50ccc5f530077f3a79ba",
+          "sha256": "4e38fae30cdf7ab3b43207efe67e06f5154770efb9c58c8aa8e37a579459ec44"
+        },
+        {
+          "path": "assets/screenshot-order.png",
+          "source_path": "assets/screenshot-order.png",
+          "git_blob_sha": "e06a4afab93aaa5b8d020e4f1f4e52cf3f5decac",
+          "sha256": "ca1820b3f56238ed1b056fa6abbf9137d21fa3a646d1e17b89a7c9ef0c8615cd"
+        },
+        {
+          "path": "env/.env.dev",
+          "source_path": "env/.env.dev",
+          "git_blob_sha": "342a8af65fb2ac48e83e62cfc866da116a7db0e1",
+          "sha256": "886a63a2e8630447fc9d43aa7ea8a76321ca9f7109ac2c01bd81dae44228f304"
+        },
+        {
+          "path": "env/.env.local",
+          "source_path": "env/.env.local",
+          "git_blob_sha": "c33ac4f007c76b16a3b63a1ff4a1ba76751f54c2",
+          "sha256": "64a1ea2c5338aef11a46d3822d327fb0bbfec5c6ce3ea0e74b1c5471d7de6481"
+        },
+        {
+          "path": "host.json",
+          "source_path": "host.json",
+          "git_blob_sha": "06d01bdaa95ef4464b329f9806963d4776ecb936",
+          "sha256": "13afb1d31f4e36fd52c51479aaff6b088cfb01d95aa42ffbd2d58ca1d24784f4"
+        },
+        {
+          "path": "infra/azure.bicep",
+          "source_path": "infra/azure.bicep",
+          "git_blob_sha": "8021c1d2116bb8a1afc69725bce8e488f85d377c",
+          "sha256": "bee86109c1e9592fd93e0a914be22011a632c27f25e6d75159c180a5115f88fb"
+        },
+        {
+          "path": "infra/azure.parameters.json",
+          "source_path": "infra/azure.parameters.json",
+          "git_blob_sha": "ede6521388c7c1a2fbfb819f19eb142aa66b128e",
+          "sha256": "b91672e6d8a9e143d41efc81cedbae59a56afedd128423d49103b6fd3e08dc93"
+        },
+        {
+          "path": "package-lock.json",
+          "source_path": "package-lock.json",
+          "git_blob_sha": "afdfd9f4bfbdb269fe2deddebd44f6647a048692",
+          "sha256": "7c32b7ede93a07269add9392a6c16134f52bd2d261fa0521fd6c1cb88a225a4b"
+        },
+        {
+          "path": "package.json",
+          "source_path": "package.json",
+          "git_blob_sha": "802f3496d2d66887d4124a0fe3fa36452d485f41",
+          "sha256": "e588de15b981fa8c2f952fd28c9ab509dc9a1401892bc56a21d7a32846b039a7"
+        },
+        {
+          "path": "src/data.json",
+          "source_path": "src/data.json",
+          "git_blob_sha": "15645f676c6f981cf2200c5891b59a50a5dd8b87",
+          "sha256": "c66af8c722cc2fbd45167acac7be3925ab06e1271257ab9152580ce51e340e46"
+        },
+        {
+          "path": "src/functions/dishes.ts",
+          "source_path": "src/functions/dishes.ts",
+          "git_blob_sha": "fa533eda2dd0812cfc1990054c603abf903d6933",
+          "sha256": "2cbd9b0ad0af489459511034dfa5ba690190ffeb9f64cbb5b7cd5c73e1c1cc14"
+        },
+        {
+          "path": "src/functions/placeOrder.ts",
+          "source_path": "src/functions/placeOrder.ts",
+          "git_blob_sha": "44bd54c852e15fea35544c13e33c0ac4ed3cafb9",
+          "sha256": "08674b056625a38cf729882a3f6a1a529f704faf0413d4499f348e2de646859c"
+        },
+        {
+          "path": "teamsapp.local.yml",
+          "source_path": "teamsapp.local.yml",
+          "git_blob_sha": "c2da493d689a2b21dae9b07255d19cb502d352b8",
+          "sha256": "08ae166a9d60314d30d1decf5b9226136f7aae4656e93589b38a00a094bbf7cb"
+        },
+        {
+          "path": "teamsapp.yml",
+          "source_path": "teamsapp.yml",
+          "git_blob_sha": "b369b99bd369703035ca855adec2a63b9b879933",
+          "sha256": "8d7e314911d6024c4421200e9d41f0a385afeff557e18cb9191188f595aa433a"
+        },
+        {
+          "path": "tsconfig.json",
+          "source_path": "tsconfig.json",
+          "git_blob_sha": "716af803ec2fa825011f07b4b36e34ba45142392",
+          "sha256": "1b816c51ecdeec11a617a16fc8e0c55dd996bc24221b2d1706925b6e54df5032"
+        }
+      ]
+    },
+    {
+      "repository": "microsoft/learn-declarative-agent-api-plugin-adaptive-cards-typescript",
+      "tree_sha": "a29a3605b1655d4377327dced126bb229b5f0ca6",
+      "directory": "upstream/ristorante-cards",
+      "files": [
+        {
+          "path": ".funcignore",
+          "source_path": ".funcignore",
+          "git_blob_sha": "8af9cc62273832057b9d874242e4d96ad97906b9",
+          "sha256": "aee9c35b8bfc11ec4d01530293e9d43916033b621e7feb59f9ba8e2938ab3217"
+        },
+        {
+          "path": ".gitignore",
+          "source_path": ".gitignore",
+          "git_blob_sha": "2393da70045cef1e812e4f20663ab43b675fa0c9",
+          "sha256": "7e35e8a479cbd98e23a317f54d220ebc1d8fc8af53379515c1c5302f8de81934"
+        },
+        {
+          "path": ".vscode/extensions.json",
+          "source_path": ".vscode/extensions.json",
+          "git_blob_sha": "45da21cc766f555f8dd6331e448e521f348cd7be",
+          "sha256": "4cdbc08abaa7a5e197f6cb08f46b503eea1fcf596b5a7891a41ca41f96ed693c"
+        },
+        {
+          "path": ".vscode/launch.json",
+          "source_path": ".vscode/launch.json",
+          "git_blob_sha": "910cce13c412c81d3c2500f5bd43c9ec1e33dfe4",
+          "sha256": "966297ecc3bd88998499ff7e3f7589ed59218ab885f07c944b49654ce3f01b5b"
+        },
+        {
+          "path": ".vscode/settings.json",
+          "source_path": ".vscode/settings.json",
+          "git_blob_sha": "0ed7b2e7387a76120e1de8967d9a687655b4a49f",
+          "sha256": "c39f652753552f3287a9e17b22da5467ff2f04d0264844586ca90c9e41c8b3b6"
+        },
+        {
+          "path": ".vscode/tasks.json",
+          "source_path": ".vscode/tasks.json",
+          "git_blob_sha": "dbc7dc25dfd207c497ec8b756f6c82ed79383b87",
+          "sha256": "d483ed79eb9a84274a29a89507f77e7575ad9bc4b3a0d145aa83f791578667bb"
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "source_path": "CODE_OF_CONDUCT.md",
+          "git_blob_sha": "f9ba8cf65f3e3104dd061c178066ec8247811f33",
+          "sha256": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444"
+        },
+        {
+          "path": "LICENSE",
+          "source_path": "LICENSE",
+          "git_blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        },
+        {
+          "path": "README.md",
+          "source_path": "README.md",
+          "git_blob_sha": "44ced8fe01f842fb6dfba793dc0be8255cfe6d7e",
+          "sha256": "b850a8c5c43255bcbea498901087d47fbbfe09787e39dbe24b73843a4ed8773f"
+        },
+        {
+          "path": "SECURITY.md",
+          "source_path": "SECURITY.md",
+          "git_blob_sha": "b3c89efc852e22f71eabf5dfbc6ac62493425eb6",
+          "sha256": "7b6976eec43edfa68b79a459dd089c56b7a395916dbf1a01bd11e6d86e12128f"
+        },
+        {
+          "path": "SUPPORT.md",
+          "source_path": "SUPPORT.md",
+          "git_blob_sha": "291d4d43733f4c15a81ff598ec1c99fd6c18f64c",
+          "sha256": "149773411caf2c59cb1a6bfb2c6f070d1d054f1f018e7a80be319a8c384eeaf5"
+        },
+        {
+          "path": "api.http",
+          "source_path": "api.http",
+          "git_blob_sha": "286f75a06a9093e95422298dfd41a89b2b430aec",
+          "sha256": "dc457b452b796eb76eae63369a8f76468e5b497e8aada394f1be093a093b920a"
+        },
+        {
+          "path": "appPackage/ai-plugin.json",
+          "source_path": "appPackage/ai-plugin.json",
+          "git_blob_sha": "92f896e93c5b911834e3f134b5d78af4a42a1b43",
+          "sha256": "c4e607dd0c91bae4fe682a71970f6e4e46316771c520b511bff36f38729b1a6f"
+        },
+        {
+          "path": "appPackage/apiSpecificationFile/ristorante.yml",
+          "source_path": "appPackage/apiSpecificationFile/ristorante.yml",
+          "git_blob_sha": "c32ba10f628a9fb055fd02e52d6294ac25979425",
+          "sha256": "3c4c7476c915197a2149e12020f38ea75828b5efbe080a5905d8df47f33e2e5b"
+        },
+        {
+          "path": "appPackage/color.png",
+          "source_path": "appPackage/color.png",
+          "git_blob_sha": "11e255fa0b831ca86ff380e109882ffdca5dc3d2",
+          "sha256": "94b9906e10f66fc445128360886f30a35a58aab073169b8c63b46f147303deb8"
+        },
+        {
+          "path": "appPackage/declarativeAgent.json",
+          "source_path": "appPackage/declarativeAgent.json",
+          "git_blob_sha": "5336974660aa109ff3326e8243f859971402e042",
+          "sha256": "a59172ee60ca4621e379984b1c09d1201fbf2a7cbc2697fe0d7c80a3aac3fa92"
+        },
+        {
+          "path": "appPackage/instruction.txt",
+          "source_path": "appPackage/instruction.txt",
+          "git_blob_sha": "b8b60d1560c92c31cf5f8fdb4c60b207230bd41e",
+          "sha256": "4753e2f6f99479ff7397dbaaec01d71d6f80cd3a278454046df4b0b5444b8523"
+        },
+        {
+          "path": "appPackage/manifest.json",
+          "source_path": "appPackage/manifest.json",
+          "git_blob_sha": "af127091685500b70c4a75605d5ac21ba7441bbe",
+          "sha256": "e37dd8834aa9c88c597e583a98bbb99570ad8121c0086854a8d7cdd696069036"
+        },
+        {
+          "path": "appPackage/outline.png",
+          "source_path": "appPackage/outline.png",
+          "git_blob_sha": "f7a4c864475f219c8ff252e15ee250cd2308c9f5",
+          "sha256": "2a888afff5b4669cc3e335e847f1ee67dbcb0cf44f9477b3e15e71b3368eb6dc"
+        },
+        {
+          "path": "assets/screenshot-menu.png",
+          "source_path": "assets/screenshot-menu.png",
+          "git_blob_sha": "b8d0c1b49e0a2c4586ec50ccc5f530077f3a79ba",
+          "sha256": "4e38fae30cdf7ab3b43207efe67e06f5154770efb9c58c8aa8e37a579459ec44"
+        },
+        {
+          "path": "assets/screenshot-order.png",
+          "source_path": "assets/screenshot-order.png",
+          "git_blob_sha": "e06a4afab93aaa5b8d020e4f1f4e52cf3f5decac",
+          "sha256": "ca1820b3f56238ed1b056fa6abbf9137d21fa3a646d1e17b89a7c9ef0c8615cd"
+        },
+        {
+          "path": "env/.env.dev",
+          "source_path": "env/.env.dev",
+          "git_blob_sha": "342a8af65fb2ac48e83e62cfc866da116a7db0e1",
+          "sha256": "886a63a2e8630447fc9d43aa7ea8a76321ca9f7109ac2c01bd81dae44228f304"
+        },
+        {
+          "path": "env/.env.local",
+          "source_path": "env/.env.local",
+          "git_blob_sha": "c33ac4f007c76b16a3b63a1ff4a1ba76751f54c2",
+          "sha256": "64a1ea2c5338aef11a46d3822d327fb0bbfec5c6ce3ea0e74b1c5471d7de6481"
+        },
+        {
+          "path": "host.json",
+          "source_path": "host.json",
+          "git_blob_sha": "06d01bdaa95ef4464b329f9806963d4776ecb936",
+          "sha256": "13afb1d31f4e36fd52c51479aaff6b088cfb01d95aa42ffbd2d58ca1d24784f4"
+        },
+        {
+          "path": "infra/azure.bicep",
+          "source_path": "infra/azure.bicep",
+          "git_blob_sha": "8021c1d2116bb8a1afc69725bce8e488f85d377c",
+          "sha256": "bee86109c1e9592fd93e0a914be22011a632c27f25e6d75159c180a5115f88fb"
+        },
+        {
+          "path": "infra/azure.parameters.json",
+          "source_path": "infra/azure.parameters.json",
+          "git_blob_sha": "ede6521388c7c1a2fbfb819f19eb142aa66b128e",
+          "sha256": "b91672e6d8a9e143d41efc81cedbae59a56afedd128423d49103b6fd3e08dc93"
+        },
+        {
+          "path": "package-lock.json",
+          "source_path": "package-lock.json",
+          "git_blob_sha": "afdfd9f4bfbdb269fe2deddebd44f6647a048692",
+          "sha256": "7c32b7ede93a07269add9392a6c16134f52bd2d261fa0521fd6c1cb88a225a4b"
+        },
+        {
+          "path": "package.json",
+          "source_path": "package.json",
+          "git_blob_sha": "802f3496d2d66887d4124a0fe3fa36452d485f41",
+          "sha256": "e588de15b981fa8c2f952fd28c9ab509dc9a1401892bc56a21d7a32846b039a7"
+        },
+        {
+          "path": "src/data.json",
+          "source_path": "src/data.json",
+          "git_blob_sha": "15645f676c6f981cf2200c5891b59a50a5dd8b87",
+          "sha256": "c66af8c722cc2fbd45167acac7be3925ab06e1271257ab9152580ce51e340e46"
+        },
+        {
+          "path": "src/functions/dishes.ts",
+          "source_path": "src/functions/dishes.ts",
+          "git_blob_sha": "fa533eda2dd0812cfc1990054c603abf903d6933",
+          "sha256": "2cbd9b0ad0af489459511034dfa5ba690190ffeb9f64cbb5b7cd5c73e1c1cc14"
+        },
+        {
+          "path": "src/functions/placeOrder.ts",
+          "source_path": "src/functions/placeOrder.ts",
+          "git_blob_sha": "44bd54c852e15fea35544c13e33c0ac4ed3cafb9",
+          "sha256": "08674b056625a38cf729882a3f6a1a529f704faf0413d4499f348e2de646859c"
+        },
+        {
+          "path": "teamsapp.local.yml",
+          "source_path": "teamsapp.local.yml",
+          "git_blob_sha": "c2da493d689a2b21dae9b07255d19cb502d352b8",
+          "sha256": "08ae166a9d60314d30d1decf5b9226136f7aae4656e93589b38a00a094bbf7cb"
+        },
+        {
+          "path": "teamsapp.yml",
+          "source_path": "teamsapp.yml",
+          "git_blob_sha": "b369b99bd369703035ca855adec2a63b9b879933",
+          "sha256": "8d7e314911d6024c4421200e9d41f0a385afeff557e18cb9191188f595aa433a"
+        },
+        {
+          "path": "tsconfig.json",
+          "source_path": "tsconfig.json",
+          "git_blob_sha": "716af803ec2fa825011f07b4b36e34ba45142392",
+          "sha256": "1b816c51ecdeec11a617a16fc8e0c55dd996bc24221b2d1706925b6e54df5032"
+        }
+      ]
+    },
+    {
+      "repository": "pnp/copilot-connectors-samples",
+      "tree_sha": "d065168013f1c9b1b1f6a1bba38956a18f5989cf",
+      "directory": "upstream/policies-connector",
+      "files": [
+        {
+          "path": "LICENSE",
+          "source_path": "LICENSE",
+          "git_blob_sha": "33637f828c49c7a529628b29eeb0568266ff96da",
+          "sha256": "0054ed3bd79c81e5dd93f5989011c60409f4cdea2f50e9cef9496ed3f8608ac0"
+        },
+        {
+          "path": ".funcignore",
+          "source_path": "samples/nodejs-typescript-policies/.funcignore",
+          "git_blob_sha": "17bd0f697c2d413e7ca64b117dd1456a8fdda716",
+          "sha256": "78fbf2a14ba22d956cb94879c1c6a0a92ea2a74282cbbd29be6e9c90e59411fa"
+        },
+        {
+          "path": ".gitignore",
+          "source_path": "samples/nodejs-typescript-policies/.gitignore",
+          "git_blob_sha": "de70b4daec1a89df585eb81ab174d6c964b74206",
+          "sha256": "f2b585cdabaea6d73564c5b07949b83f7e91d5bb75f74081520123e4964afacc"
+        },
+        {
+          "path": ".vscode/extensions.json",
+          "source_path": "samples/nodejs-typescript-policies/.vscode/extensions.json",
+          "git_blob_sha": "30f59db15a4c48797138f3eaaabf19d38c36a635",
+          "sha256": "2c08ca9bdbb1c009c8f0f409ba6e9aa284624a0c05d96f8fbfb27f297adf0cec"
+        },
+        {
+          "path": ".vscode/launch.json",
+          "source_path": "samples/nodejs-typescript-policies/.vscode/launch.json",
+          "git_blob_sha": "03e3bdccfc7cce116824ad3e51d99e32f51a37a1",
+          "sha256": "68cc83de8cb5252746b3b893eb5cb678af14bb2aa34f8ef6882f8d1d406b6332"
+        },
+        {
+          "path": ".vscode/settings.json",
+          "source_path": "samples/nodejs-typescript-policies/.vscode/settings.json",
+          "git_blob_sha": "fa2d32f7fb4c414d6be5d6e19672277cf3873b11",
+          "sha256": "b3a7ecd2089d95e36d2db43c04306ad835efd40be5ccb89535542656a22a624a"
+        },
+        {
+          "path": ".vscode/tasks.json",
+          "source_path": "samples/nodejs-typescript-policies/.vscode/tasks.json",
+          "git_blob_sha": "8c3d32be75dbbc44fea2e202bb59c8312402ae32",
+          "sha256": "c2537a1fe9594ad0e07f0771f3b3dfc4903043fafc28a30b629275b325211736"
+        },
+        {
+          "path": "README.md",
+          "source_path": "samples/nodejs-typescript-policies/README.md",
+          "git_blob_sha": "2799eeb1a93dd48b9cd121d4ffdc1e03f2f8ba86",
+          "sha256": "161c33b7c0de265b528eb53171323c387c2d7cfc2dd77f13fd0a5b5b0ad996e2"
+        },
+        {
+          "path": "aad.manifest.json",
+          "source_path": "samples/nodejs-typescript-policies/aad.manifest.json",
+          "git_blob_sha": "5bcca57be8cb72a20c55947d014d0314ed3858a3",
+          "sha256": "befecd41cdbe4975b57132898cdac91ba7e718b8b581a17124ed387e8d04b663"
+        },
+        {
+          "path": "assets/sample.json",
+          "source_path": "samples/nodejs-typescript-policies/assets/sample.json",
+          "git_blob_sha": "ded104ff3ae78d3a559ee82360cd7cd9c9b7281f",
+          "sha256": "efcecbd68d1f012858766be1ee9e99afd6dc084317ce260a7bc1e6102acd11d6"
+        },
+        {
+          "path": "assets/search-results.png",
+          "source_path": "samples/nodejs-typescript-policies/assets/search-results.png",
+          "git_blob_sha": "61df985e13e99ee1be4a7436e971e9c067198cc3",
+          "sha256": "0619911df13e3cb16e37957ccc4081b19ee9873f81ef519cd792010a090b05cc"
+        },
+        {
+          "path": "content/financial-services/counter-terrorist-financing-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/financial-services/counter-terrorist-financing-policy.md",
+          "git_blob_sha": "77dfb0cc1046aec66a46cb521ac0e05e01ca38c9",
+          "sha256": "2b971a95334c909194c8cf35b17c78f52b4dae4774afb224ea752c9b5580cf90"
+        },
+        {
+          "path": "content/financial-services/inflation-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/financial-services/inflation-policy.md",
+          "git_blob_sha": "92aa731f84ca640139907ffd92b9605455dc090b",
+          "sha256": "183b3a35010c0f8eac7160b794317f1d30ae43b42f0539edb6880da82229e237"
+        },
+        {
+          "path": "content/financial-services/interest-rate-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/financial-services/interest-rate-policy.md",
+          "git_blob_sha": "499010c5ea6adb9dee7720246aa03524d6f13b51",
+          "sha256": "1ed82aaba5ed61c3473e791047ccef2cb94b955fdd727d961e5b5e5e76eb4bda"
+        },
+        {
+          "path": "content/financial-services/procure-to-pay-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/financial-services/procure-to-pay-policy.md",
+          "git_blob_sha": "4514dd2ca8f0ba3623749b8481b3caf341abbebc",
+          "sha256": "d15328842f273d5dc15d43935fd20b7f164fa67931936d3d43697d737121d1eb"
+        },
+        {
+          "path": "content/financial-services/quote-to-cash-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/financial-services/quote-to-cash-policy.md",
+          "git_blob_sha": "50ec27539867594e0fecf120c5b8f3acb3790e7a",
+          "sha256": "74869f059441faf135bfcb20c1fa60223f1c5f4a4cb2f5b699db99f57100ad92"
+        },
+        {
+          "path": "content/healthcare/chronic-pain-treatment-research.md",
+          "source_path": "samples/nodejs-typescript-policies/content/healthcare/chronic-pain-treatment-research.md",
+          "git_blob_sha": "6419c5e0723afa4ce94a1fe6bb2724ededb405f3",
+          "sha256": "3bf73ec94a4e7e27ac7abbbcb59d04abaf2499f3cf4455284e1247ece0025cd4"
+        },
+        {
+          "path": "content/healthcare/equipment-calibration-procedure.md",
+          "source_path": "samples/nodejs-typescript-policies/content/healthcare/equipment-calibration-procedure.md",
+          "git_blob_sha": "7c9dcd5fb7d127e6873b2ad965d354d974edface",
+          "sha256": "424997e88933da958ed0da2745ccded9dc91444515d108b6c6fc6a34266cec1a"
+        },
+        {
+          "path": "content/healthcare/imfinzi-treatment-research.md",
+          "source_path": "samples/nodejs-typescript-policies/content/healthcare/imfinzi-treatment-research.md",
+          "git_blob_sha": "0c2114abbe7ba4cde7ef8b0cf592bc1eb3da2d82",
+          "sha256": "a5e115163bf1cfe7ba3fd4f138757def80e8a07a3578577a0e326e6efd8472b5"
+        },
+        {
+          "path": "content/healthcare/latest-advances-oncology-research.md",
+          "source_path": "samples/nodejs-typescript-policies/content/healthcare/latest-advances-oncology-research.md",
+          "git_blob_sha": "823860615c6bf920189bf12221829f5cc3493fd6",
+          "sha256": "97fc35522780967172d34b357b3da15cfd734a35bd8bc5672dc6239b1cae94f4"
+        },
+        {
+          "path": "content/healthcare/lorlatinib-treatment-research.md",
+          "source_path": "samples/nodejs-typescript-policies/content/healthcare/lorlatinib-treatment-research.md",
+          "git_blob_sha": "ac984b1f4a0b6c38da56940485a92e433d988a2d",
+          "sha256": "f9e9d09ea922ea88731fa68859cb04c366448a8fd0d6515fe13d0950d81bda9e"
+        },
+        {
+          "path": "content/healthcare/neoantigen-immunotherapy-research.md",
+          "source_path": "samples/nodejs-typescript-policies/content/healthcare/neoantigen-immunotherapy-research.md",
+          "git_blob_sha": "6dfdf0a976685b7a52707842a27272d82bcdc5f4",
+          "sha256": "e1b3409db5c79de79383d303064b01eca01e96a176397fa945c4820a6b55defe"
+        },
+        {
+          "path": "content/healthcare/product-distribution-procedure.md",
+          "source_path": "samples/nodejs-typescript-policies/content/healthcare/product-distribution-procedure.md",
+          "git_blob_sha": "727cf0e4786b8a18ff45a7f874d72ce4e9d76fc9",
+          "sha256": "5690534a7393217d993794f44af09823146d83c05dcb011812cdf25ea126ac96"
+        },
+        {
+          "path": "content/it/acceptable-use-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/acceptable-use-policy.md",
+          "git_blob_sha": "6e3269c845e766414d91e4171edaca5c92226145",
+          "sha256": "d537ecc76292dc0db26f41241d91fbb39f30af06e85a2f18f8625c02d0989646"
+        },
+        {
+          "path": "content/it/bring-your-own-device.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/bring-your-own-device.md",
+          "git_blob_sha": "b2ad20f7d892dc6bbfc6c615f95bf87079cfb102",
+          "sha256": "82c8b731eb1e4879dcf0ba3cb42772502c00209948b88b6ddca0c168cfcf8f44"
+        },
+        {
+          "path": "content/it/data-protection-and-privacy-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/data-protection-and-privacy-policy.md",
+          "git_blob_sha": "fdba5b55409013de38272a26d9cd01bcd28a6479",
+          "sha256": "3f3838ef5ea76cd27e051851e19df43eab2178b928444fd50426219d5a07b3ae"
+        },
+        {
+          "path": "content/it/disaster-recovery-and-business-continuity-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/disaster-recovery-and-business-continuity-policy.md",
+          "git_blob_sha": "eae8ca7776d85de0c906a15434178a084daf67be",
+          "sha256": "f9b5183bbed12af5861c2c72e6468fb3f62167381ded969d3d95ede0c9784833"
+        },
+        {
+          "path": "content/it/incident-response-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/incident-response-policy.md",
+          "git_blob_sha": "1e3188e1f7053ec354e8a3816749d54ea8fe9f18",
+          "sha256": "3c08c5832ecc5ae7c2c0ce437f4ce61d4fe788927296c8920c416a82b12d5257"
+        },
+        {
+          "path": "content/it/information-security-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/information-security-policy.md",
+          "git_blob_sha": "25c64ef2225196493a90c79c93e1a3b0ec5a9a63",
+          "sha256": "8b3e8cf619eeb9a8bc5206312d4582254bb729687f921e52252c7b16589267d9"
+        },
+        {
+          "path": "content/it/it-asset-management-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/it-asset-management-policy.md",
+          "git_blob_sha": "5bae997d1d7ff69b99e553cc2d6a248b3ca3133a",
+          "sha256": "274b3c7804fe3938939c4ecd547f754f389c22ce36954e145bdf2733bbf1f0ef"
+        },
+        {
+          "path": "content/it/password-management-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/password-management-policy.md",
+          "git_blob_sha": "f62f25bbf13043f1662fc9a68feff2f35a7f45c7",
+          "sha256": "150d9af72c1b779a7d490eae502453c0d0a89a00694843799c9023660191f8a3"
+        },
+        {
+          "path": "content/it/remote-work-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/remote-work-policy.md",
+          "git_blob_sha": "95e2a4484748844335957f6348358e3025632c8b",
+          "sha256": "990bd7fd182e4fe28a1d5c69c840c536b9b607ba172aade377292cc592abd243"
+        },
+        {
+          "path": "content/it/software-and-hardware-management-policy.md",
+          "source_path": "samples/nodejs-typescript-policies/content/it/software-and-hardware-management-policy.md",
+          "git_blob_sha": "3c88a75470eb9c6276d57c8419c5ff1eeadeccb3",
+          "sha256": "a0ecaf0ae8493d0a169f898fdebe53ce5932a3e1dd5f1311bdfe825633fd3528"
+        },
+        {
+          "path": "env/.env.dev",
+          "source_path": "samples/nodejs-typescript-policies/env/.env.dev",
+          "git_blob_sha": "70d41d005b152598af6a3d2927b98b94670742c2",
+          "sha256": "00b9bc77bef742076b95b26990be78d7c7dfdc0200fa60cd7a720f689b1b2c05"
+        },
+        {
+          "path": "env/.env.local",
+          "source_path": "samples/nodejs-typescript-policies/env/.env.local",
+          "git_blob_sha": "b13cd20997ae4b1f2d5f75e5b44691e6579f97ec",
+          "sha256": "6d2c710b0a2e9c847c62db3ce036119904bae78573ee2bd818800cd642413bc2"
+        },
+        {
+          "path": "host.json",
+          "source_path": "samples/nodejs-typescript-policies/host.json",
+          "git_blob_sha": "9df913614d9970af7494aa9c6aade6416ede87e4",
+          "sha256": "dd2af916a2441d9e97f1b4b23ff6b94253a745261f30f23a040053430e78aa5f"
+        },
+        {
+          "path": "infra/azure.bicep",
+          "source_path": "samples/nodejs-typescript-policies/infra/azure.bicep",
+          "git_blob_sha": "e0c463753c6a55d70ecd2dc7eb263c5e7f2dab68",
+          "sha256": "6a4a9c2bcc42a2a3f920e90351c90263df00913b1e6900d1c4d6ad0182cd8d15"
+        },
+        {
+          "path": "infra/azure.parameters.json",
+          "source_path": "samples/nodejs-typescript-policies/infra/azure.parameters.json",
+          "git_blob_sha": "d4ca72d513de779d2109497f5393f4cb53375a6e",
+          "sha256": "a2af916723ffd3918df45d02fc638de3edfe0367d6a320f34bb9dd1a905ba0bc"
+        },
+        {
+          "path": "m365agents.local.yml",
+          "source_path": "samples/nodejs-typescript-policies/m365agents.local.yml",
+          "git_blob_sha": "c19a769752ab37d58c58b51414d78ed13fd1f7c4",
+          "sha256": "7bf0d6ff97b9ebe84908cb7944727fb52a62137aa0f96c016f86744bf6890270"
+        },
+        {
+          "path": "m365agents.yml",
+          "source_path": "samples/nodejs-typescript-policies/m365agents.yml",
+          "git_blob_sha": "0adda28ba61015d9f778d4ec7c3ccfcb41022ba8",
+          "sha256": "510bc76ac9db78c6e2cd227fceb28468867d497152860977518b1b6d0597c99c"
+        },
+        {
+          "path": "package-lock.json",
+          "source_path": "samples/nodejs-typescript-policies/package-lock.json",
+          "git_blob_sha": "a79e322deee33a09ab1b7b91ac7b81d4ae92b7ce",
+          "sha256": "95770fd670d49d747d8ef732b9db7bf7cebd6927a6df40aa004aefbc3fba725e"
+        },
+        {
+          "path": "package.json",
+          "source_path": "samples/nodejs-typescript-policies/package.json",
+          "git_blob_sha": "84863b88ba9fe04ee60f4edb4a0b9b3712de873f",
+          "sha256": "0596c273e56ee1aa82494ecde67079b9b87319dda6fe6d69222600a5f78c3923"
+        },
+        {
+          "path": "scripts/admin-consent.js",
+          "source_path": "samples/nodejs-typescript-policies/scripts/admin-consent.js",
+          "git_blob_sha": "61295af87c771ea821d17d1d690a7c1947cd2d0f",
+          "sha256": "11208a74c3b1795356b2f7d6df59969763d49fab1d3922cb04173bcd2b2eeb2c"
+        },
+        {
+          "path": "src/config.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/config.ts",
+          "git_blob_sha": "2273211baf95235fe4f7d71374972735adb073f8",
+          "sha256": "6f8dfead2b8cc4589780c42cc7e899161190a1dcfb1304930190ae4181d1691c"
+        },
+        {
+          "path": "src/connection.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/connection.ts",
+          "git_blob_sha": "4567cb4ab4b3a884a8152e9241a21c7f8140dba4",
+          "sha256": "089d269c6642c4fdc6d8902f6d88c10231beb9313bb4acacf7879aed5d197ac1"
+        },
+        {
+          "path": "src/custom/getExternalItemFromItem.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/custom/getExternalItemFromItem.ts",
+          "git_blob_sha": "bd0910c6193cd5998fc39c9fd1b89c4bf15a3f43",
+          "sha256": "ab2e835f15bc0e1e6c090fc6dc4c5f608c60a2b37859ef7c02feadff22ac0f8a"
+        },
+        {
+          "path": "src/custom/getItemFromDocument.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/custom/getItemFromDocument.ts",
+          "git_blob_sha": "90fa5e4f773e8e6b33b84e283b38dbf72d4d6caa",
+          "sha256": "c730df234571fe1e270a7f032dc0b31e4e4bc319c130786300a5bbb0e3fc8d38"
+        },
+        {
+          "path": "src/functions/connections.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/functions/connections.ts",
+          "git_blob_sha": "24655cce0ea1924393dd67d9d347ade757f91fe1",
+          "sha256": "3cd2be89a597e1771b04bd6e0ca6c89225877a9e1e4fec96b3563f2a75a4b991"
+        },
+        {
+          "path": "src/graphClient.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/graphClient.ts",
+          "git_blob_sha": "eb88fe5b90c5691ec7dbe781d09a57740e9d3445",
+          "sha256": "9d178677e30cf92e4798f5f60dc9e71450b4e35282bda554700c051fdab8e722"
+        },
+        {
+          "path": "src/ingest.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/ingest.ts",
+          "git_blob_sha": "8c3a5be8edf65700596bbd13bc91fc97ff613848",
+          "sha256": "ad4e1716a10613d3d459f5c15e70c722119e685a37449c7a23fb587b76787440"
+        },
+        {
+          "path": "src/longRunningOperationMiddleware.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/longRunningOperationMiddleware.ts",
+          "git_blob_sha": "89c63a7c8e8d8bc397804f48ab32d6116f290334",
+          "sha256": "22c4ccbd7ce3527649570c6255ad92457a00cc429264238831d58c28ab9398a9"
+        },
+        {
+          "path": "src/models/Config.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/models/Config.ts",
+          "git_blob_sha": "dec96948b27e500b540e9a02f16e7655ace20fb4",
+          "sha256": "083e818b8f2b879242ffecd16da586175b0d81e76508b4a39938e606f907817b"
+        },
+        {
+          "path": "src/models/Item.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/models/Item.ts",
+          "git_blob_sha": "b490d8d538f55e76dd7375038eafe80b406722e3",
+          "sha256": "b4bd48415c2a9747ff7f5bcdc4fea279bf41866859e903d4e8c6ca89f42146d8"
+        },
+        {
+          "path": "src/references/schema.json",
+          "source_path": "samples/nodejs-typescript-policies/src/references/schema.json",
+          "git_blob_sha": "a81c194c5876de3f1c5cf7b0539e2515c18905fd",
+          "sha256": "31a0476c0f3e759c48c4f16c6c8e1159bad26c1d86b6da7723ec57624f01c770"
+        },
+        {
+          "path": "src/references/template.data.json",
+          "source_path": "samples/nodejs-typescript-policies/src/references/template.data.json",
+          "git_blob_sha": "9399136f57a6c03d08f42310aed24a93814a554a",
+          "sha256": "e49ee09d9ba92ea9e74214e25331b5816ef39c2ba18b566ff613679d6821f7e6"
+        },
+        {
+          "path": "src/references/template.json",
+          "source_path": "samples/nodejs-typescript-policies/src/references/template.json",
+          "git_blob_sha": "393d7b3ee7dcdb9148b17b2dc02d3b46bf07e2e6",
+          "sha256": "2687c00b352294653067e340dc0dbbf3fda20de5e6880fdef4ffaa0fe646a4ac"
+        },
+        {
+          "path": "src/schema.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/schema.ts",
+          "git_blob_sha": "43d8c2bb6d793266d58b03e6f9e15200838dc5a2",
+          "sha256": "1b0fb2674ccd1f016b7325954df56b35a5a52a59330c73674066d7113af8b161"
+        },
+        {
+          "path": "src/services/itemsService.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/services/itemsService.ts",
+          "git_blob_sha": "b29421c51d85635b278d311bd2f7a681c37e8ac1",
+          "sha256": "86808704b7792b6bf523bc538b00875eedbea681d268aebf7036373fb474c141"
+        },
+        {
+          "path": "src/utils.ts",
+          "source_path": "samples/nodejs-typescript-policies/src/utils.ts",
+          "git_blob_sha": "f850e3944674c9e30f5c8f654b7ac8056426d5ef",
+          "sha256": "be9e9d62083fa9dd741ddae204b455df117d203400f59874724401d392489179"
+        },
+        {
+          "path": "tsconfig.json",
+          "source_path": "samples/nodejs-typescript-policies/tsconfig.json",
+          "git_blob_sha": "dad771208ce4a302c7cd8773047196fe00b616f1",
+          "sha256": "ff4033bf4616b41aafac3d2b28ca836ca49bd4a7d3e9189bc7f856d20515a50f"
+        }
+      ]
+    }
+  ]
+}

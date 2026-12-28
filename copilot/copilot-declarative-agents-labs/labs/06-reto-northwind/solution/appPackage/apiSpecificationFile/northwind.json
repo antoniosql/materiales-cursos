@@ -1,0 +1,297 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Northwind para el aula",
+    "version": "1.0.0",
+    "description": "Contrato docente de solo lectura para el endpoint del reto de Microsoft Learn."
+  },
+  "servers": [
+    {
+      "url": "https://services.odata.org/northwind/northwind.svc"
+    }
+  ],
+  "paths": {
+    "/Customers": {
+      "get": {
+        "operationId": "getCustomers",
+        "summary": "Buscar clientes",
+        "description": "Recupera una página de clientes de Northwind. Usa filtros cuando sea posible.",
+        "parameters": [
+          {
+            "name": "$format",
+            "in": "query",
+            "required": true,
+            "description": "Formato de respuesta. Envía siempre json.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ],
+              "default": "json"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "required": false,
+            "description": "Número máximo de resultados; entre 1 y 20. No representa la colección completa.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 5
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "required": false,
+            "description": "Filtro OData. Ejemplo: CustomerID eq 'ALFKI'.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "description": "Página de resultados, no necesariamente la colección completa",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "CustomerID": {
+                            "type": "string",
+                            "description": "Identificador del cliente"
+                          },
+                          "CompanyName": {
+                            "type": "string",
+                            "description": "Razón social"
+                          },
+                          "ContactName": {
+                            "type": "string",
+                            "description": "Persona de contacto"
+                          },
+                          "City": {
+                            "type": "string",
+                            "description": "Ciudad"
+                          },
+                          "Country": {
+                            "type": "string",
+                            "description": "País"
+                          }
+                        }
+                      }
+                    },
+                    "odata.nextLink": {
+                      "type": "string",
+                      "description": "Siguiente página si existe"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtro o parámetros incorrectos"
+          },
+          "404": {
+            "description": "Recurso no encontrado"
+          }
+        }
+      }
+    },
+    "/Customers('{customerId}')": {
+      "get": {
+        "operationId": "getCustomer",
+        "summary": "Consultar un cliente",
+        "description": "Obtiene un único cliente por su CustomerID, por ejemplo ALFKI.",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "description": "Identificador exacto del cliente, por ejemplo ALFKI.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]+$"
+            }
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "required": true,
+            "description": "Formato de respuesta. Envía siempre json.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "CustomerID": {
+                      "type": "string",
+                      "description": "Identificador del cliente"
+                    },
+                    "CompanyName": {
+                      "type": "string",
+                      "description": "Razón social"
+                    },
+                    "ContactName": {
+                      "type": "string",
+                      "description": "Persona de contacto"
+                    },
+                    "City": {
+                      "type": "string",
+                      "description": "Ciudad"
+                    },
+                    "Country": {
+                      "type": "string",
+                      "description": "País"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtro o parámetros incorrectos"
+          },
+          "404": {
+            "description": "Recurso no encontrado"
+          }
+        }
+      }
+    },
+    "/Orders": {
+      "get": {
+        "operationId": "getOrders",
+        "summary": "Consultar pedidos",
+        "description": "Recupera una página de pedidos; filtra por cliente y ordena por fecha si buscas los más recientes.",
+        "parameters": [
+          {
+            "name": "$format",
+            "in": "query",
+            "required": true,
+            "description": "Formato de respuesta. Envía siempre json.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ],
+              "default": "json"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "required": false,
+            "description": "Número máximo de resultados; entre 1 y 20. No representa la colección completa.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 5
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "required": false,
+            "description": "Filtro OData. Ejemplo: CustomerID eq 'ALFKI'.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "required": false,
+            "description": "Ordenación de pedidos. Usa OrderDate desc para los recientes.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OrderDate desc",
+                "OrderDate asc",
+                "OrderID desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "array",
+                      "description": "Página de resultados, no necesariamente la colección completa",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "OrderID": {
+                            "type": "integer",
+                            "description": "Identificador del pedido"
+                          },
+                          "CustomerID": {
+                            "type": "string",
+                            "description": "Identificador del cliente"
+                          },
+                          "OrderDate": {
+                            "type": "string",
+                            "description": "Fecha de pedido en la representación del servicio"
+                          },
+                          "ShipName": {
+                            "type": "string",
+                            "description": "Destinatario"
+                          },
+                          "ShipCountry": {
+                            "type": "string",
+                            "description": "País de envío"
+                          },
+                          "Freight": {
+                            "type": "string",
+                            "description": "Importe de transporte serializado por OData"
+                          }
+                        }
+                      }
+                    },
+                    "odata.nextLink": {
+                      "type": "string",
+                      "description": "Siguiente página si existe"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtro o parámetros incorrectos"
+          },
+          "404": {
+            "description": "Recurso no encontrado"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "1.1.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "name": {
+    "short": "Mix eléctrico de España",
+    "full": "Laboratorio del mix eléctrico de España"
+  },
+  "description": {
+    "short": "Interpreta la generación eléctrica española y calcula su cuota renovable.",
+    "full": "Consulta la generación mensual por tecnología de Red Eléctrica, calcula qué parte procede de fuentes renovables y explica el resultado con los datos del mes."
+  },
+  "developer": {
+    "name": "${{PUBLISHER_NAME}}",
+    "websiteUrl": "${{PUBLISHER_WEBSITE_URL}}",
+    "privacyUrl": "${{PUBLISHER_PRIVACY_URL}}",
+    "termsOfUseUrl": "${{PUBLISHER_TERMS_URL}}"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#17665A",
+  "agentSkills": [
+    {
+      "folder": "skills/interpretar-mix"
+    },
+    {
+      "folder": "skills/calcular-cuota-renovable"
+    }
+  ],
+  "validDomains": ["apidatos.ree.es"],
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "declarativeAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.1/schema.json",
+  "schema_version": "v2.1",
+  "namespace": "northwind",
+  "name_for_human": "Northwind",
+  "description_for_human": "Consulta clientes y pedidos de ejemplo",
+  "description_for_model": "API de solo lectura para consultar clientes y pedidos de Northwind. Envía siempre $format=json.",
+  "functions": [
+    {
+      "name": "getCustomers",
+      "description": "Recupera una página de clientes de Northwind. Usa filtros cuando sea posible.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.value",
+          "properties": {
+            "title": "$.CompanyName",
+            "subtitle": "$.Country"
+          },
+          "static_template": {
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "type": "AdaptiveCard",
+            "version": "1.5",
+            "body": [
+              {
+                "type": "TextBlock",
+                "text": "${CompanyName}",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "type": "FactSet",
+                "facts": [
+                  {
+                    "title": "Cliente",
+                    "value": "${CustomerID} "
+                  },
+                  {
+                    "title": "Contacto",
+                    "value": "${ContactName} "
+                  },
+                  {
+                    "title": "Ciudad",
+                    "value": "${City} "
+                  },
+                  {
+                    "title": "País",
+                    "value": "${Country} "
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "getCustomer",
+      "description": "Obtiene un único cliente por su CustomerID, por ejemplo ALFKI.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.CompanyName",
+            "subtitle": "$.Country"
+          },
+          "static_template": {
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "type": "AdaptiveCard",
+            "version": "1.5",
+            "body": [
+              {
+                "type": "TextBlock",
+                "text": "${CompanyName}",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "type": "FactSet",
+                "facts": [
+                  {
+                    "title": "Cliente",
+                    "value": "${CustomerID} "
+                  },
+                  {
+                    "title": "Contacto",
+                    "value": "${ContactName} "
+                  },
+                  {
+                    "title": "Ciudad",
+                    "value": "${City} "
+                  },
+                  {
+                    "title": "País",
+                    "value": "${Country} "
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "getOrders",
+      "description": "Recupera una página de pedidos; filtra por cliente y ordena por fecha si buscas los más recientes.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.value",
+          "properties": {
+            "title": "$.OrderID",
+            "subtitle": "$.CustomerID"
+          },
+          "static_template": {
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "type": "AdaptiveCard",
+            "version": "1.5",
+            "body": [
+              {
+                "type": "TextBlock",
+                "text": "Pedido ${OrderID}",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "type": "FactSet",
+                "facts": [
+                  {
+                    "title": "Cliente",
+                    "value": "${CustomerID} "
+                  },
+                  {
+                    "title": "Fecha",
+                    "value": "${OrderDate} "
+                  },
+                  {
+                    "title": "Destinatario",
+                    "value": "${ShipName} "
+                  },
+                  {
+                    "title": "País",
+                    "value": "${ShipCountry} "
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "apiSpecificationFile/northwind.json"
+      },
+      "run_for_functions": [
+        "getCustomers",
+        "getCustomer",
+        "getOrders"
+      ]
+    }
+  ]
+}

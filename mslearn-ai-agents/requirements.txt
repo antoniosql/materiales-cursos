@@ -1,0 +1,36 @@
+# Python 3.13. Desde la raiz: python -m pip install -r requirements.txt
+# Dependencias de las comprobaciones del repositorio.
+-r tools/checks/requirements.txt
+
+# Para ejecutar un laboratorio, usa un entorno virtual dedicado e instala su
+# manifiesto. Por ejemplo, desde la raiz:
+# python -m pip install -r Labfiles/03-mcp-integration/Python/requirements.txt
+#
+# Los laboratorios fijan versiones distintas de Azure AI Projects, Agent
+# Framework y A2A SDK. Instala solo el manifiesto del laboratorio o solucion
+# que vayas a ejecutar.
+#
+# Manifiestos de los laboratorios y sus soluciones:
+# -r Labfiles/01-build-agent-portal-and-vscode/Python/requirements.txt
+# -r Labfiles/02-agent-custom-tools/Python/requirements.txt
+# -r Labfiles/03-mcp-integration/Python/requirements.txt
+# -r Labfiles/04-integrate-agent-with-foundry-iq/Python/requirements.txt
+# -r Labfiles/05a-m365-teams-integration/Python/requirements.txt
+# -r Labfiles/07-agent-framework/python/requirements.txt
+# -r Labfiles/08-agent-orchestration/Python/requirements.txt
+# -r Labfiles/09-build-remote-agents-with-a2a/python/requirements.txt
+# -r Labfiles/A-build-and-extend-ai-agents/Python/hosted_agent/requirements.txt
+# -r Labfiles/A-build-and-extend-ai-agents/Python/requirements.txt
+# -r Labfiles/A-build-and-extend-ai-agents/Solution/Python/hosted_agent/requirements.txt
+# -r Labfiles/A-build-and-extend-ai-agents/Solution/Python/requirements.txt
+# -r Labfiles/B-integrate-agents-with-enterprise-knowledge-and-m365/Python/requirements.txt
+# -r Labfiles/B-integrate-agents-with-enterprise-knowledge-and-m365/Solution/Python/requirements.txt
+# -r Labfiles/C-build-multi-agent-solutions-with-agent-framework/Python/requirements.txt
+# -r Labfiles/C-build-multi-agent-solutions-with-agent-framework/Solution/Python/requirements.txt
+# -r Labfiles/D-observe-evaluate-and-secure-agents/Python/requirements.txt
+# -r Labfiles/D-observe-evaluate-and-secure-agents/Solution/Python/requirements.txt
+#
+# Herramientas externas segun la practica: Azure CLI para az login, Azure
+# Developer CLI (azd) y un motor Docker en ejecucion para la practica 05a,
+# y Node.js para la actividad de Work IQ.
+# Consulta las instrucciones de cada practica para configurar Azure y Microsoft 365.
