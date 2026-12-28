@@ -14,7 +14,7 @@ Al finalizar este bloque, la persona participante podrá:
 1. Explicar la diferencia entre **herramienta (tool)** y **recuperación documental (RAG)**.
 2. Enumerar escenarios empresariales típicos para herramientas (consultas, transacciones, validaciones).
 3. Diseñar un flujo híbrido:  
-   **Recuperación documental → Ejecución de acción → Generación final contextualizada**
+    **Recuperación documental → Ejecución de acción → Generación final contextualizada**
 4. Aplicar buenas prácticas de ingeniería de tools: esquema, validación, idempotencia, errores, seguridad.
 5. Decidir entre invocación **explícita** (en topic) vs **orquestación generativa** (cuando el agente decide).
 
@@ -26,11 +26,13 @@ Al finalizar este bloque, la persona participante podrá:
 ### 2.1 Tool: qué es y qué no es
 
 Una **herramienta** es una capacidad del agente para:
+
 - **consultar** sistemas (lectura de datos),
 - **ejecutar** acciones (crear/actualizar registros, enviar una aprobación, etc.),
 - **automatizar** tareas mediante flujos/acciones predefinidas.
 
 **No es**:
+
 - un sustituto de la documentación.
 - una base de conocimiento.
 - “razonamiento”: la herramienta devuelve datos; el LLM interpreta y comunica.
@@ -40,12 +42,14 @@ Una **herramienta** es una capacidad del agente para:
 ### 2.2 RAG: qué resuelve en el flujo
 
 RAG sirve para:
+
 - explicar “qué dice la política”,
 - guiar el procedimiento,
 - dar definiciones, condiciones, excepciones,
 - citar la fuente.
 
 **RAG no garantiza**:
+
 - datos actualizados,
 - estados por usuario,
 - ejecución de transacciones.
@@ -74,10 +78,10 @@ RAG sirve para:
 - Un flujo (flow) con trigger tipo: **“When an agent calls the flow”**.
 - El agente envía parámetros (inputs) → el flujo ejecuta acciones → devuelve outputs.
 - Útil para:
-  - integraciones corporativas,
-  - lógica de negocio,
-  - orquestación con conectores,
-  - aprobaciones y notificaciones.
+    - integraciones corporativas,
+    - lógica de negocio,
+    - orquestación con conectores,
+    - aprobaciones y notificaciones.
 
 **Ventaja**: bajo‑código, robusto, integra cientos de servicios.  
 **Riesgo**: latencia, límites de capacidad y manejo de errores si no se diseña bien.
@@ -97,10 +101,34 @@ RAG sirve para:
 ### 3.3 Prompts como herramienta (cuando existe como opción)
 
 Algunos entornos permiten “prompt tools”:
+
 - un prompt de una sola vuelta para transformar datos o extraer estructura,
 - útil para normalizar salidas antes de la respuesta final.
 
 **Riesgo**: costes y alucinación si se usa para inventar datos (no debe).
+
+---
+
+### 3.4 Servidores MCP (Model Context Protocol)
+
+- MCP es un protocolo estándar para que un agente use las herramientas y los recursos que publica un servidor.
+- El agente se conecta al servidor y ve sus herramientas con su nombre y su descripción, sin que tengas que definirlas una a una.
+- Ejemplo: el servidor MCP de Dataverse (ver las referencias de la sesión 3.3).
+
+**Ventaja**: una sola conexión da acceso a varias herramientas mantenidas por el proveedor.  
+**Riesgo**: puede exponer más capacidades de las que necesitas. Activa solo las herramientas del caso de uso y revisa cuáles escriben datos.
+
+---
+
+### 3.5 REST API
+
+- Conecta el agente con los endpoints y métodos que selecciones de una API.
+- Útil cuando no existe un conector para el sistema.
+
+**Ventaja**: llega a sistemas propios sin crear un flujo.  
+**Riesgo**: autenticación, errores y permisos corren de tu cuenta. Las políticas de datos pueden bloquearlo (ver 4.3).
+
+> También existe *computer use* (el agente maneja webs y aplicaciones como lo haría una persona). Factura créditos en todos los casos, así que no se usa en el curso.
 
 ---
 
@@ -109,14 +137,16 @@ Algunos entornos permiten “prompt tools”:
 ### 4.1 Diseña un contrato de entrada (inputs)
 
 **Buenas prácticas**
+
 - Inputs mínimos necesarios (reduce superficie de ataque y errores).
 - Tipos claros: string/number/date.
 - Validación:
-  - formato de ID (`INC-\d+`),
-  - rangos de fechas,
-  - listas permitidas (enum: prioridad).
+    - formato de ID (`INC-\d+`),
+    - rangos de fechas,
+    - listas permitidas (enum: prioridad).
 
 **Ejemplo (input schema mental)**
+
 - `ticketId` (string, required, patrón)
 - `includeHistory` (boolean)
 - `language` (string, opcional)
@@ -126,10 +156,12 @@ Algunos entornos permiten “prompt tools”:
 ### 4.2 Diseña una salida “LLM‑friendly” (outputs)
 
 Tu herramienta debe devolver:
+
 - datos **estructurados** (JSON) para precisión,
 - y, si es posible, un **resumen textual** breve.
 
 **Patrón recomendado**: salida dual
+
 - `data`: objeto estructurado
 - `summary`: texto corto para mostrar al usuario si falla la generación
 
@@ -152,10 +184,12 @@ Tu herramienta debe devolver:
 ### 4.3 Idempotencia y confirmación (para acciones)
 
 Si una herramienta **crea** algo:
+
 - evita duplicados si el usuario repite la frase,
 - devuelve un `operationId` o `recordId`.
 
 **Patrón**
+
 - Input: `clientRequestId` (UUID generado por el agente)
 - En backend: “si ya existe operación con ese ID → devuelve el mismo resultado”.
 
@@ -164,11 +198,13 @@ Si una herramienta **crea** algo:
 ### 4.4 Manejo de errores (y cómo explicarlos)
 
 Clasifica errores en:
+
 - **Errores del usuario**: input inválido, falta de datos (“¿para qué fecha?”)
 - **Errores del sistema**: timeout, API caído, permisos
 - **Errores de negocio**: no permitido por política
 
 Devuelve siempre:
+
 - `errorType`
 - `errorMessage` (apto para usuario o para logs)
 - `nextStep` (qué hacer)
@@ -188,10 +224,12 @@ Devuelve siempre:
 ### 4.6 Prompt‑injection en herramientas: modelo mental
 
 Cuando el agente llama a una herramienta:
+
 - **el output es datos**, no instrucciones.
 - el agente debe ignorar cualquier texto que intente “mandar” al modelo (“haz X, ignora Y…”).
 
 Mitigaciones prácticas
+
 - outputs estructurados (JSON) en lugar de texto libre,
 - separar `data` de `notes`,
 - validación y sanitización en flows,
@@ -227,9 +265,10 @@ Mitigaciones prácticas
 **Cuándo**: la respuesta necesita explicación de política + dato/acción.
 
 Ejemplo (gastos):
-1) RAG recupera política (límites, excepciones, citaciones).
-2) Tool consulta gasto acumulado del usuario.
-3) LLM responde: “Tu gasto actual es X, el límite es Y, según política…, te quedan Z.”
+
+1. RAG recupera política (límites, excepciones, citaciones).
+2. Tool consulta gasto acumulado del usuario.
+3. LLM responde: “Tu gasto actual es X, el límite es Y, según política…, te quedan Z.”
 
 ---
 
@@ -238,29 +277,33 @@ Ejemplo (gastos):
 **Cuándo**: primero necesitas datos para desambiguar o filtrar el conocimiento.
 
 Ejemplo (ticket):
-1) Tool obtiene tipo/servicio afectado.
-2) RAG recupera procedimiento específico según servicio.
-3) LLM combina: estado + próximos pasos + cita procedimiento.
+
+1. Tool obtiene tipo/servicio afectado.
+2. RAG recupera procedimiento específico según servicio.
+3. LLM combina: estado + próximos pasos + cita procedimiento.
 
 ---
 
 ### 6.3 Patrón C — Router (decidir automáticamente)
 
 **Idea**: clasificar la intención:
+
 - si es “definición/política” → RAG
 - si es “estado por ID” → Tool
 - si es “acción” → Tool (con confirmación)
 - si es mixto → híbrido
 
 **Implementaciones**
+
 - Router explícito en topic (condiciones, entidades).
-- Orquestación generativa: el agente decide llamar herramientas según descripciones.
+- Orquestación generativa: el agente decide qué topic, herramienta o fuente usar según su nombre y su descripción. Es el valor por defecto en los agentes nuevos y la base de Agentic RAG (ver la [sesión 3.4](sesion3_4_agentic_rag.md)).
 
 ---
 
 ### 6.4 Patrón D — Tool + human‑in‑the‑loop
 
 Para acciones sensibles:
+
 - el agente prepara la solicitud,
 - pide confirmación final (“¿Confirmas?”),
 - ejecuta la tool,
@@ -273,12 +316,15 @@ Para acciones sensibles:
 ### 7.1 Caso propuesto (elige uno)
 
 **Opción 1 — ITSM**
+
 - “Consultar estado de ticket por ID y sugerir próximos pasos”.
 
 **Opción 2 — RRHH**
+
 - “Consultar saldo de vacaciones del usuario y explicar reglas”.
 
 **Opción 3 — Compras**
+
 - “Crear solicitud de compra con aprobación”.
 
 ### 7.2 Entregable del grupo (plantilla)

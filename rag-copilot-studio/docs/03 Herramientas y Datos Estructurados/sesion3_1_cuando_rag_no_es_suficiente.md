@@ -39,6 +39,7 @@ Al finalizar este bloque, la persona participante podrá:
 
 ### 3.1 Qué significa “dinámica”
 Datos que cambian en intervalos cortos:
+
 - disponibilidad de sistemas, incidentes activos,
 - precios, stock,
 - estado de un envío,
@@ -55,6 +56,7 @@ Datos que cambian en intervalos cortos:
 
 #### Ejemplo
 Usuario: “¿Está el servicio X caído ahora?”  
+
 - **Tool**: consulta a monitorización / status page interna  
 - **LLM**: “Ahora mismo hay un incidente P2 abierto desde las 09:12; impacto…; próximos pasos…”
 
@@ -64,6 +66,7 @@ Usuario: “¿Está el servicio X caído ahora?”
 
 ### 4.1 Qué es “transaccional”
 Acciones que crean o modifican estado:
+
 - crear un ticket,
 - aprobar una solicitud,
 - registrar una compra,
@@ -74,18 +77,20 @@ Acciones que crean o modifican estado:
 ### 4.2 Por qué RAG no basta
 RAG **no ejecuta** acciones; solo recupera texto y redacta.
 Si intentas simular la transacción con texto:
+
 - el usuario cree que “se hizo” cuando no se hizo (riesgo operativo),
 - no hay auditoría ni confirmación,
 - no hay idempotencia ni control de errores.
 
 ### 4.3 Patrón recomendado
 - **RAG + Tool**:
-  - RAG para explicar el proceso/política (“qué hay que hacer”),
-  - Tool para **hacerlo** (crear registro, iniciar flujo),
-  - LLM para confirmar y contextualizar (“creado ticket INC‑…”, “siguiente paso…”).
+    - RAG para explicar el proceso/política (“qué hay que hacer”),
+    - Tool para **hacerlo** (crear registro, iniciar flujo),
+    - LLM para confirmar y contextualizar (“creado ticket INC‑…”, “siguiente paso…”).
 
 #### Ejemplo
 Usuario: “Crea una solicitud de vacaciones del 10 al 14 de marzo.”  
+
 - **Tool**: crear solicitud en HRIS / Dataverse  
 - **LLM**: resume, confirma, advierte políticas (y cita) + devuelve ID.
 
@@ -96,25 +101,26 @@ Usuario: “Crea una solicitud de vacaciones del 10 al 14 de marzo.”
 ### 5.1 Señales típicas
 - el usuario pide “lista”, “top”, “filtra por”, “agrupa por”
 - consultas con campos:
-  - “Dame los clientes de Barcelona con facturación > 50k”
-  - “Incidencias abiertas por prioridad y equipo”
+    - “Dame los clientes de Barcelona con facturación > 50k”
+    - “Incidencias abiertas por prioridad y equipo”
 - requiere exactitud en columnas, no “aproximación semántica”.
 
 ### 5.2 Por qué RAG falla o es caro
 - RAG recupera texto, no es un motor de consulta relacional.
 - Meter miles de filas en el contexto es:
-  - caro (tokens),
-  - lento,
-  - arriesgado (exposición de datos),
-  - y difícil de verificar.
+    - caro (tokens),
+    - lento,
+    - arriesgado (exposición de datos),
+    - y difícil de verificar.
 
 ### 5.3 Patrón recomendado
 - **Data‑first** con una herramienta que haga la consulta:
-  - Dataverse “Search rows/List rows” (con límites),
-  - SQL / API,
-  - servicio analítico.
+    - Dataverse “Search rows/List rows” (con límites),
+    - SQL / API,
+    - servicio analítico.
 
 Y después:
+
 - el LLM explica resultados y propone acciones.
 
 ---
@@ -133,9 +139,9 @@ Y después:
 
 ### 6.3 Patrón recomendado
 - **RAG + Tool + reglas de autorización**
-  - Tool obtiene datos del usuario autenticado (claims/Entra ID),
-  - RAG aporta explicación (política y procedimiento) con citaciones,
-  - respuesta final combina ambos.
+    - Tool obtiene datos del usuario autenticado (claims/Entra ID),
+    - RAG aporta explicación (política y procedimiento) con citaciones,
+    - respuesta final combina ambos.
 
 > **Nota de gobierno**: en enterprise, “personalización” implica casi siempre **control de acceso** (row‑level security) y auditoría.
 
@@ -180,12 +186,14 @@ Y después:
 - Si busca **estado actual** → Tool / Data.
 - Si busca **operar** → Tool.
 - Si busca **consulta precisa** sobre registros → Data.
+- Si busca **lo que pasó o se acordó** con un cliente concreto → memoria episódica (ver [1.4 Memoria y RAG](<../01 Fundamentos RAG/sesion1_4_memoria_y_rag.md>)).
 
 ---
 
 ## 9) Mini‑actividad (5 min): clasificar preguntas
 
 Clasifica cada pregunta como:
+
 - **RAG**
 - **Tool**
 - **Datos estructurados**

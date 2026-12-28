@@ -12,8 +12,8 @@ Al finalizar este bloque, el participante podrá:
 
 1. Enumerar los **orígenes de conocimiento** típicos en Copilot Studio (SharePoint/OneDrive, web corporativa, Dataverse, Azure AI Search) y sus **límites principales**.
 2. Explicar las **dos grandes familias** de “tratamiento” de conocimiento:
-   - **Conectar y recuperar en tiempo de consulta** (p. ej., SharePoint por URL/Graph Search).
-   - **Ingerir y persistir en Dataverse** (p. ej., archivos subidos, OneDrive/SharePoint seleccionados como unstructured data).
+    - **Conectar y recuperar en tiempo de consulta** (p. ej., SharePoint por URL/Graph Search).
+    - **Ingerir y persistir en Dataverse** (p. ej., archivos subidos, OneDrive/SharePoint seleccionados como unstructured data).
 3. Anticipar **cómo se generan citaciones** según el origen (y cuándo se rompen).
 4. Identificar **qué orígenes respetan permisos por usuario** y cuáles **exponen contenido** a todos los usuarios del agente.
 
@@ -26,6 +26,7 @@ Al finalizar este bloque, el participante podrá:
 
 En Copilot Studio, los **knowledge sources** se consumen normalmente a través de **generative answers**: el sistema busca contenido relevante y lo sintetiza en una respuesta “grounded”.  
 La incorporación de conocimiento puede hacerse:
+
 - **a nivel de agente** (página Knowledge), o
 - **a nivel de topic** (nodo de generative answers).  
 
@@ -36,6 +37,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-stu
 ```
 
 **Regla de prioridad** (muy importante para diseño):
+
 - Fuentes en **nodo** > fuentes en **agente** (agente = fallback).  
 ```text
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents
@@ -47,11 +49,13 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-generative-answer
 ### 2.2 Orquestación: “classic” vs “generative” (impacta límites y comportamiento)
 
 Copilot Studio tiene **modos de orquestación** (classic/generative) que afectan:
+
 - cuántas fuentes pueden consultarse,
 - qué tipos de fuente están disponibles,
 - cómo se priorizan/filtran fuentes cuando hay muchas.
 
 En **generative orchestration**:
+
 - si hay más de **25** knowledge sources, el sistema **filtra** internamente qué fuentes consultar usando descripciones.  
 - los **archivos subidos** al agente no cuentan dentro de ese límite de 25.  
 Fuente: *Knowledge sources summary*.
@@ -70,6 +74,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-stu
 #### A) SharePoint por URL (GraphSearch / consulta en tiempo real)
 
 Un nodo de generative answers con SharePoint suele funcionar así:
+
 - se configura una **URL** base (ej.: `contoso.sharepoint.com/sites/policies`)
 - cuando el usuario pregunta, el agente busca en esa URL **y en sus subpaths** (ej.: `.../sites` incluye `.../sites/policies`).  
 Fuente: *Use SharePoint content for generative answers*.  
@@ -82,10 +87,11 @@ Las llamadas se realizan **en nombre del usuario** que conversa con el agente (M
 Fuente: *Use SharePoint content for generative answers*.
 
 **Transcripciones**  
-Un detalle clave: las respuestas que usan SharePoint como knowledge source **no se incluyen en conversation transcripts** (importante para auditoría).  
+Un detalle clave para auditoría: cuando el agente usa SharePoint como knowledge source, la transcripción incluye la pregunta y el contenido de los documentos usados, pero **la respuesta aparece oculta** (marcada como `REDACTED`).  
 Fuente: *Use SharePoint content for generative answers*.
 
 **Limitaciones prácticas (muy relevantes)**
+
 - Solo **modern SharePoint pages**; páginas con SPFx no soportadas; ASPX clásico no usado.  
 - Sin licencia de Microsoft 365 Copilot en el tenant, por limitaciones de memoria, generative answers puede quedar limitado a archivos pequeños (p. ej., umbral 7 MB indicado en límites).  
 - Preguntas que referencian nombres de archivo explícitos (“¿qué dice file-name.pdf?”) **no se responden**.  
@@ -99,6 +105,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
 #### B) OneDrive/SharePoint “unstructured data” (ingestión a Dataverse)
 
 Otra vía es seleccionar archivos o carpetas desde OneDrive/SharePoint mediante un selector. El sistema:
+
 - **trae el contenido a Dataverse**,  
 - lo procesa y lo indexa (chunks + embeddings),  
 - y luego se recupera desde ese índice.  
@@ -110,6 +117,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-unstruc
 ```
 
 **Diferencias importantes frente a “subir archivos” manualmente**
+
 - Con OneDrive puedes añadir **carpetas**, no solo archivos sueltos.
 - El contenido puede estar **sincronizado** (si cambia el archivo, se actualiza).
 - El acceso se valida con credenciales del usuario (permission check) antes de responder.  
@@ -121,13 +129,16 @@ Fuente: *Add unstructured data as a knowledge source*.
 
 ### 3.2 Consejos de diseño para SharePoint/OneDrive (empresa)
 
-1) Si necesitas **frescura** (documentos cambian) y **permisos por usuario**:
+1. Si necesitas **frescura** (documentos cambian) y **permisos por usuario**:
+
 - prioriza SharePoint/OneDrive conectados (URL/Graph o unstructured data) sobre “archivo subido”.
 
-2) Si necesitas **snapshot controlado** (una versión concreta) y no te importa permission trimming:
+2. Si necesitas **snapshot controlado** (una versión concreta) y no te importa permission trimming:
+
 - puede valer “archivo subido como conocimiento” (ver 2.2).
 
-3) Si el contenido es grande:
+3. Si el contenido es grande:
+
 - revisa límites; para SharePoint, los límites dependen de licencia/tenant graph grounding.  
 Fuente: *Quotas and limits — SharePoint limits*.
 
@@ -144,6 +155,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-stu
 ```
 
 **Buenas prácticas**
+
 - Usa un dominio que sea claramente “fuente de verdad” (portal corporativo, base de conocimiento pública).
 - Evita incluir dominios demasiado amplios si la información es heterogénea.
 - Ten presente que el sistema depende de lo que Bing indexa (latencia de indexación externa).
@@ -161,6 +173,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-generative-answe
 
 En modo generativo, existe un ajuste para permitir que el agente busque “en la web” más allá de tus fuentes.  
 Esto puede:
+
 - ayudar con preguntas “de actualidad”,
 - pero romper el **scope** del agente y reducir “groundedness” corporativa.
 
@@ -170,6 +183,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-stu
 ```
 
 **Recomendación didáctica**: en agentes empresariales internos, por defecto tiende a ser más seguro:
+
 - mantener Web Search **apagado**,
 - y usar fuentes corporativas controladas.
 
@@ -180,8 +194,9 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-stu
 ### 5.1 Dataverse para documentos “subidos” (knowledge files)
 
 Cuando subes un documento como knowledge source:
+
 - se almacena “de forma segura” en Dataverse,
-- el número de archivos depende del storage del entorno,
+- se admiten hasta 500 archivos por agente, siempre que quepan en el storage del entorno,
 - el tamaño por archivo llega a 512 MB (según límites del producto).  
 Fuentes:
 ```text
@@ -191,6 +206,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
 ```
 
 **Tratamiento interno (simplificado)**
+
 - ingestión → chunking → embeddings → índice semántico → retrieval por chunks.  
 Fuente: *Unstructured data as a knowledge source*.
 
@@ -201,6 +217,7 @@ Fuente: *Unstructured data as a knowledge source*.
 También puedes añadir **tablas Dataverse** como knowledge source para que el agente responda usando registros/tablas.
 
 Puntos operativos clave:
+
 - requiere Dataverse search,
 - máximo típico: **hasta 15 tablas** por knowledge source,
 - puedes mejorar calidad con **synonyms** y **glossary terms** (especialmente para columnas con códigos/números).  
@@ -218,6 +235,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataver
 ### 6.1 ¿Por qué Azure AI Search?
 
 Azure AI Search se usa cuando necesitas:
+
 - control fino de indexación (chunking, embeddings, fields),
 - escalabilidad y rendimiento de búsqueda,
 - búsqueda híbrida y reranking (semantic ranker),
@@ -232,7 +250,9 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-azure-ai-se
 ### 6.2 Requisitos y restricciones (para que no falle la demo)
 
 Según documentación oficial:
-- Copilot Studio **no soporta** índices de Azure AI Search configurados para **virtual networks**.  
+
+- Azure AI Search como knowledge source solo está disponible en el **harness estándar**, el que usamos en el curso.
+- Se admiten índices configurados para **redes virtuales**, mediante un private endpoint y con la compatibilidad de Virtual Network activada en el entorno de Power Platform.
 - Solo se puede añadir **un** vector index por conexión.
 - Soporta **integrated vectorization** (usar el mismo modelo de embeddings en indexación y en runtime).
 - Soporta **semantic ranker** (si lo configuras en Azure AI Search).
@@ -241,11 +261,13 @@ Fuente: *Add Azure AI Search as a knowledge source*.
 ### 6.3 Citaciones con Azure AI Search (clave para calidad y auditoría)
 
 Para devolver citaciones:
+
 - el índice debe incluir un campo URL real al documento,
 - si existe `metadata_storage_path`, Copilot Studio lo interpreta como citación; si no, usa cualquier campo con URL completa.  
 Fuente: *Add Azure AI Search as a knowledge source*.
 
 **Checklist de citaciones en Azure AI Search**
+
 - [ ] Campo URL en índice (por documento o chunk)
 - [ ] URL accesible por el usuario (si apunta a un recurso restringido, el usuario no podrá abrir la citación)
 - [ ] Modelo de embeddings coherente con el de runtime (ideal: integrated vectorization)
@@ -286,11 +308,11 @@ En grupos de 2–3, decidid:
 
 ## 9) Cierre: “lo que hay que recordar”
 
-1) La fuente de conocimiento no es neutra: cambia **seguridad, frescura, calidad y trazabilidad**.
-2) “Subir archivos” es rápido pero puede ser el peor caso en seguridad.
-3) SharePoint/OneDrive suelen ser la vía “enterprise” cuando hay permisos por usuario.
-4) Azure AI Search entra cuando necesitas control/escala/híbrido.
-5) Cuantas más fuentes, más importante es **describir bien** el scope de cada una.
+1. La fuente de conocimiento no es neutra: cambia **seguridad, frescura, calidad y trazabilidad**.
+2. “Subir archivos” es rápido pero puede ser el peor caso en seguridad.
+3. SharePoint/OneDrive suelen ser la vía “enterprise” cuando hay permisos por usuario.
+4. Azure AI Search entra cuando necesitas control/escala/híbrido.
+5. Cuantas más fuentes, más importante es **describir bien** el scope de cada una.
 
 ---
 

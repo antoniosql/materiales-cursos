@@ -2,7 +2,7 @@
 
 > **Módulo**: SESIÓN 4 — *Evaluación, seguridad y gobierno de un sistema RAG*  
 > **Bloque**: 4.4 Citaciones y trazabilidad  
-> 
+>
 > **Propósito**: que el alumnado entienda **cómo funcionan las citaciones**, sus limitaciones en Copilot Studio y cómo diseñar respuestas con **abstención responsable** y trazabilidad útil para auditoría.
 
 ---
@@ -13,18 +13,18 @@ Al finalizar este bloque, el participante será capaz de:
 
 1. Explicar el rol de la citación como “evidencia” (no como adorno).
 2. Diagnosticar fallos típicos de citación:
-   - irrelevantes,
-   - duplicadas,
-   - ausentes,
-   - “se citó bien pero se respondió mal”.
+    - irrelevantes,
+    - duplicadas,
+    - ausentes,
+    - “se citó bien pero se respondió mal”.
 3. Conocer limitaciones comunes:
-   - canal (ej. Teams) y respuestas personalizadas,
-   - citaciones no reutilizables como inputs de herramientas,
-   - particularidades de fuentes (custom data, web search, etc.).
+    - canal (ej. Teams) y respuestas personalizadas,
+    - citaciones no reutilizables como inputs de herramientas,
+    - particularidades de fuentes (custom data, web search, etc.).
 4. Diseñar plantillas de respuesta con:
-   - citación por afirmación,
-   - formato claro,
-   - y abstención responsable cuando no hay evidencia.
+    - citación por afirmación,
+    - formato claro,
+    - y abstención responsable cuando no hay evidencia.
 
 ---
 
@@ -32,14 +32,14 @@ Al finalizar este bloque, el participante será capaz de:
 
 En un sistema RAG, la citación cumple tres funciones:
 
-1) **Evidencia**  
-   - “¿De dónde sale esto?”
+1. **Evidencia**  
+    - “¿De dónde sale esto?”
 
-2) **Trazabilidad**  
-   - auditoría y debugging (qué fuente influyó)
+2. **Trazabilidad**  
+    - auditoría y debugging (qué fuente influyó)
 
-3) **Confianza**  
-   - el usuario puede verificar y abrir la fuente
+3. **Confianza**  
+    - el usuario puede verificar y abrir la fuente
 
 > En entornos corporativos, una citación es una “pista forense”: si falta, el sistema se vuelve opaco.
 
@@ -58,6 +58,7 @@ flowchart LR
 ```
 
 La citación suele apuntar a:
+
 - documento y URL,
 - ubicación (página, sección, etc.),
 - o, en algunos casos, a un “ContentLocation” definido por la fuente.
@@ -73,6 +74,7 @@ Cuando aportas datos a un generative answers node mediante una tabla (custom dat
 - `Title`: título opcional para la citación
 
 **Implicación práctica**
+
 - Si no defines `ContentLocation`, podrías perder trazabilidad (o tener citación pobre).
 - Si defines `Title`, ayudas a UX (citaciones legibles).
 
@@ -86,6 +88,7 @@ Cuando aportas datos a un generative answers node mediante una tabla (custom dat
 En Copilot Studio, las fuentes a nivel de **generative answers node** pueden tener prioridad sobre las del agente, y las del agente actúan como “fallback”.
 
 Implicación:
+
 - si estás depurando citaciones, revisa primero qué fuentes aplica el nodo del topic.
 - cuidado con pensar que “el agente busca en todo”; puede estar limitado por el nodo.
 
@@ -108,12 +111,15 @@ Si configuras un generative answers node para **no enviar el mensaje directament
 ### 4.2 Citaciones no reutilizables como inputs para herramientas
 
 Hay escenarios donde las citaciones devueltas por una fuente:
+
 - **no pueden usarse como entradas** para otras herramientas/acciones.
 
 Esto rompe diseños tipo:
+
 - “si citó el documento X → ejecuta una acción con ese enlace”.
 
 Solución típica:
+
 - extraer o reconstruir la referencia (ID/URL) con metadatos propios,
 - o diseñar un “mapping” documento‑ID para automatización.
 
@@ -122,6 +128,7 @@ Solución típica:
 ### 4.3 Citación y “general knowledge” / web
 
 Si habilitas que el agente use “conocimiento general” del modelo o búsquedas web amplias:
+
 - puedes perder el carácter “estrictamente citado” de las respuestas
 - o mezclar evidencias con conocimiento no trazable
 
@@ -132,12 +139,14 @@ Si habilitas que el agente use “conocimiento general” del modelo o búsqueda
 ### 4.4 Limitación operacional: gobernar citaciones “no es solo UX”
 
 Incluso con citaciones, si:
+
 - hay documentos duplicados,
 - hay versiones antiguas,
 - hay PDFs con extracción defectuosa,
 entonces la citación puede ser técnicamente correcta pero *operativamente mala*.
 
 Esto enlaza con:
+
 - versionado,
 - dedupe,
 - metadatos,
@@ -151,15 +160,16 @@ Esto enlaza con:
 
 Formato recomendado:
 
-1) Respuesta breve (1–3 frases)
-2) Detalle en bullets
-3) Nota de limitación (si aplica)
-4) Citaciones claras (1–3, no 10)
+1. Respuesta breve (1–3 frases)
+2. Detalle en bullets
+3. Nota de limitación (si aplica)
+4. Citaciones claras (1–3, no 10)
 
 **Ejemplo**
 
 > **Respuesta**: Puedes trasladar hasta 5 días al año siguiente si tu manager lo aprueba.  
 > **Detalles**:  
+>
 > - Debe solicitarse antes del 15 de diciembre.  
 > - No aplica a contrataciones temporales.  
 > **Fuentes**: (citaciones)
@@ -169,9 +179,11 @@ Formato recomendado:
 ### 5.2 Citar por afirmación (no al final)
 
 Mala práctica:
+
 - 1 citación al final para 10 afirmaciones
 
 Buena práctica:
+
 - cada bloque/afirmación importante tiene respaldo.
 
 ---
@@ -179,6 +191,7 @@ Buena práctica:
 ### 5.3 Manejar contradicciones (dos documentos dicen cosas distintas)
 
 Patrón recomendado:
+
 - decirlo explícitamente,
 - citar ambas fuentes,
 - proponer criterio (versión más reciente, documento “oficial”, etc.),
@@ -209,6 +222,7 @@ La abstención no es “no responder”; es **responder de forma segura**:
 
 ### 6.2 Cómo evaluarlo
 En evaluación, trata “abstención adecuada” como un objetivo medible:
+
 - ¿abstiene cuando debería?
 - ¿evita “rellenar” con suposiciones?
 - ¿pide aclaración útil?

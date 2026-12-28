@@ -28,10 +28,12 @@ Un **embedding** es una representación numérica (vector) de un texto (o imagen
 - textos diferentes → vectores más alejados.
 
 En RAG, generamos embeddings de:
+
 - **chunks** del conocimiento (offline, durante indexación),
 - **la consulta** del usuario (online, en tiempo de pregunta).
 
 Luego hacemos *nearest neighbor search*:
+
 - buscamos qué chunks están “más cerca” del vector de la consulta.
 
 ---
@@ -39,6 +41,7 @@ Luego hacemos *nearest neighbor search*:
 ### 2.2 Intuición (sin matemáticas)
 
 Piensa en un mapa:
+
 - cada chunk es un punto en un espacio de muchas dimensiones,
 - la consulta es otro punto,
 - buscamos los puntos más cercanos.
@@ -50,10 +53,10 @@ La “cercanía” es una proxy de “hablan de lo mismo”.
 ### 2.3 Propiedades importantes (y malentendidos comunes)
 
 - **No es una base de datos de hechos.**  
-  Un embedding no “guarda” hechos; guarda *patrones de significado*.
+    Un embedding no “guarda” hechos; guarda *patrones de significado*.
 
 - **No garantiza exactitud.**  
-  Recuperar semánticamente “parecido” no equivale a recuperar “correcto”.
+    Recuperar semánticamente “parecido” no equivale a recuperar “correcto”.
 
 - **Embeddings capturan contexto estadístico**, no necesariamente reglas formales.
 
@@ -80,6 +83,7 @@ Mide el ángulo entre vectores (su dirección), ignorando la magnitud:
 \[
 a \cdot b = \sum_i a_i b_i
 \]
+
 - Puede estar correlacionado con coseno si normalizas los vectores.
 - A veces es la métrica nativa en motores vectoriales.
 
@@ -87,6 +91,7 @@ a \cdot b = \sum_i a_i b_i
 \[
 ||a-b||
 \]
+
 - Menos frecuente en algunos stacks, pero conceptualmente útil.
 
 ---
@@ -101,9 +106,10 @@ Supón embeddings en 2D para entender el concepto:
 - Chunk C = (0.6, 0.8)
 
 Preguntas:
-1) ¿Cuál está más cerca semánticamente?  
-2) ¿Por qué B es “opuesto”?  
-3) ¿Qué le pasa a C (tiene magnitud alta en Y)?
+
+1. ¿Cuál está más cerca semánticamente?  
+2. ¿Por qué B es “opuesto”?  
+3. ¿Qué le pasa a C (tiene magnitud alta en Y)?
 
 > Objetivo didáctico: interiorizar que *la dirección* importa tanto o más que el tamaño.
 
@@ -118,6 +124,7 @@ Preguntas:
 - Los pasas al LLM como contexto.
 
 **Problema**: top‑k a secas trae:
+
 - duplicados (por overlap),
 - chunks semánticamente “parecidos” pero no relevantes,
 - chunks muy generales.
@@ -127,12 +134,15 @@ Preguntas:
 ### 4.2 Umbral de score (score thresholding)
 
 Además de top‑k, estableces un mínimo de similaridad:
+
 - si el score < umbral → no usar chunk.
 
 Beneficio:
+
 - reduce “hallucination by retrieval noise”.
 
 Riesgo:
+
 - demasiado alto → no recuperas nada (abstención excesiva).
 
 ---
@@ -140,10 +150,12 @@ Riesgo:
 ### 4.3 Diversidad: MMR (Maximal Marginal Relevance)
 
 MMR intenta equilibrar:
+
 - relevancia con la consulta
 - diversidad entre chunks
 
 Objetivo:
+
 - evitar traer 5 chunks casi iguales.
 - traer piezas complementarias.
 
@@ -152,10 +164,12 @@ Objetivo:
 ### 4.4 Reranking (re‑ordenar resultados con “más inteligencia”)
 
 Patrón:
+
 1. Recuperación rápida (vector/keyword): top 50–200
 2. Reranking “caro” pero preciso: quedarse con top 5–10
 
 Tipos de reranking
+
 - **Cross‑encoder** (más preciso, más costoso)
 - **Semantic ranker** (cuando el motor lo ofrece)
 - **LLM‑as‑reranker** (posible, pero cuidado con coste/latencia)
@@ -187,6 +201,7 @@ Por cada chunk:
 - `metadata` (doc_id, versión, permisos, URL, sección, etiquetas…)
 
 Y, en sistemas híbridos:
+
 - campos de texto para BM25/keyword
 - campos de vectores para KNN
 
@@ -197,10 +212,12 @@ Y, en sistemas híbridos:
 Buscar el vecino más cercano exacto es caro si hay millones de chunks.
 
 Por eso se usan algoritmos ANN, como:
+
 - **HNSW** (Hierarchical Navigable Small World)
 - **IVF / PQ** (en otros motores)
 
 Tradeoff:
+
 - más velocidad ↔ menos exactitud (aproximación)
 - tuning de parámetros (efSearch, M, etc.) según motor
 
@@ -211,6 +228,7 @@ Tradeoff:
 ### 5.4 Filtrado por metadatos (imprescindible en empresa)
 
 Ejemplos:
+
 - `department = "RRHH"`
 - `country = "ES"`
 - `status = "published"`
@@ -218,19 +236,22 @@ Ejemplos:
 - `acl contains "group:HR-Managers"`
 
 **Orden recomendado**:
-1) filtrar por metadatos → reduce universo
-2) hacer KNN/keyword → rankear dentro del universo válido
+
+1. filtrar por metadatos → reduce universo
+2. hacer KNN/keyword → rankear dentro del universo válido
 
 ---
 
 ### 5.5 Operación: actualizaciones, borrados y versionado
 
 Cosas que rompen sistemas en producción:
+
 - Reindexar sin borrar versiones antiguas → respuestas con mezcla de versiones.
 - Duplicar documentos (mismo contenido con distinta URL) → retriever devuelve ambos.
 - No tener `doc_id` estable → no puedes “latest‑only retrieval”.
 
 Patrones de operación
+
 - **Soft delete** + reindex incremental
 - **Upsert por doc_id + version_id**
 - Métrica de “drift”: ¿cuántos chunks antiguos siguen apareciendo?
@@ -242,25 +263,25 @@ Patrones de operación
 ### 6.1 Casos donde el vector‑only falla (muy frecuente)
 
 1. **Búsqueda exacta / literal**
-   - “¿Cuál es el código del procedimiento?”  
-   - “¿Qué dice exactamente el punto 4.2.1?”
+    - “¿Cuál es el código del procedimiento?”  
+    - “¿Qué dice exactamente el punto 4.2.1?”
 
 2. **Números, fechas, identificadores**
-   - embeddings tienden a “suavizar” números y códigos.
-   - se confunden “2023” vs “2024” si el texto alrededor es parecido.
+    - embeddings tienden a “suavizar” números y códigos.
+    - se confunden “2023” vs “2024” si el texto alrededor es parecido.
 
 3. **Acrónimos internos y jerga**
-   - si el modelo no los conoce, los representa pobremente.
+    - si el modelo no los conoce, los representa pobremente.
 
 4. **Polisemia**
-   - “baja” (médica) vs “baja” (reducción)  
-   - vector puede mezclar sentidos si el contexto es escaso.
+    - “baja” (médica) vs “baja” (reducción)  
+    - vector puede mezclar sentidos si el contexto es escaso.
 
 5. **Documentos muy largos con muchas secciones**
-   - si chunking mezcla temas, el vector recupera “aproximado”.
+    - si chunking mezcla temas, el vector recupera “aproximado”.
 
 6. **Recuperación de “la excepción”**
-   - los embeddings suelen priorizar el tema principal, no el matiz/condición.
+    - los embeddings suelen priorizar el tema principal, no el matiz/condición.
 
 ---
 
@@ -279,12 +300,14 @@ Patrones de operación
 ### 7.1 ¿Qué resuelve la búsqueda híbrida?
 
 Combina:
+
 - **búsqueda léxica** (keyword/BM25): exactitud con términos
 - **búsqueda vectorial**: semántica y sinónimos
 
 Luego fusiona resultados y reordena.
 
 **Beneficios**
+
 - mejora recall semántico (vectores) + precisión literal (keywords)
 - robusta con códigos y nombres propios
 - reduce casos de “recuperé algo parecido pero no era eso”
@@ -308,6 +331,7 @@ flowchart LR
 ### 7.3 Nota importante: híbrida ≠ “mezclar todo sin control”
 
 Si no filtras por metadatos, la híbrida puede traer:
+
 - resultados de dominios fuera de scope,
 - versiones antiguas con matching literal,
 - contenido que el usuario no debería ver.
@@ -319,6 +343,7 @@ Por eso, **híbrida + filtros** suele ser el estándar enterprise.
 ## 8) Cómo se conecta esto con Copilot Studio (idea operativa)
 
 Cuando un producto enterprise implementa RAG, suele incluir:
+
 - reescritura de la consulta (para mejorar retrieval),
 - recuperación (con el motor elegido),
 - generación/síntesis,
@@ -331,21 +356,25 @@ Esto explica por qué a veces el sistema “reformula” tu pregunta antes de bu
 ## 9) Checklist final de diseño (lo que el alumno debería llevarse)
 
 **Embeddings**
+
 - [ ] Modelo adecuado al idioma y dominio.
 - [ ] Normalización consistente (si aplica).
 - [ ] Estrategia para jerga y acrónimos (glosario/metadata/keyword).
 
 **Retrieval**
+
 - [ ] Top‑k inicial + reranking.
 - [ ] Umbral de score y/o abstención.
 - [ ] MMR para diversidad.
 
 **Vector store**
+
 - [ ] Filtrado por metadatos antes de rankear.
 - [ ] Gestión de versiones y borrados.
 - [ ] Capacidad de auditoría (qué chunks se devolvieron).
 
 **Híbrida**
+
 - [ ] Se activa si hay códigos, nombres propios, requerimiento literal o baja calidad semántica.
 - [ ] Se combina con filtros de seguridad/alcance.
 

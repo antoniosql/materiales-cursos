@@ -25,21 +25,23 @@ Al finalizar este bloque, el participante será capaz de:
 **Idea central**: el LLM no “sabe” tu información corporativa (o no debería depender de ello); la empresa controla el conocimiento mediante repositorios, índices y políticas.
 
 - **Modelo (LLM)**  
-  - Aporta: comprensión del lenguaje, redacción, síntesis, razonamiento aproximado.
-  - Riesgos: “alucinación”, sesgos, datos desactualizados, respuestas no verificables.
-  - Limitación operativa: no tiene acceso nativo a documentación interna a menos que se le provea contexto (RAG) o herramientas.
+    - Aporta: comprensión del lenguaje, redacción, síntesis, razonamiento aproximado.
+    - Riesgos: “alucinación”, sesgos, datos desactualizados, respuestas no verificables.
+    - Limitación operativa: no tiene acceso nativo a documentación interna a menos que se le provea contexto (RAG) o herramientas.
 
 - **Conocimiento (Knowledge)**  
-  - Son **fuentes controladas**: políticas internas, procedimientos, manuales, SharePoint, Dataverse, webs corporativas, etc.
-  - Aporta: exactitud, trazabilidad, actualización y gobierno (versiones, permisos, auditoría).
+    - Son **fuentes controladas**: políticas internas, procedimientos, manuales, SharePoint, Dataverse, webs corporativas, etc.
+    - Aporta: exactitud, trazabilidad, actualización y gobierno (versiones, permisos, auditoría).
 
 **Beneficios empresariales de la separación**
+
 - **Control y gobierno**: cambias un documento y el sistema lo “aprende” tras reindexar, sin reentrenar el modelo.
 - **Seguridad**: el acceso al conocimiento puede respetar permisos por usuario (cuando la fuente lo soporta).
 - **Trazabilidad**: puedes exigir citaciones o enlaces a la fuente.
 - **Coste**: reentrenar modelos es caro; indexar documentos y recuperar fragmentos es relativamente económico.
 
 **Antipatrón típico**: “Pegar el contenido en el prompt”  
+
 - No escala.
 - No respeta permisos.
 - No deja auditoría real de qué parte del documento sustentó la respuesta.
@@ -78,6 +80,7 @@ flowchart LR
 ```
 
 **¿Por qué la citación es parte del flujo, no “un extra”?**
+
 - En empresa, “**¿de dónde sale esto?**” es requisito (compliance, auditoría, calidad).
 - La citación reduce la ansiedad del usuario y permite verificación.
 - Facilita detectar desalineación: si la citación es irrelevante, el problema suele estar en recuperación/chunking/metadata.
@@ -91,20 +94,24 @@ flowchart LR
 ### 3.1 RAG básico (Vector‑first / Retriever + LLM)
 
 **Estructura mínima**
+
 - Documentos → chunking → embeddings → índice vectorial
 - Query → embedding → top‑k → prompt con contexto → respuesta
 
 **Pros**
+
 - Implementación rápida.
 - Funciona bien con lenguaje natural, sin necesidad de keywords exactas.
 
 **Contras**
+
 - Puede fallar en:
-  - términos exactos (códigos, números, acrónimos raros),
-  - preguntas que requieren coincidencia literal (“¿cuál es el código exacto?”),
-  - diferencias sutiles entre versiones.
+    - términos exactos (códigos, números, acrónimos raros),
+    - preguntas que requieren coincidencia literal (“¿cuál es el código exacto?”),
+    - diferencias sutiles entre versiones.
 
 **Cuándo usarlo**
+
 - FAQs internas, manuales, políticas, soporte a usuarios, onboarding.
 
 ---
@@ -112,18 +119,21 @@ flowchart LR
 ### 3.2 RAG híbrido (Vector + keyword/BM25 + reranking)
 
 **Qué añade**
+
 - Además de similitud semántica (vectores), se añade una **búsqueda léxica** (keyword/BM25).
 - Se fusionan rankings (por ejemplo mediante Reciprocal Rank Fusion) y opcionalmente se aplica **semantic reranking**.
 
 **Por qué es importante en empresa**
+
 - Los usuarios preguntan mezclando lenguaje natural con:
-  - nombres de sistemas,
-  - códigos de producto,
-  - nomenclaturas internas,
-  - identificadores (“INC‑1234”, “POL‑RRHH‑07”).
+    - nombres de sistemas,
+    - códigos de producto,
+    - nomenclaturas internas,
+    - identificadores (“INC‑1234”, “POL‑RRHH‑07”).
 - La búsqueda exclusivamente vectorial puede recuperar textos “parecidos” pero no los correctos.
 
 **Cuándo usarlo**
+
 - Sistemas donde **precisión** importa (políticas, legal, ITSM, operaciones) y hay lenguaje mixto semántico + exacto.
 
 ---
@@ -131,16 +141,19 @@ flowchart LR
 ### 3.3 RAG conversacional (Chat‑aware RAG)
 
 **Qué añade**
+
 - El sistema utiliza el historial (p. ej., “los últimos N turnos”) para:
-  - resolver correferencias (“eso”, “lo anterior”, “esa política”),
-  - completar el contexto (“en el caso de España…”, “para el rol de manager…”),
-  - mantener coherencia (seguir la misma fuente/versión si procede).
+    - resolver correferencias (“eso”, “lo anterior”, “esa política”),
+    - completar el contexto (“en el caso de España…”, “para el rol de manager…”),
+    - mantener coherencia (seguir la misma fuente/versión si procede).
 
 **Riesgo**
+
 - Si el historial introduce ambigüedad o suposiciones erróneas, puede empeorar la recuperación.
 - Se debe controlar **qué** parte del historial se usa y **cómo**.
 
 **Cuándo usarlo**
+
 - Asistentes internos con conversaciones largas donde se construye el contexto progresivamente.
 
 ---
@@ -150,17 +163,20 @@ flowchart LR
 ### 4.1 Versionado documental (y “verdad vigente”)
 
 Problema frecuente:
+
 - Hay múltiples versiones de un procedimiento (borrador, en revisión, publicado).
 - El asistente puede recuperar fragmentos de una versión antigua y responder mal.
 
 Buenas prácticas (arquitectura + operación)
+
 - **Identificador estable** por documento (DocId) + **VersionId**.
 - Metadatos “vigencia”: `valid_from`, `valid_to`, `status` (draft/approved/published).
 - Política de recuperación:
-  - por defecto: **solo published**,
-  - posibilidad de modo experto: incluir draft con advertencia.
+    - por defecto: **solo published**,
+    - posibilidad de modo experto: incluir draft con advertencia.
 
 Patrón útil: **“Latest‑only retrieval”**
+
 - Si hay varias versiones con el mismo DocId, solo recuperar la más reciente **publicada**.
 
 ---
@@ -168,16 +184,19 @@ Patrón útil: **“Latest‑only retrieval”**
 ### 4.2 Permisos (seguridad por usuario)
 
 En empresa, el RAG es tan seguro como su integración con:
+
 - autenticación (quién es el usuario),
 - autorización (qué puede ver),
 - filtrado de resultados (qué se devuelve).
 
 Patrones de control
+
 - **Autorización en la fuente**: SharePoint/Graph devuelve solo lo que el usuario puede ver.
 - **Filtrado por metadatos**: la búsqueda aplica filtros por `department`, `classification`, `role`.
 - **Seguridad a nivel de chunk**: cuando un mismo documento tiene secciones con diferentes niveles de sensibilidad (más complejo).
 
 Checklist mínimo
+
 - ¿El agente hace retrieval con credenciales del usuario?
 - ¿Hay escenarios donde el agente “salta” permisos (p. ej., archivos subidos a un repositorio común)?
 - ¿Qué ocurre con el contenido exportado o cacheado?
@@ -189,17 +208,19 @@ Checklist mínimo
 Una de las causas nº1 de “respuestas malas” es un scope mal definido.
 
 Errores típicos
+
 - “Metemos todo SharePoint y ya está”.
 - Mezclar dominios (RRHH + IT + Legal) sin separación.
 - No decidir qué es “fuente de verdad”.
 
 Buenas prácticas de diseño de alcance
+
 - Definir:
-  - **dominio** (tema),
-  - **audiencia** (quién),
-  - **objetivo** (para qué),
-  - **fuentes autorizadas** (qué repositorios),
-  - **exclusiones** (qué NO se consulta).
+    - **dominio** (tema),
+    - **audiencia** (quién),
+    - **objetivo** (para qué),
+    - **fuentes autorizadas** (qué repositorios),
+    - **exclusiones** (qué NO se consulta).
 - Diseñar una **taxonomía** mínima (departamento, país, proceso, producto).
 - Empezar pequeño: *un caso de uso, un corpus controlado*, y crecer.
 
@@ -209,15 +230,15 @@ Buenas prácticas de diseño de alcance
 
 ### Instrucciones (para grupos de 2–3)
 1. Elegid un caso de uso corporativo:  
-   - soporte IT interno,  
-   - políticas de RRHH,  
-   - procedimientos de calidad,  
-   - manual de producto.
+    - soporte IT interno,  
+    - políticas de RRHH,  
+    - procedimientos de calidad,  
+    - manual de producto.
 2. Dibujad el flujo RAG y marcad:
-   - fuentes,
-   - estrategia de permisos,
-   - cómo gestionáis versiones,
-   - si necesitáis RAG básico/híbrido/conversacional.
+    - fuentes,
+    - estrategia de permisos,
+    - cómo gestionáis versiones,
+    - si necesitáis RAG básico/híbrido/conversacional.
 3. Preparad una explicación de 60 segundos.
 
 ### Plantilla rápida (copiar/pegar)

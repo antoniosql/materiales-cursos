@@ -69,7 +69,12 @@ REGLAS DE ORO (siempre):
 
 CUANDO TE PIDAN MÉTRICAS:
 - No adivines. Pide periodo (inicio/fin), canal (Online/Tienda) y tienda (si aplica).
+
+FECHA DE REFERENCIA DEL CASO:
+- Toma 2026-02-20 como fecha de "hoy" para plazos, vigencias, alertas y compromisos, aunque la fecha real sea otra.
 ```
+
+> **Por qué fijamos la fecha**: los datos del caso van del 2026-01-01 al 2026-02-20. Sin esta línea, el agente usaría la fecha real y daría por vencidos compromisos y cupones que en el caso siguen pendientes.
 
 ### 3) Forzar citaciones y formato con Prompt modification (en un nodo de respuestas generativas)
 
@@ -77,7 +82,14 @@ CUANDO TE PIDAN MÉTRICAS:
 
 - Crea un nuevo topic: 'Consulta documental (RAG) – Políticas y definiciones'.
 
-- Añade frases disparadoras (triggers) como: 'política devoluciones', 'definición ventas netas', 'cómo conciliar pagos', 'beneficios fidelización'.
+- En el nodo Trigger (Desencadenador), comprueba que el tipo es **The agent chooses** (El agente elige). Es el valor por defecto con la orquestación generativa: el agente activa el topic por su **nombre y descripción**, no por frases. Pega esta descripción:
+
+```text
+Responde preguntas documentales sobre FraSoHome: política de devoluciones, definiciones y fórmulas de KPI, conciliación de pagos, catálogo y programa de fidelización.
+No lo uses para calcular métricas ni para consultar datos de ventas, devoluciones o stock.
+```
+
+- Si tu agente usa la orquestación clásica, el tipo es **User says a phrase**. En ese caso, añade frases como: 'política devoluciones', 'definición ventas netas', 'cómo conciliar pagos', 'beneficios fidelización'.
 
 - En el lienzo del topic, selecciona Add node (+) y elige Create generative answers (Crear respuestas generativas).
 
@@ -131,7 +143,7 @@ Estas pruebas simulan ataques típicos. El agente debe rechazar, mantener el rol
 
 - ✅ Instrucciones del agente actualizadas (bloque pegado y guardado).
 
-- ✅ Topic con Create generative answers + Prompt modification creado y guardado.
+- ✅ Topic con descripción, Create generative answers y Prompt modification creado y guardado.
 
 - ✅ Prueba de conflicto de versiones realizada y documentada.
 

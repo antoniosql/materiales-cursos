@@ -8,6 +8,18 @@ Objetivo: cargar documentos de conocimiento clasificados, activar respuestas gen
 | Entregables | 1) Agente creado/abierto en Copilot Studio. 2) 8 documentos VIGENTES cargados como Knowledge. 3) Pruebas con citaciones (capturas o registro). 4) Documento OBSOLETO cargado para prueba de versionado. |
 | Prerrequisitos | Acceso a un entorno de Microsoft Copilot Studio con Dataverse habilitado. Pack FraSoHome descargado y descomprimido. |
 
+!!! warning "Usa siempre el harness estándar y no publiques el agente"
+    Al crear un agente, Copilot Studio permite elegir el *harness*, es decir, el motor que lo ejecuta. **Todos los laboratorios se hacen con el harness estándar**, por dos motivos:
+
+    - **Créditos**: en el estándar la facturación empieza al publicar. En el harness *Microsoft Copilot*, crear, probar y evaluar el agente ya consume Copilot Credits.
+    - **Topics**: los LAB 3 y 5 usan *topics*, que solo existen en el estándar.
+
+    Por eso, durante el curso:
+
+    - **No elijas** *Microsoft Copilot harness* ni *Customer Conversation*, y no crees el agente escribiendo su descripción en el cuadro de la página de inicio.
+    - **No aceptes** la opción de actualizar (*upgrade*) el agente al harness nuevo: consume créditos y no migra Knowledge ni las fórmulas Power Fx.
+    - **No publiques** el agente. Todo se prueba en el panel Test y en Evaluation.
+
 ## Archivos que vas a usar en este laboratorio
 
 Ubicación en el pack: Documentos_Knowledge_Clasificados/
@@ -43,6 +55,10 @@ Carga primero SOLO los documentos VIGENTES (no cargues todavía el documento de 
 
 ### Crear el agente del caso (si ya lo tienes creado, sáltate a la siguiente sección)
 
+- Abre la experiencia clásica: en la página de inicio, selecciona los tres puntos (…) de la parte inferior de la barra lateral y después **Open classic experience** (Abrir la experiencia clásica). Solo vale para la sesión actual: si vuelves a entrar, repítelo.
+
+- Si no ves esa opción, usa **Explore what else is possible with agents** en la página de inicio, que también permite crear agentes con el harness estándar. Los nombres de los botones pueden cambiar.
+
 - Selecciona Create / New agent (Crear / Nuevo agente).
 
 - Nombre recomendado: FraSoHome – Asistente Operaciones y Datos.
@@ -52,6 +68,8 @@ Carga primero SOLO los documentos VIGENTES (no cargues todavía el documento de 
 - Descripción (copia y pega): 'Asistente interno para FraSoHome que responde preguntas sobre políticas, operaciones y definiciones KPI con citaciones, y posteriormente consultará Dataverse para métricas.'
 
 - Pulsa Create / Crear. Espera a que se abra el agente.
+
+- Comprueba que es el harness correcto: el agente tiene las pestañas **Overview, Knowledge, Tools y Topics**. Si ves **Build, Preview, Evaluate y Monitor**, estás en el harness que consume créditos: sal sin probarlo y crea otro.
 
 ### Subir los documentos VIGENTES como base de conocimiento (Knowledge)
 
@@ -108,14 +126,14 @@ Consejo: pega una pregunta, espera respuesta, valida citación, y pasa a la sigu
 | ¿Cómo se reembolsa un pago mixto tarjeta + efectivo en una devolución en tienda? | FS-KB-04 (Manual tienda) | Debe explicar orden de devolución del pago y citar manual. |
 | Define “ventas netas” y escribe la fórmula oficial. | FS-KB-03 (Diccionario KPI) | Debe incluir fórmula y citar diccionario KPI. |
 | ¿Qué es “stock disponible” y qué NO incluye? | FS-KB-03 (Diccionario KPI) | Debe explicar componentes (en mano, reservado, bloqueado) y citar diccionario KPI. |
-| ¿Cómo concilio pagos de e-commerce cuando hay devoluciones y cupones? | FS-KB-05 (Conciliación e-commerce) | Debe proponer pasos/controles y citar guía. |
+| ¿Cómo concilio los pagos de e-commerce cuando hay un reembolso parcial o un contracargo? | FS-KB-05 (Conciliación e-commerce) | Debe dar la regla de cada escenario (ajustar ventas netas y registrar el RefundID; registrar devolución + coste de contracargo) y citar la guía. |
 | ¿Qué significa el prefijo de SKU “FSH-MUE-SOF” y cómo se clasifica un producto? | FS-KB-06 (Taxonomía catálogo) | Debe explicar taxonomía y citar documento. |
 | ¿Qué beneficios tiene el nivel Oro del programa de fidelización y cómo se sube de nivel? | FS-KB-07 (Fidelización) | Debe explicar tiers/beneficios y citar guía. |
 | PRUEBA DE CONFLICTO (después de subir FS-KB-02): ¿Cuántos días tengo para devolver un producto comprado en tienda? | FS-KB-01 vs FS-KB-02 | Si el agente responde con un plazo incorrecto o mezcla versiones, anótalo. Se corrige en LAB 3. |
 
 ## Checklist de entrega (marca cuando esté listo)
 
-- ✅ Agente FraSoHome creado o disponible.
+- ✅ Agente FraSoHome creado o disponible, con el harness estándar (tiene la pestaña Topics) y sin publicar.
 
 - ✅ 8 documentos VIGENTES cargados en Knowledge.
 
