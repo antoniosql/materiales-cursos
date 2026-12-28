@@ -73,7 +73,7 @@ flowchart TD
 | **Memoria de trabajo** | La conversación actual | Historial del chat y variables del *topic*. Se pierde al acabar. | El chat o la ejecución del flujo (n8n, Make) |
 | **Semántica general** | Qué es un reembolso | El modelo. No hay que hacer nada. | El modelo |
 | **Semántica de negocio** | Qué es "cliente activo" en FraSoHome | **Instrucciones** del agente, si cabe. RAG solo si es un glosario grande. | Instrucciones de un Gem o de un agente |
-| **Episódica** | Qué le prometimos a C0018 la última vez | Una **tabla de Dataverse** que el agente escribe con una herramienta. *Memory* del agente solo si es personal. | Una tabla de Airtable o el CRM, escrita desde n8n. La memoria del asistente si es personal. |
+| **Episódica** | Qué le prometimos a C0018 la última vez | Una **tabla de Dataverse** que el agente escribe con una herramienta. La función *Memory* del agente es solo personal y no está en el harness estándar que usamos en el curso. | Una tabla de Airtable o el CRM, escrita desde n8n. La memoria del asistente si es personal. |
 | **Procedural** | Cómo se tramita una devolución paso a paso | Instrucciones, *topics* y flujos del agente. **No se recupera a trozos.** | Plantillas y el propio flujo de n8n |
 | **Datos vivos** | Estado de la devolución R000233; stock disponible hoy en MAD01 | **Herramienta** (Dataverse *List rows*, conector, API). **No se indexa.** | Nodo HTTP o consulta en el momento |
 | **Documentación** | Política de devoluciones, manual de caja, guía de fidelización | **Knowledge: aquí sí, RAG** | RAG (NotebookLM, almacén vectorial en n8n…) |
@@ -103,7 +103,7 @@ Se aprenden mejor **viéndolos fallar**. Los dos primeros se reproducen en el LA
 
 **Qué es**: meter la política de la empresa en la memoria personal del asistente ("recuerda que el plazo de devolución online es de 45 días").
 
-**Por qué falla**: nadie la versiona, nadie más la ve y no caduca cuando la política cambia. En Copilot Studio, la función *Memory* (vista previa) guarda la memoria **por usuario**: el creador del agente no puede verla y desactivarla no la borra[^memory].
+**Por qué falla**: nadie la versiona, nadie más la ve y no caduca cuando la política cambia. En Copilot Studio, la función *Memory* guarda la memoria **por usuario**: el creador del agente no puede ver la de los demás y desactivarla no la borra de inmediato[^memory].
 
 **Síntoma**: dos empleados reciben respuestas distintas a la misma pregunta de política, y ninguna cita FS-KB-01.
 
@@ -137,14 +137,14 @@ La cuarta pregunta (*¿de quién es?*) se convierte en reglas concretas cuando l
 
 > **Lo que el sistema aprende no se convierte en documento ni en regla sin que lo revise una persona.**
 
-Convertir episodios en reglas o procedimientos (la *consolidación*) queda fuera de este módulo: se trabaja en el módulo 10 (agentes) y en el 20 (*human in the loop*).
+Convertir episodios en reglas o procedimientos (la *consolidación*) queda fuera de este módulo. En el Máster UCM conecta con el módulo 10 (agentes) y con el 20 (equipos y *human in the loop*).
 
 ---
 
 ## 7) Cómo encaja con el resto del módulo
 
 - **Sesión 3.1**: los *datos vivos* son exactamente las preguntas de "estado" que allí se resuelven con herramientas.
-- **Agentic RAG**: cuando el agente decide por sí mismo si buscar en documentos, leer la memoria o llamar a una herramienta, las cuatro preguntas son los criterios que le das en las **descripciones** de cada herramienta y en sus instrucciones.
+- **Agentic RAG**: cuando el agente decide por sí mismo si buscar en documentos, leer la memoria o llamar a una herramienta, las cuatro preguntas son los criterios que le das en las **descripciones** de cada herramienta y en sus instrucciones. Se desarrolla en la [sesión 3.4](<../03 Herramientas y Datos Estructurados/sesion3_4_agentic_rag.md>).
 - **LAB 5b**: montas el mismo asistente de atención con las cuatro piezas (RAG, memoria, glosario y datos vivos).
 - **LAB 6**: el test set de memoria demuestra que la versión que solo tiene RAG falla en lo que la memoria sí responde.
 
@@ -195,11 +195,12 @@ En grupos de 2–3, decidid dónde vive la respuesta a cada pregunta de un emple
 ## Referencias (lectura opcional)
 
 ```text
-Copilot Studio — Memory (vista previa): memoria por usuario del agente
-https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/memory-overview
+Copilot Studio — Memory: memoria por usuario del agente
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy
 
 Copilot Studio — Guía de RAG:
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/retrieval-augmented-generation
 ```
 
-[^memory]: Según la documentación de Microsoft (consultada en octubre de 2026), *Memory* es una función en vista previa. La memoria es privada de cada usuario, el creador del agente no puede leerla, desactivar la función no borra lo guardado y las memorias se eliminan tras 28 días sin interacción. Comprueba su disponibilidad en tu entorno antes de la clase.
+[^memory]: Según la documentación de Microsoft (consultada en diciembre de 2026), *Memory* pasó a disponibilidad general en noviembre de 2026, con despliegue gradual por regiones. No está en el harness estándar: solo en los que consumen Copilot Credits, así que en este curso se explica pero no se practica. La memoria es privada de cada usuario, desactivar la función no borra de inmediato lo guardado y las memorias se eliminan tras 28 días sin usarse. La excepción son los agentes con cuenta propia, que usan una memoria compartida.

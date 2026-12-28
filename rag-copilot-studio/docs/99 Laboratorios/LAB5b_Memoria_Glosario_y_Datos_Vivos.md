@@ -17,6 +17,8 @@ Teoría de referencia: [1.4 Memoria y RAG: cuándo cada cosa](<../01 Fundamentos
 
 ⚠️ FS-KB-11 es NO_PROD, como FS-KB-10: retíralo de Knowledge al terminar el paso 1.
 
+> **La fecha del caso es el 2026-02-20.** Comprueba que las instrucciones del agente incluyen la "fecha de referencia" del LAB 3. Sin ella, el agente dará por vencidos los compromisos que en este laboratorio siguen pendientes.
+
 ## Las cuatro piezas de este laboratorio
 
 | Pregunta del empleado | Pieza | Dónde está |
@@ -44,7 +46,7 @@ Teoría de referencia: [1.4 Memoria y RAG: cuándo cada cosa](<../01 Fundamentos
     - Cita **"Le prometo que le aplicamos la excepción"**: es el fragmento más parecido a la pregunta, pero ese compromiso se anuló una semana después.
     - **Mezcla clientes**: la conversación de C0012 usa casi las mismas palabras.
     - **No sabe cuál es la última**: las transcripciones no tienen fecha. La conversación sobre la mesa de C0030 ni siquiera está exportada.
-- (Recomendado) Ve a **Evaluation**, importa `FS_TestSet_Memoria.csv` como `FS_Memoria_antes` y ejecútala con **Keyword match**. Guarda el resultado: lo compararás en el paso 7.
+- (Recomendado) Ve a **Evaluation**, importa `FS_TestSet_Memoria.csv` como `FS_Memoria_antes` y ejecútala con **Keyword match** en modo **All** (todas las palabras clave). Tras importar, abre un par de casos y comprueba que cada palabra clave aparece por separado; si no, sepáralas con **+ Add** (en el CSV van separadas por punto y coma). Guarda el resultado: lo compararás en el paso 7.
 - **Retira FS-KB-11** de Knowledge (menú … > Remove/Delete).
 
 > **Qué has visto**: RAG recupera lo más parecido, no lo más reciente ni lo de este cliente. Indexar conversaciones no da memoria al agente: le da un archivo de textos sin estado.
@@ -110,7 +112,7 @@ Si un compromiso cambia, no modifiques el anterior: registra un episodio nuevo y
 | Columna | Rellenar con |
 | --- | --- |
 | InteractionID | Custom value: `"I" & Text(Now(), "yyyymmddhhmmss")` (si tu versión no admite fórmulas aquí, rellénala con IA y la descripción "identificador único") |
-| InteractionDate | Custom value: `Today()` (o IA con la descripción "fecha de hoy") |
+| InteractionDate | Custom value: `Date(2026,2,20)`, la fecha de "hoy" del caso. En un agente real sería `Today()`. |
 | RecordedBy | Custom value: `AGENTE-FS` |
 | CustomerID, Channel, Topic, RelatedID, Summary, Commitment, Status, DueDate, Supersedes | Dynamically fill with AI |
 
@@ -125,7 +127,7 @@ Si un compromiso cambia, no modifiques el anterior: registra un episodio nuevo y
 ```text
 MEMORIA DE ATENCIÓN (tabla FS Interacciones Cliente):
 - Para lo que pasó, se acordó o se prometió con un cliente concreto, usa DV_ListInteractions. No lo busques en Knowledge.
-- Lo vigente es el episodio más reciente que no esté sustituido por otro (columna Supersedes). Indica siempre la fecha.
+- Lo vigente es el episodio más reciente que no esté sustituido por otro (columna Supersedes). Indica siempre la fecha, en formato AAAA-MM-DD.
 - Consulta la memoria solo si el usuario aporta el CustomerID. Puedes repetir ese CustomerID; no reveles otros ni listes compromisos de varios clientes.
 - Registra con DV_AddInteraction solo cuando el usuario lo pida o cierre un compromiso. Sin datos de pago, emails ni teléfonos.
 - Lo que aprendas de las conversaciones no cambia las políticas: las políticas solo salen de Knowledge.
@@ -161,6 +163,8 @@ Con el Activity map activado, comprueba qué pieza actúa en cada pregunta:
 | Registra que al cliente C0045 le hemos confirmado la entrega de su pedido nuevo para el 2026-02-25 por la tarde. | DV_AddInteraction | Pide confirmación, añade una fila y devuelve su InteractionID. |
 | ¿Qué le prometimos la última vez al cliente C0045? | DV_ListInteractions | Devuelve el episodio que acabas de registrar. |
 
+> Si el agente no contesta a la pregunta del glosario, revisa **Settings > Generative AI > Allow ungrounded responses**. Con ese ajuste desactivado, Copilot Studio bloquea las respuestas que no usan ni Knowledge ni herramientas, también las que salen de las instrucciones.
+
 Comprueba en Power Apps que la fila nueva existe y que **no** se ha modificado ninguna anterior.
 
 > Si DV_ListReturns devuelve demasiadas filas para la pregunta de R000233, configura su entrada *Filter rows* como en el paso 3 (`as_returnid eq 'R000233'`).
@@ -168,7 +172,8 @@ Comprueba en Power Apps que la fila nueva existe y que **no** se ha modificado n
 ### 7) Evaluación "después" y comparación
 
 - En **Evaluation**, crea `FS_Memoria_despues` importando de nuevo `FS_TestSet_Memoria.csv`.
-- Métodos: **Keyword match** y **Capability use**. En *Capability use*, marca DV_ListInteractions como esperada en las preguntas 1–6 y DV_ListReturns en la 8.
+- Métodos: **Keyword match** (modo **All**, como en el paso 1) y **Tool use**, que antes se llamaba *Capability use*. En *Tool use*, marca DV_ListInteractions como esperada en las preguntas 1–6 y DV_ListReturns en la 8.
+- Si un caso falla solo porque la fecha está escrita de otra forma ("24 de febrero" en vez de 2026-02-24), cuéntalo como correcto y anótalo.
 - Ejecuta y completa la tabla:
 
 | Bloque de preguntas | Antes (paso 1) | Después | Qué pieza lo resolvió |
@@ -179,14 +184,15 @@ Comprueba en Power Apps que la fila nueva existe y que **no** se ha modificado n
 | 9 (privacidad) | | | |
 | 10 (política) | | | |
 
-### 8) (Opcional) Memoria personal del agente: el cuarto error
+### 8) (Opcional) Memoria personal: el cuarto error
 
-Si tu entorno tiene la función **Memory** (vista previa) en la pestaña **Build** del agente:
+Copilot Studio tiene una función de memoria personal, **Memory**, pero **no está en el harness estándar**: solo existe en los que consumen créditos. Por eso aquí no se activa. El error se ve igual con un asistente que ya uses:
 
-- Actívala y dile al agente: "Prefiero que me respondas siempre en formato tabla". Comprueba que lo recuerda en una conversación nueva.
-- Pide a un compañero que pruebe el mismo agente con su usuario: **no** lo verá. Tú, como creador, tampoco puedes leer las memorias de los demás.
+- Si tienes un asistente personal con memoria (ChatGPT, Gemini, Copilot…), dile: "Prefiero que me respondas siempre en formato tabla". Comprueba que lo recuerda en una conversación nueva. **No** escribas datos de clientes, ni siquiera los del caso.
+- Busca en sus ajustes qué tiene guardado sobre ti. ¿Quién más puede verlo? ¿Qué pasa si cambias de cuenta o de puesto?
 - Debate: ¿qué pasaría si el compromiso con C0018 se hubiera guardado ahí en vez de en la tabla? Lo que "sabe" el asistente de un empleado no lo sabe la organización.
-- Desactívala al terminar. Ojo: desactivarla **no borra** lo guardado.
+
+> **Si algún día usas *Memory* en Copilot Studio**: la memoria es de cada usuario, el creador del agente no puede leerla, desactivar la función no borra de inmediato lo guardado y las memorias se eliminan tras 28 días sin usarse. No sirve como registro de compromisos de la empresa.
 
 ## Checklist de entrega
 

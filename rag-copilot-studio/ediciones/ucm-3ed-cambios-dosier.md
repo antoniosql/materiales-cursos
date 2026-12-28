@@ -1,5 +1,13 @@
 # Módulo 11 (RAG) — cambios para el dosier de la 3ª edición
 
+> **Estado (diciembre de 2026): NO APLICADO EN EL DOSIER.** El dosier ya no admite cambios y se queda con el texto actual. **Los contenidos sí mantienen lo que aquí se propone**: el bloque de memoria y RAG (1.4), el LAB 5b y su evaluación. Este documento se conserva como registro de la propuesta.
+>
+> Qué implica para la clase:
+>
+> - "Memoria y RAG" se imparte aunque no aparezca en el dosier. Conviene presentarlo como parte de "Enfoque RAG".
+> - El dosier vigente sí anuncia **Agentic RAG** como cierre del módulo. Lo cubre el bloque 3.4.
+> - El dosier habla de **herramientas no-code** en plural. La práctica es en Copilot Studio; las equivalencias están en 1.4 (apartado 4) y 3.4 (apartado 8).
+
 **Documento afectado**: *Dosier Máster en IA Generativa No-Code (UCM), octubre 2026*, ficha del módulo 11 "RAG: Indexación de documentos y búsqueda con lenguaje humano".  
 **Motivo**: se añade una unidad que distingue **memoria** y **RAG**, con su práctica y su evaluación.  
 **Alcance**: tres cambios de texto y una línea nueva en "Contenidos". El título del módulo no cambia.
@@ -96,4 +104,4 @@ Se mantiene el formato de la ficha actual: sin sububicaciones (◆), igual que e
 | Párrafo nuevo + línea "Memoria y RAG" | `docs/01 Fundamentos RAG/sesion1_4_memoria_y_rag.md` |
 | Práctica | `docs/99 Laboratorios/LAB5b_Memoria_Glosario_y_Datos_Vivos.md` |
 | Evaluación con preguntas de memoria | `materiales/TestSets/FS_TestSet_Memoria.csv` + LAB 5b (pasos 1 y 7) + LAB 6 (paso 4b) |
-| Agentic RAG con documentos, memoria o datos en vivo | Descripciones de las herramientas del LAB 5b (el agente decide cuál usar) |
+| Agentic RAG con documentos, memoria o datos en vivo | `docs/03 Herramientas y Datos Estructurados/sesion3_4_agentic_rag.md` + descripciones de las herramientas del LAB 5b (el agente decide cuál usar) |

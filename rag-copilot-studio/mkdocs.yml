@@ -33,11 +33,23 @@ theme:
 markdown_extensions:
   - admonition
   - footnotes
+  - sane_lists
   - toc:
       permalink: true
   - pymdownx.tabbed
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
 docs_dir: docs
 extra_css:
   - assets/brand/dataging.css
+extra_javascript:
+  - assets/javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

@@ -1,7 +1,7 @@
 # Sesión 1.2 — Proceso de indexación documental
 
 > **Bloque**: Sesión 1 — *Fundamentos operativos de RAG y su aplicación inicial en Copilot Studio*  
->> **Objetivo**: que el alumnado entienda y pueda diseñar un pipeline de indexación *robusto* (ingesta → chunking → embeddings → almacenamiento + metadatos).
+> **Objetivo**: que el alumnado entienda y pueda diseñar un pipeline de indexación *robusto* (ingesta → chunking → embeddings → almacenamiento + metadatos).
 
 ---
 
@@ -61,30 +61,30 @@ Para cada *chunk* (fragmento) deberías terminar con algo como:
 ### 3.2 Sub‑pasos de ingesta (qué ocurre “entre bambalinas”)
 
 1. **Descubrimiento / enumeración**
-   - Listar URLs, rutas, carpetas o registros.
-   - Capturar metadatos disponibles (autor, fecha, etiquetas, permisos).
+    - Listar URLs, rutas, carpetas o registros.
+    - Capturar metadatos disponibles (autor, fecha, etiquetas, permisos).
 
 2. **Extracción**
-   - Convertir a texto:  
-     - PDF: texto embebido vs imagen escaneada  
-     - DOCX/PPTX: texto estructurado
-   - Extraer estructura: títulos, encabezados, listas, tablas.
+    - Convertir a texto:  
+        - PDF: texto embebido vs imagen escaneada  
+        - DOCX/PPTX: texto estructurado
+    - Extraer estructura: títulos, encabezados, listas, tablas.
 
 3. **Normalización**
-   - Unificar codificación, eliminar caracteres invisibles.
-   - Corregir saltos de línea “rotos”, guiones al final de línea, etc.
-   - Detectar idioma (útil para embeddings y filtros).
+    - Unificar codificación, eliminar caracteres invisibles.
+    - Corregir saltos de línea “rotos”, guiones al final de línea, etc.
+    - Detectar idioma (útil para embeddings y filtros).
 
 4. **Enriquecimiento opcional**
-   - Clasificación temática.
-   - Detección de PII/sensibilidad.
-   - Resúmenes por sección.
-   - “Keyphrases” para búsqueda léxica.
+    - Clasificación temática.
+    - Detección de PII/sensibilidad.
+    - Resúmenes por sección.
+    - “Keyphrases” para búsqueda léxica.
 
 5. **Control de duplicados**
-   - Hash del contenido.
-   - Dedupe por URL + timestamp.
-   - Estrategias de “latest wins”.
+    - Hash del contenido.
+    - Dedupe por URL + timestamp.
+    - Estrategias de “latest wins”.
 
 ---
 
@@ -130,8 +130,8 @@ Un **chunk** es un fragmento de contenido diseñado para:
 
 #### E) Chunking específico por tipo de contenido
 - **Tablas**:  
-  - Opción 1: convertir a texto (fila a fila) con cabecera repetida  
-  - Opción 2: mantener estructura (JSON/CSV) y recuperar como bloque
+    - Opción 1: convertir a texto (fila a fila) con cabecera repetida  
+    - Opción 2: mantener estructura (JSON/CSV) y recuperar como bloque
 - **Código**: mantener funciones/bloques completos.
 - **PPT**: agrupar por diapositiva.
 - **PDF**: por página o por sección detectada (si hay índices).
@@ -143,18 +143,18 @@ Un **chunk** es un fragmento de contenido diseñado para:
 No hay “número mágico”, pero hay patrones:
 
 - **Chunks pequeños** (p. ej., 100–250 tokens)
-  - + alta precisión (menos ruido)
-  - – puede perder contexto (respuestas incompletas)
-  - – más costos de indexación (más chunks)
+    - + alta precisión (menos ruido)
+    - – puede perder contexto (respuestas incompletas)
+    - – más costos de indexación (más chunks)
 
 - **Chunks medianos** (p. ej., 250–600 tokens)
-  - balance típico: suficiente contexto sin mezclar temas
+    - balance típico: suficiente contexto sin mezclar temas
 
 - **Chunks grandes** (p. ej., 800–1500+ tokens)
-  - + más contexto
-  - – baja precisión (mezcla temas)
-  - – el modelo puede “resumir de más” y omitir detalles
-  - – citaciones menos útiles (“todo el documento”)
+    - + más contexto
+    - – baja precisión (mezcla temas)
+    - – el modelo puede “resumir de más” y omitir detalles
+    - – citaciones menos útiles (“todo el documento”)
 
 > **Regla de diseño**: un chunk debería poder responder *una pregunta típica* sin necesitar el documento completo.
 
@@ -166,19 +166,22 @@ No hay “número mágico”, pero hay patrones:
 Repetir parte del contenido entre chunks consecutivos para no perder continuidad.
 
 - Ejemplo: si tu chunk tiene 400 tokens y usas 80 tokens de solape:
-  - Chunk 1: tokens 1–400
-  - Chunk 2: tokens 321–720 (solape 321–400)
+    - Chunk 1: tokens 1–400
+    - Chunk 2: tokens 321–720 (solape 321–400)
 
 **Pros del solape**
+
 - Reduce pérdida de contexto cuando una idea se parte entre chunks.
 - Mejora preguntas que se apoyan en 2 párrafos consecutivos.
 
 **Contras del solape**
+
 - Aumenta duplicidad: el retriever puede traer dos chunks casi iguales.
 - Aumenta coste de almacenamiento.
 - Puede sesgar el ranking (mismo contenido duplicado compite consigo mismo).
 
 **Guía de solape**
+
 - 10–20% suele funcionar como punto de partida.
 - Si el contenido tiene párrafos largos o definiciones con excepciones, subir overlap.
 - Si hay mucho contenido repetitivo, bajar overlap o usar dedupe por similitud.
@@ -212,12 +215,15 @@ Para que una citación sea útil, el chunk debe ser:
 ### 5.3 Síntomas típicos y diagnóstico
 
 **Síntoma A**: el bot responde “correcto pero incompleto”  
+
 - Probable causa: chunks demasiado pequeños o sin overlap suficiente.
 
 **Síntoma B**: el bot se va por las ramas o mezcla políticas  
+
 - Probable causa: chunks demasiado grandes o sin respeto por secciones.
 
 **Síntoma C**: citaciones apuntan a fragmentos irrelevantes  
+
 - Probable causa: chunking rompe estructura o falta de metadatos (sección, título).
 
 ---
@@ -227,6 +233,7 @@ Para que una citación sea útil, el chunk debe ser:
 ### 6.1 ¿Por qué metadatos?
 
 En RAG empresarial, **muchas decisiones deben ocurrir antes del LLM**:
+
 - filtrar por idioma,
 - filtrar por país,
 - filtrar por versión vigente,
@@ -237,6 +244,7 @@ Esto se hace con metadatos.
 ### 6.2 Esquema recomendado de metadatos (mínimo)
 
 **Identidad y trazabilidad**
+
 - `doc_id` (estable)
 - `source_system` (SharePoint, Web, Dataverse…)
 - `source_url` (o ruta)
@@ -245,22 +253,26 @@ Esto se hace con metadatos.
 - `page_number` (si aplica)
 
 **Versionado**
+
 - `version_id` o `etag`
 - `last_modified`
 - `status` (draft/approved/published)
 - `valid_from`, `valid_to` (si aplica)
 
 **Seguridad**
+
 - `acl` (lista de grupos/roles) o un atributo equivalente
 - `classification` (public/internal/confidential)
 - `sensitivity_label` (si tu ecosistema lo usa)
 
 **Dominio**
+
 - `department` (RRHH/IT/Legal…)
 - `country` / `region`
 - `product` / `process`
 
 **Calidad**
+
 - `extraction_quality` (alto/medio/bajo)
 - `is_duplicate` (boolean)
 
@@ -281,9 +293,9 @@ Esto se hace con metadatos.
 
 ### Material (el instructor)
 - Un documento real o simulado de 3–6 páginas:
-  - política de vacaciones,
-  - procedimiento de compras,
-  - guía de IT.
+    - política de vacaciones,
+    - procedimiento de compras,
+    - guía de IT.
 
 ### Paso 1 — Identificar estructura (2 min)
 - Títulos, secciones, subsecciones.

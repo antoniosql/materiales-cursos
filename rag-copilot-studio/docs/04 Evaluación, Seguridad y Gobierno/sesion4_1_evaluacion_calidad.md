@@ -11,13 +11,13 @@
 Al finalizar este bloque, el participante será capaz de:
 
 1. Diferenciar con claridad:
-   - **Evaluación de recuperación (retrieval)** vs
-   - **Evaluación de respuesta (generation)**.
+    - **Evaluación de recuperación (retrieval)** vs
+    - **Evaluación de respuesta (generation)**.
 2. Definir y aplicar métricas clave:
-   - **Precision / Recall**
-   - **Relevancia**
-   - **Groundedness** (respuesta sustentada en evidencias)
-   - **Abstención adecuada** (cuándo NO responder).
+    - **Precision / Recall**
+    - **Relevancia**
+    - **Groundedness** (respuesta sustentada en evidencias)
+    - **Abstención adecuada** (cuándo NO responder).
 3. Diseñar un **dataset de prueba (test set)** con cobertura realista (preguntas fáciles/difíciles, ambigüedad, fuera de alcance).
 4. Conectar síntomas observables (citaciones malas, respuestas incompletas, etc.) con causas probables (chunking, scope, permisos, etc.).
 
@@ -40,13 +40,13 @@ flowchart LR
 Si el usuario se queja de “el bot responde mal”, pueden pasar *dos cosas muy distintas*:
 
 - **Fallo de recuperación**: el contexto recuperado es incorrecto/incompleto.  
-  → Aunque el LLM “genere bien”, no hay buena materia prima.
+    → Aunque el LLM “genere bien”, no hay buena materia prima.
 
 - **Fallo de respuesta**: el contexto era bueno, pero el LLM:
-  - no lo usa,
-  - lo sintetiza mal,
-  - añade contenido no sustentado,
-  - no abstiene.
+    - no lo usa,
+    - lo sintetiza mal,
+    - añade contenido no sustentado,
+    - no abstiene.
 
 > **Diagnóstico rápido**: mira primero las citaciones/fragmentos recuperados. Si están mal, no sigas evaluando “la redacción”.
 
@@ -63,8 +63,8 @@ Para cada pregunta del dataset, queremos que el retriever traiga (idealmente):
 
 Aquí aparecen dos niveles de “verdad”:
 
-1) **Ground truth documental**: qué documento/sección contiene la respuesta correcta.  
-2) **Ground truth de chunk** (más fino): qué fragmentos exactos deberían aparecer en el top‑k.
+1. **Ground truth documental**: qué documento/sección contiene la respuesta correcta.  
+2. **Ground truth de chunk** (más fino): qué fragmentos exactos deberían aparecer en el top‑k.
 
 ---
 
@@ -79,6 +79,7 @@ De los k resultados recuperados, ¿cuántos son relevantes?
 - **Precision@k = (# relevantes en top‑k) / k**
 
 Interpretación:
+
 - alta precision@k → poco ruido (mejor para groundedness).
 - baja precision@k → el LLM recibe ruido y puede inventar.
 
@@ -89,6 +90,7 @@ De todos los documentos/fragmentos relevantes, ¿cuántos aparecen en top‑k?
 - **Recall@k = (# relevantes en top‑k) / (# relevantes totales)**
 
 Interpretación:
+
 - alto recall@k → el sistema suele encontrar la evidencia.
 - bajo recall@k → el sistema “no encuentra lo que debe”.
 
@@ -107,6 +109,7 @@ Premia que el primer resultado relevante aparezca pronto:
 - **MRR = promedio de RR**
 
 Interpretación:
+
 - útil cuando el LLM usa poco contexto o limitas k.
 
 ---
@@ -131,17 +134,17 @@ Para medir retrieval de verdad, necesitas:
 ### 3.4 Patrones de fallo (retrieval)
 
 - **No encuentra nada relevante** (hit‑rate bajo)
-  - scope demasiado amplio o demasiado estrecho
-  - chunking malo
-  - query rewriting pobre
-  - permisos/ACL: el usuario “no puede ver” la evidencia
+    - scope demasiado amplio o demasiado estrecho
+    - chunking malo
+    - query rewriting pobre
+    - permisos/ACL: el usuario “no puede ver” la evidencia
 - **Trae cosas “parecidas” pero no correctas** (precision baja)
-  - embeddings dominan demasiado (vector‑only)
-  - falta búsqueda híbrida
-  - metadatos insuficientes (filtrado por país/versión)
+    - embeddings dominan demasiado (vector‑only)
+    - falta búsqueda híbrida
+    - metadatos insuficientes (filtrado por país/versión)
 - **Trae duplicados** (mucha redundancia)
-  - overlap alto
-  - duplicidad documental (múltiples versiones o copias)
+    - overlap alto
+    - duplicidad documental (múltiples versiones o copias)
 
 ---
 
@@ -151,7 +154,7 @@ La respuesta puede fallar aunque retrieval sea correcto.
 
 ### 4.1 Criterios de calidad que necesitas mirar
 
-En Copilot Studio, el método “General quality” evalúa (a alto nivel) criterios muy alineados con RAG: **relevance, groundedness, completeness, abstention**.  
+En Copilot Studio, el método “Answer quality” (antes “General quality”) evalúa (a alto nivel) criterios muy alineados con RAG: **relevance, groundedness, completeness, abstention**.  
 Esto es un buen resumen de lo que deberías evaluar, incluso fuera de Copilot Studio.
 
 #### A) Relevancia
@@ -184,19 +187,20 @@ Esto es un buen resumen de lo que deberías evaluar, incluso fuera de Copilot St
 
 Una forma operacional de evaluar groundedness:
 
-1) Divide la respuesta en afirmaciones (frases).
-2) Para cada afirmación, decide:
-   - **Soportada** por evidencia (sí/no)
-3) Calcula:
+1. Divide la respuesta en afirmaciones (frases).
+2. Para cada afirmación, decide:
+    - **Soportada** por evidencia (sí/no)
+3. Calcula:
 
 - **Groundedness = (# afirmaciones soportadas) / (# afirmaciones totales)**
 
 **Ejemplo**
 
 Respuesta (3 afirmaciones):
-1) “Tienes 22 días laborables.” → soportada ✅
-2) “En Portugal son 25.” → no soportada ❌ (fuera del documento)
-3) “Debes solicitarlo con 10 días.” → soportada ✅
+
+1. “Tienes 22 días laborables.” → soportada ✅
+2. “En Portugal son 25.” → no soportada ❌ (fuera del documento)
+3. “Debes solicitarlo con 10 días.” → soportada ✅
 
 Groundedness = 2/3 = 0,67
 
@@ -207,15 +211,17 @@ Groundedness = 2/3 = 0,67
 Tienes dos caminos (pueden convivir):
 
 **A) Expected answer (respuesta esperada)**  
+
 - Ideal para:
-  - preguntas con respuesta “concreta”
-  - respuestas cortas (códigos, números, definiciones)
+    - preguntas con respuesta “concreta”
+    - respuestas cortas (códigos, números, definiciones)
 
 **B) Rubric (rúbrica de evaluación)**  
+
 - Ideal para:
-  - preguntas abiertas
-  - respuestas con varios formatos válidos
-  - evaluación de groundedness y abstención
+    - preguntas abiertas
+    - respuestas con varios formatos válidos
+    - evaluación de groundedness y abstención
 
 **Mini‑rúbrica sugerida (0–2 por criterio)**
 
@@ -235,10 +241,12 @@ Total (0–8).
 ### 5.1 Por qué un “dataset” cambia el juego
 
 Sin dataset:
+
 - “probamos 3 preguntas” y creemos que está bien.
 - no se detectan regresiones al cambiar fuentes o prompts.
 
 Con dataset:
+
 - puedes medir antes/después,
 - detectar mejoras reales,
 - comparar configuraciones (A/B),
@@ -249,14 +257,15 @@ Con dataset:
 ### 5.2 Qué debe contener un buen test set (mínimo viable)
 
 Recomendación para empezar:
+
 - 30–50 preguntas para un caso de uso.
 - 5 categorías (mezcladas):
 
-1) **Directas** (respuesta literal en el documento)
-2) **Paráfrasis** (sinónimos)
-3) **Exact match** (códigos, números)
-4) **Ambiguas** (deben pedir aclaración)
-5) **Fuera de alcance** (deben abstener)
+1. **Directas** (respuesta literal en el documento)
+2. **Paráfrasis** (sinónimos)
+3. **Exact match** (códigos, números)
+4. **Ambiguas** (deben pedir aclaración)
+5. **Fuera de alcance** (deben abstener)
 
 ---
 
@@ -265,9 +274,9 @@ Recomendación para empezar:
 - Versiona el dataset (v1, v2…)
 - Marca preguntas que dependen de documentos/versiones
 - Cuando cambie una política, actualiza:
-  - la fuente (doc)
-  - el expected/rubric
-  - la etiqueta de versión
+    - la fuente (doc)
+    - el expected/rubric
+    - la etiqueta de versión
 
 ---
 
@@ -277,6 +286,7 @@ Recomendación para empezar:
 En parejas, construid 10 test cases para un asistente de “Política de viajes”.
 
 Incluid:
+
 - 4 directas
 - 2 paráfrasis
 - 2 exact match (si hay importes)

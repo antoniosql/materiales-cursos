@@ -11,15 +11,15 @@
 Al finalizar este bloque, el participante podrá:
 
 1. Diferenciar con precisión:
-   - **Knowledge source persistente**
-   - **Documento incorporado al agente**
-   - **Archivo subido por el usuario durante la conversación**
+    - **Knowledge source persistente**
+    - **Documento incorporado al agente**
+    - **Archivo subido por el usuario durante la conversación**
 2. Identificar para cada tipo:
-   - cómo se indexa,
-   - cómo se actualiza,
-   - si respeta permisos,
-   - qué riesgos de exposición existen,
-   - cómo se audita (citaciones / transcripciones / trazabilidad).
+    - cómo se indexa,
+    - cómo se actualiza,
+    - si respeta permisos,
+    - qué riesgos de exposición existen,
+    - cómo se audita (citaciones / transcripciones / trazabilidad).
 3. Elegir el tipo correcto según 3 restricciones típicas: **seguridad**, **frescura** y **control de cambios**.
 
 ---
@@ -32,6 +32,7 @@ Al finalizar este bloque, el participante podrá:
 Un **knowledge source persistente** es una fuente configurada en el agente (o en un nodo de generative answers) que el agente puede consultar en múltiples conversaciones, de forma continua.
 
 Ejemplos típicos:
+
 - SharePoint por URL
 - Public website por dominio
 - Dataverse (tablas)
@@ -39,6 +40,7 @@ Ejemplos típicos:
 - Conectores para unstructured data
 
 **Dónde vive**
+
 - A nivel de agente (Knowledge page) o
 - a nivel de topic (nodo Generative Answers).  
 
@@ -59,6 +61,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-generative-answer
 Es un archivo que el *maker* sube como knowledge source (a nivel de agente o topic), y que pasa a formar parte del “conocimiento” del agente.
 
 **Dónde vive**
+
 - Se almacena en **Dataverse**, dentro del entorno del agente.  
 Fuentes:
 ```text
@@ -67,6 +70,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents
 ```
 
 **Propiedad clave (y riesgo)**
+
 - El contenido subido queda disponible para **cualquier usuario** que chatee con el agente, **independientemente** de permisos del archivo original.  
 Fuente (advertencia explícita):
 ```text
@@ -79,10 +83,12 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents
 
 **Definición**  
 El usuario final adjunta un archivo en el chat (paperclip), y el agente puede:
+
 - **analizarlo en la conversación**, y/o
 - **pasarlo** a acciones, flujos, conectores o tools.
 
 **Activación**
+
 - Se habilita en Settings → Generative AI → File uploads.  
 Fuente:
 ```text
@@ -90,6 +96,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/image-input-analysis
 ```
 
 **Acceso en el runtime**
+
 - El archivo suele estar disponible como parte de `System.Activity.Attachments` y puede solicitarse con un **Question node** identificando tipo **File**.  
 Fuente:
 ```text
@@ -136,6 +143,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-boost-node
 
 **Consejo didáctico**  
 Para entrenar criterio en el alumnado:
+
 - “Si el conocimiento es multi‑dominio, evita agent‑level mega‑fuentes y usa nodos por intención”.
 
 ---
@@ -144,30 +152,34 @@ Para entrenar criterio en el alumnado:
 
 ### Cómo se comporta en la práctica
 
-1) **Copia estática**
+1. **Copia estática**
+
 - Si el documento original cambia, el agente no lo sabe, salvo que:
-  - lo vuelvas a subir, o
-  - uses OneDrive/SharePoint unstructured con sync (ver 2.1).  
+    - lo vuelvas a subir, o
+    - uses OneDrive/SharePoint unstructured con sync (ver 2.1).  
 Fuente comparativa OneDrive vs upload:
 ```text
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-unstructured-data
 ```
 
-2) **No sobreescribe**
+2. **No sobreescribe**
+
 - Subir el mismo nombre crea una copia nueva (duplicados).  
 Fuente:
 ```text
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents
 ```
 
-3) **Forma parte de la solución**
+3. **Forma parte de la solución**
+
 - Exportar/importar la solución del agente incluye los archivos.  
 Fuente:
 ```text
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents
 ```
 
-4) **Exposición a todos**
+4. **Exposición a todos**
+
 - Advertencia oficial: el contenido es accesible a cualquiera que chatee con el agente, sin respetar permisos del archivo original.  
 Fuente:
 ```text
@@ -194,6 +206,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents
 ### 4.3.1 Habilitar file uploads
 
 En Settings → Generative AI:
+
 - activar **File uploads**
 - ajustar content moderation
 
@@ -204,8 +217,9 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/image-input-analysis
 
 **Limitaciones relevantes (y sorpresa habitual)**
 La documentación de “allow file input” indica límites específicos para archivos “analizados en conversación”:
-- tipos soportados (CSV/PDF/TXT/imagenes…)
-- límites de tamaño y páginas (p. ej. PDFs < 40 páginas, TXT/CSV pequeños)
+
+- tipos soportados: DOCX, PDF, TXT, CSV e imágenes (JPG, PNG, WebP, GIF no animado). XLSX y PPTX solo en modo experimental en el harness estándar.
+- límites: 15 MB por archivo, PDF de hasta 40 páginas y 30.000 caracteres por archivo si no está activado el code interpreter
 - y nota: si el agente se publica en canal SharePoint, los usuarios **no pueden subir archivos**.  
 Fuente:
 ```text
@@ -219,6 +233,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/image-input-analysis
 ### 4.3.2 Pedir un archivo al usuario y capturarlo
 
 **Patrón 1 — Question node**
+
 - En un topic, añade un Question node.
 - En Identify → selecciona **File**.
 - Activa “Include file metadata”.  
@@ -228,6 +243,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/pass-files-t
 ```
 
 **Patrón 2 — Leer attachment si ya venía adjunto**
+
 - Usa `First(System.Activity.Attachments)` para detectar archivos ya adjuntos (por ejemplo en Teams).  
 Fuente:
 ```text
@@ -239,6 +255,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/pass-files-t
 ### 4.3.3 Pasar el archivo a un flujo / conector / tool
 
 La guía oficial da fórmulas Power Fx para pasar contenido:
+
 - `{ contentBytes: Topic.userReceipt.Content, name: Topic.userReceipt.Name }`
 - o directamente desde `First(System.Activity.Attachments)`.
 
@@ -249,6 +266,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/pass-files-t
 
 **Implicación práctica**
 Esto habilita casos como:
+
 - “Sube el PDF y te extraigo fechas clave”
 - “Adjunta la factura y creo un ticket con el adjunto”
 - “Adjunta el contrato y clasifico cláusulas”
@@ -261,16 +279,19 @@ Esto habilita casos como:
 
 #### A) Archivo subido como knowledge (maker)
 Riesgo principal:
+
 - **exposición involuntaria** (todo usuario que chatea con el agente puede “ver” el contenido recuperado).  
 Fuente: advertencia explícita en *nlu-documents*.  
 
 Mitigación:
+
 - No subir contenido sensible.
 - Segmentar agentes por audiencia (p. ej., HR‑Agent vs Everyone‑Agent).
 - Preferir SharePoint/OneDrive con permisos.
 
 #### B) SharePoint/OneDrive con autenticación del usuario
 Riesgo principal:
+
 - configuración de autenticación incorrecta,
 - scope demasiado amplio (sitio raíz “/sites” sin delimitar),
 - dependencia de límites del producto (páginas clásicas, SPFx, etc.).  
@@ -281,17 +302,20 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-generative-answer
 ```
 
 Mitigación:
+
 - delimitar URLs específicas,
 - validar con usuarios de roles distintos,
 - usar nodos por intención para limitar fuentes.
 
 #### C) Archivo del usuario (runtime)
 Riesgo principal:
+
 - tratamiento de PII/contratos/secretos industriales,
 - pasar el archivo a sistemas downstream sin control (Power Automate, conectores),
 - retención/logging en herramientas externas.
 
 Mitigación:
+
 - establecer reglas de uso (banner/aviso),
 - DLP + policies de entorno,
 - moderación,
@@ -301,14 +325,15 @@ Mitigación:
 
 ### 5.2 Auditoría: citaciones y transcripciones
 
-- SharePoint: respuestas usando SharePoint como knowledge source no aparecen en conversation transcripts.  
+- SharePoint: la transcripción incluye la pregunta y el contenido de las fuentes usadas, pero la respuesta aparece oculta (`REDACTED`).  
 Fuente:
 ```text
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-generative-answers-sharepoint-onedrive
 ```
 
 **Pregunta para el equipo de gobierno**
-- Si no hay transcripción, ¿cómo auditamos decisiones?  
+
+- Si la transcripción no guarda la respuesta, ¿cómo auditamos lo que se le dijo al usuario?  
 Opciones típicas:
 - logging alternativo, feedback, o “respuestas con citación + click tracking”.
 
@@ -318,11 +343,11 @@ Opciones típicas:
 
 ```mermaid
 flowchart TD
-  A[¿El contenido es sensible / con permisos por usuario?] -->|Sí| B[Usa SharePoint/OneDrive con Entra ID o Dataverse perms]
-  A -->|No| C[¿Necesitas que el contenido cambie a menudo?]
-  C -->|Sí| D[Usa SharePoint/OneDrive (sync) o Azure AI Search con pipeline]
-  C -->|No| E[¿Quieres snapshot incluido en la solución?]
-  E -->|Sí| F[Sube archivos como knowledge (Dataverse)]
+  A["¿El contenido es sensible / con permisos por usuario?"] -->|Sí| B["Usa SharePoint/OneDrive con Entra ID o Dataverse perms"]
+  A -->|No| C["¿Necesitas que el contenido cambie a menudo?"]
+  C -->|Sí| D["Usa SharePoint/OneDrive (sync) o Azure AI Search con pipeline"]
+  C -->|No| E["¿Quieres snapshot incluido en la solución?"]
+  E -->|Sí| F["Sube archivos como knowledge (Dataverse)"]
   E -->|No| G[Usa web corporativa o mezcla de fuentes]
   B --> H[Limita scope con nodos por intención]
   D --> H
@@ -335,6 +360,7 @@ flowchart TD
 ## 7) Mini‑ejercicio (10 min): elige el “tipo” correcto
 
 Para cada caso, responde:
+
 - ¿qué tipo de conocimiento usarías?
 - ¿por qué?
 - ¿qué riesgo te preocupa más?

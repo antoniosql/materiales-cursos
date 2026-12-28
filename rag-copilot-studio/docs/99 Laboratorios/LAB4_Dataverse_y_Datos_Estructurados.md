@@ -47,6 +47,8 @@ Vamos a usar el método 'New table > Create with external data > File (Excel, .C
 
 - Si lo necesitas, ajusta nombres/tipos de columna: selecciona el encabezado de una columna > Edit column (Editar columna).
 
+- Revisa el **nombre de la tabla**. Power Apps puede proponer uno en inglés (por ejemplo, 'Store Sales Record' o 'Return'): cámbialo por el nombre recomendado de la tabla anterior, porque los LAB 5, 5b y 6 usan esos nombres.
+
 - Pulsa Create (Crear) para que Dataverse cree la tabla y termine de ingerir el dataset.
 
 ### 2) Repite la creación para los 7 CSV (orden recomendado)
@@ -74,7 +76,7 @@ Consejo: aunque el asistente funcione con columnas como texto, los filtros y cá
 | Tabla | Qué revisar |
 | --- | --- |
 | FS Ventas Resumen Diario | Date = Date only (Fecha), importes = Currency/Decimal, Orders = Whole number. |
-| FS Devoluciones | ReturnDate = Date only, RefundAmountEUR = Currency/Decimal, Units = Whole number, Approved = Yes/No (si quieres). |
+| FS Devoluciones | ReturnDate = Date only, RefundAmountEUR = Currency/Decimal, Units = Whole number, **Approved = texto** ('Sí' / 'No'). No la conviertas a Yes/No: las fórmulas del LAB 5 comparan con "Sí". |
 | FS Stock Diario | Date = Date only, unidades = Whole number. |
 
 ### 4) Verificar recuento de filas (control rápido)
@@ -96,6 +98,8 @@ Si tienes tiempo, crea relaciones para que Dataverse entienda que StoreID/Produc
 - Tipo de columna: Lookup (Búsqueda).
 
 - Nombre sugerido: Store (o Tienda) y tabla relacionada: FS Tiendas.
+
+- Ten en cuenta que FS Tiendas solo contiene las 3 tiendas físicas. Las ventas y devoluciones del canal online llevan StoreID = ONLINE (51 filas en Ventas y 103 en Devoluciones): deja el Lookup vacío en esas filas y sigue filtrando por la columna StoreID.
 
 - Repite para Product (FS Productos) y Customer (FS Clientes).
 
