@@ -130,16 +130,25 @@ En la evaluación hay que mirar **dos cosas**: si la respuesta es correcta y si 
 
 ## 8) Con otras herramientas no-code
 
-El criterio es el mismo; cambia quién hace el plan.
+El criterio es el mismo. Cambia quién hace el plan y a qué fuentes puede llegar.
 
-| Herramienta | Qué parte de esto cubre |
-|---|---|
-| **NotebookLM** | RAG con citas sobre tus documentos. No está pensado para leer una tabla de compromisos ni consultar el estado de un pedido en tus sistemas. |
-| **Gems de Gemini** | Instrucciones y archivos de apoyo. Sirve para el glosario y la documentación. |
-| **n8n** | Un nodo de agente de IA con varias herramientas: un almacén vectorial (RAG), una tabla (memoria) y una petición HTTP (dato vivo). Es el equivalente más directo. |
-| **Make** | En un escenario normal, el orden lo fijas tú: es un router fijo, no Agentic RAG. |
+| Herramienta | ¿Quién elige la fuente? | Qué parte de esto cubre |
+|---|---|---|
+| **Gemini Notebook** (se llamaba NotebookLM hasta julio de 2026) | Tú, al añadir y seleccionar las fuentes | RAG con citas sobre tus documentos. Puede leer una hoja de Google Sheets y mantenerla sincronizada, pero no modificarla: sirve para consultar compromisos, no para registrarlos. Entre sus fuentes no hay conexión a sistemas propios, como el de pedidos. |
+| **Skills de Gemini** (sustituyen a los Gems) | En parte Gemini: aplica una skill cuando la ve relevante | Instrucciones y archivos de apoyo: sirve para el glosario y la documentación. Con las aplicaciones conectadas también puede consultar Gmail, Calendar o Drive. |
+| **n8n** | El agente, según la descripción de cada herramienta | El nodo *AI Agent* puede usar un almacén vectorial (RAG), una *Data table* (memoria) y una petición HTTP (dato vivo). Es el equivalente más directo. |
+| **Make**, con un *Router* | Las condiciones que tú escribes | Es un router fijo, no Agentic RAG. |
+| **Make**, con *Make AI Agent* (en beta abierta) | El agente, según el nombre y la descripción de cada herramienta | Puede buscar en tus documentos (*Knowledge*) y usar módulos, escenarios y servidores MCP. |
 
-Las funciones de estas herramientas cambian con frecuencia: comprueba la versión que tengas antes de elegir.
+!!! warning "Gems: comprueba qué cuenta usas"
+    Google retiró los Gems de las cuentas personales de mayores de edad el 17 de diciembre de 2026. En las cuentas de empresa desaparecen en marzo de 2027 y en las educativas, en junio de 2027. Las skills llegaron primero a las cuentas personales, así que con la cuenta de la universidad puede que todavía veas Gems.
+
+Dos detalles que refuerzan lo visto en el módulo:
+
+- Gemini Notebook ya tiene funciones agénticas, como buscar en la web o ejecutar código, pero Google las presenta como experimentales.
+- Make desaconseja subir a *Knowledge* datos de clientes e información que cambia a menudo. Es el mismo criterio de la [sesión 1.4](<../01 Fundamentos RAG/sesion1_4_memoria_y_rag.md>): eso va en una tabla o en un dato vivo, no en RAG.
+
+Estas herramientas cambian con frecuencia. Verificado en diciembre de 2026 en la documentación oficial: Gemini Notebook ([cambio de nombre](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/), [fuentes](https://support.google.com/gemininotebook/answer/16215270?hl=en) y [chat](https://support.google.com/gemininotebook/answer/16179559?hl=en)), Gemini ([paso de Gems a skills](https://support.google.com/gemini/answer/18560919?hl=en) y [skills](https://support.google.com/gemini/answer/17094296?hl=en)), n8n ([AI Agent](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent), [RAG](https://docs.n8n.io/build/integrate-ai/understand-ai-components/retrieve-relevant-context) y [Data table](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable)) y Make ([Router](https://help.make.com/router), [Make AI Agent](https://help.make.com/introduction-to-make-ai-agent-new) y [buenas prácticas](https://help.make.com/make-ai-agent-new-best-practices)).
 
 ---
 

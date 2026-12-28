@@ -76,7 +76,7 @@ flowchart TD
 | **Episódica** | Qué le prometimos a C0018 la última vez | Una **tabla de Dataverse** que el agente escribe con una herramienta. La función *Memory* del agente es solo personal y no está en el harness estándar que usamos en el curso. | Una tabla de Airtable o el CRM, escrita desde n8n. La memoria del asistente si es personal. |
 | **Procedural** | Cómo se tramita una devolución paso a paso | Instrucciones, *topics* y flujos del agente. **No se recupera a trozos.** | Plantillas y el propio flujo de n8n |
 | **Datos vivos** | Estado de la devolución R000233; stock disponible hoy en MAD01 | **Herramienta** (Dataverse *List rows*, conector, API). **No se indexa.** | Nodo HTTP o consulta en el momento |
-| **Documentación** | Política de devoluciones, manual de caja, guía de fidelización | **Knowledge: aquí sí, RAG** | RAG (NotebookLM, almacén vectorial en n8n…) |
+| **Documentación** | Política de devoluciones, manual de caja, guía de fidelización | **Knowledge: aquí sí, RAG** | RAG (Gemini Notebook, antes NotebookLM; almacén vectorial en n8n…) |
 
 !!! tip "Política frente a procedimiento"
     La **política** de devoluciones (plazos, excepciones, quién aprueba) es documentación: va a RAG y se cita. El **procedimiento** que sigue el asistente (pedir el ticket, comprobar el plazo, escalar a Operaciones, registrar lo acordado) es un *topic* o un flujo. Si el asistente tiene que reconstruir los pasos a partir de tres fragmentos recuperados, tarde o temprano se salta uno.
