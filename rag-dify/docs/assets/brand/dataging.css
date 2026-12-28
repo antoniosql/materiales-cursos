@@ -1,0 +1,39 @@
+/* Generado por build.py desde tokens/tokens.json. No editar a mano.
+   MkDocs Material. En mkdocs.yml:
+     theme:
+       name: material
+       font: { text: Poppins, code: JetBrains Mono }
+       palette:
+         - scheme: default
+           primary: custom
+           accent: custom
+         - scheme: slate
+           primary: custom
+           accent: custom
+     extra_css: [assets/brand/dataging.css]
+   MkDocs solo publica lo que está dentro de docs_dir: copia este CSS a docs/assets/brand/
+   (en materiales-cursos lo hace scripts/sync_brand.py).
+*/
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #05787A;
+  --md-primary-fg-color--light: #049295;
+  --md-primary-fg-color--dark: #035C5D;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #049295;
+  --md-accent-fg-color--transparent: #E1FDFD;
+  --md-typeset-a-color: #05787A;
+  --md-default-fg-color: #0B1111;
+  --md-code-bg-color: #EEF3F3;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 180;
+  --md-primary-fg-color: #035C5D;
+  --md-primary-fg-color--light: #05787A;
+  --md-primary-fg-color--dark: #024142;
+  --md-accent-fg-color: #42CCCF;
+  --md-typeset-a-color: #42CCCF;
+  --md-default-bg-color: #0B1111;
+  --md-code-bg-color: #191E1E;
+}
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { font-weight: 600; }
+.md-typeset .admonition.note, .md-typeset details.note { border-color: #22B8BB; }

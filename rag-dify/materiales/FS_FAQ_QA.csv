@@ -1,0 +1,7 @@
+pregunta,respuesta
+¿Cuál es el plazo de devolución online?,45 días naturales desde la entrega para devoluciones voluntarias. Para incidencias: reportar daños visibles en 72 horas y faltantes/defectos en 7 días. (Ver FS-KB-01)
+¿Se puede devolver un sofá montado por cambio de opinión?,"En v1.3 se evalúa caso a caso. Requiere validación de Operaciones antes de aceptar devolución voluntaria. (Ver FS-KB-01, sección 'Escalado y casos especiales')."
+¿Cómo se calcula 'ventas netas'?,Ventas netas = Ventas brutas - Descuentos comerciales - Descuento por puntos - Devoluciones. (Ver FS-KB-03).
+"En una devolución de pago mixto, ¿cómo reembolso?","Regla operativa: reembolsar primero al método de pago original por tramos, siguiendo la regla definida. (Ver FS-KB-01 y FS-KB-04)."
+¿Qué hago si el cliente no tiene ticket?,"Intentar localizar compra por fidelización. Si no existe, no procesar devolución estándar; solo con aprobación del Store Manager. (Ver FS-KB-04)."
+¿Qué significa 'stock disponible'?,Stock disponible = stock en mano - reservado - bloqueado. (Ver FS-KB-03).
