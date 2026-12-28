@@ -35,7 +35,7 @@ Al finalizar este bloque, el participante será capaz de:
 
 - Acceso a Copilot Studio con permisos de edición del agente.
 - Un agente con:
-    - al menos una fuente de conocimiento (SharePoint o Documents/Dataverse),
+    - al menos una fuente de conocimiento (SharePoint o archivos subidos),
     - Generative Answers habilitado (o nodo por topic).
 - Un “mini‑corpus” controlado (p. ej. 1–3 documentos o 1 URL de SharePoint).
 

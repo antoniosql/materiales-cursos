@@ -35,7 +35,6 @@ Ejemplos típicos:
 
 - SharePoint por URL
 - Public website por dominio
-- Dataverse (tablas)
 - Azure AI Search
 - Conectores para unstructured data
 
@@ -62,7 +61,7 @@ Es un archivo que el *maker* sube como knowledge source (a nivel de agente o top
 
 **Dónde vive**
 
-- Se almacena en **Dataverse**, dentro del entorno del agente.  
+- Se almacena **dentro del entorno del agente**.  
 Fuentes:
 ```text
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload
@@ -115,9 +114,9 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/pass-files-t
 |---|---|---|---|
 | Persistencia | Sí | Sí | No (por defecto) |
 | ¿Quién lo aporta? | Maker/admin | Maker/admin | Usuario final |
-| Indexación | Depende del origen (GraphSearch / Dataverse index / Azure AI Search) | Dataverse (chunking + embeddings) | Análisis ad hoc + paso a acciones |
+| Indexación | Depende del origen (GraphSearch / índice del entorno / Azure AI Search) | Índice del entorno (chunking + embeddings) | Análisis ad hoc + paso a acciones |
 | Actualización | Depende del origen (puede ser dinámica) | **Estática**: re‑subir para reflejar cambios | “Snapshot” del momento |
-| Permisos por usuario | A menudo **sí** (Entra ID / Dataverse perms) | **No**: expone a todos los usuarios del agente | Depende del flujo; el usuario comparte el archivo explícitamente |
+| Permisos por usuario | A menudo **sí** (Entra ID) | **No**: expone a todos los usuarios del agente | Depende del flujo; el usuario comparte el archivo explícitamente |
 | Riesgo principal | Scope y ruido | **Exposición** de contenido sensible | Exfiltración / tratamiento de datos personales |
 | Citaciones | Sí (si el origen las soporta) | Sí | Depende (no siempre hay citación, puede ser resumen) |
 | Auditoría / transcripción | Variable | Variable | Variable |
@@ -343,11 +342,11 @@ Opciones típicas:
 
 ```mermaid
 flowchart TD
-  A["¿El contenido es sensible / con permisos por usuario?"] -->|Sí| B["Usa SharePoint/OneDrive con Entra ID o Dataverse perms"]
+  A["¿El contenido es sensible / con permisos por usuario?"] -->|Sí| B["Usa SharePoint/OneDrive con Entra ID"]
   A -->|No| C["¿Necesitas que el contenido cambie a menudo?"]
   C -->|Sí| D["Usa SharePoint/OneDrive (sync) o Azure AI Search con pipeline"]
   C -->|No| E["¿Quieres snapshot incluido en la solución?"]
-  E -->|Sí| F["Sube archivos como knowledge (Dataverse)"]
+  E -->|Sí| F["Sube archivos como knowledge"]
   E -->|No| G[Usa web corporativa o mezcla de fuentes]
   B --> H[Limita scope con nodos por intención]
   D --> H

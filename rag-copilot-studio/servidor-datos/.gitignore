@@ -1,0 +1,5 @@
+# Claves de los alumnos y memoria local: nunca al repositorio
+claves*.csv
+*.db
+__pycache__/
+.pytest_cache/

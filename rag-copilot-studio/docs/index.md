@@ -92,8 +92,8 @@ Construyen, paso a paso, un agente híbrido para el caso **FraSoHome**. Empiezan
 | [Índice y materiales](<99 Laboratorios/00 indice.md>) | Caso, documentos y descarga de los materiales | — |
 | [LAB 2](<99 Laboratorios/LAB2_Base_de_conocimiento_RAG_en_Copilot_Studio.md>) | Base de conocimiento, citaciones y conflicto de versiones | Sesiones 1 y 2 |
 | [LAB 3](<99 Laboratorios/LAB3_Prompting_Citaciones_y_Control_de_Fallback.md>) | Instrucciones, abstención y *prompt injection* | Sesiones 1 y 2 |
-| [LAB 4](<99 Laboratorios/LAB4_Dataverse_y_Datos_Estructurados.md>) | Tablas de Dataverse a partir de los CSV | Sesión 3 |
-| [LAB 5](<99 Laboratorios/LAB5_Arquitectura_Hibrida_Tools_y_RAG.md>) | Herramientas de Dataverse + RAG documental | Sesión 3 |
+| [LAB 4](<99 Laboratorios/LAB4_Conectar_Servidor_Datos_MCP.md>) | Conectar el servidor de datos de FraSoHome (MCP) | Sesión 3 |
+| [LAB 5](<99 Laboratorios/LAB5_Arquitectura_Hibrida_MCP_y_RAG.md>) | Métricas del servidor de datos + RAG documental | Sesión 3 |
 | [LAB 5b](<99 Laboratorios/LAB5b_Memoria_Glosario_y_Datos_Vivos.md>) | RAG, memoria, glosario y datos vivos | Sesiones 1.4 y 3.4 |
 | [LAB 6](<99 Laboratorios/LAB6_Evaluacion_Seguridad_y_Gobierno.md>) | Evaluación, seguridad y gobierno | Sesión 4 |
 

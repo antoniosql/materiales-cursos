@@ -10,10 +10,10 @@
 
 Al finalizar este bloque, el participante podrá:
 
-1. Enumerar los **orígenes de conocimiento** típicos en Copilot Studio (SharePoint/OneDrive, web corporativa, Dataverse, Azure AI Search) y sus **límites principales**.
+1. Enumerar los **orígenes de conocimiento** típicos en Copilot Studio (SharePoint/OneDrive, web corporativa, archivos subidos, Azure AI Search) y sus **límites principales**.
 2. Explicar las **dos grandes familias** de “tratamiento” de conocimiento:
     - **Conectar y recuperar en tiempo de consulta** (p. ej., SharePoint por URL/Graph Search).
-    - **Ingerir y persistir en Dataverse** (p. ej., archivos subidos, OneDrive/SharePoint seleccionados como unstructured data).
+    - **Ingerir y persistir en el entorno del agente** (p. ej., archivos subidos, OneDrive/SharePoint seleccionados como unstructured data).
 3. Anticipar **cómo se generan citaciones** según el origen (y cuándo se rompen).
 4. Identificar **qué orígenes respetan permisos por usuario** y cuáles **exponen contenido** a todos los usuarios del agente.
 
@@ -102,11 +102,11 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
 
 ---
 
-#### B) OneDrive/SharePoint “unstructured data” (ingestión a Dataverse)
+#### B) OneDrive/SharePoint “unstructured data” (ingestión en el entorno)
 
 Otra vía es seleccionar archivos o carpetas desde OneDrive/SharePoint mediante un selector. El sistema:
 
-- **trae el contenido a Dataverse**,  
+- **copia el contenido al almacenamiento del entorno del agente**,  
 - lo procesa y lo indexa (chunks + embeddings),  
 - y luego se recupera desde ese índice.  
 
@@ -123,7 +123,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-unstruc
 - El acceso se valida con credenciales del usuario (permission check) antes de responder.  
 Fuente: *Add unstructured data as a knowledge source*.
 
-**Ojo**: aunque el contenido se almacena en Dataverse para indexación, el sistema puede seguir validando permisos de acceso antes de usarlo, según el tipo de origen y configuración (esto es clave para compliance).
+**Ojo**: aunque el contenido se copia al entorno para indexación, el sistema puede seguir validando permisos de acceso antes de usarlo, según el tipo de origen y configuración (esto es clave para compliance).
 
 ---
 
@@ -189,13 +189,11 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-stu
 
 ---
 
-## 5) Dataverse como repositorio documental
-
-### 5.1 Dataverse para documentos “subidos” (knowledge files)
+## 5) Archivos subidos como conocimiento
 
 Cuando subes un documento como knowledge source:
 
-- se almacena “de forma segura” en Dataverse,
+- se almacena de forma segura en el entorno del agente,
 - se admiten hasta 500 archivos por agente, siempre que quepan en el storage del entorno,
 - el tamaño por archivo llega a 512 MB (según límites del producto).  
 Fuentes:
@@ -211,22 +209,6 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
 Fuente: *Unstructured data as a knowledge source*.
 
 ---
-
-### 5.2 Dataverse para datos en tablas (conocimiento “semi‑estructurado”)
-
-También puedes añadir **tablas Dataverse** como knowledge source para que el agente responda usando registros/tablas.
-
-Puntos operativos clave:
-
-- requiere Dataverse search,
-- máximo típico: **hasta 15 tablas** por knowledge source,
-- puedes mejorar calidad con **synonyms** y **glossary terms** (especialmente para columnas con códigos/números).  
-Fuente: *Add Dataverse tables as a knowledge source*.  
-```text
-https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse
-```
-
-> Nota: aunque Dataverse tables es “dato estructurado”, aquí se trata como conocimiento para grounding. La explotación avanzada de datos estructurados (queries, herramientas) se amplía en la Sesión 3.
 
 ---
 
@@ -276,13 +258,12 @@ Fuente: *Add Azure AI Search as a knowledge source*.
 
 ## 7) Matriz comparativa rápida (para el instructor)
 
-| Origen                           | ¿Se ingiere a Dataverse? | Frescura               | Permisos por usuario          | Citaciones         | Riesgo típico                                                |
+| Origen                           | ¿Se copia al entorno?    | Frescura               | Permisos por usuario          | Citaciones         | Riesgo típico                                                |
 | -------------------------------- | ------------------------ | ---------------------- | ----------------------------- | ------------------ | ------------------------------------------------------------ |
 | SharePoint por URL (GraphSearch) | No necesariamente        | Alta                   | Sí (Entra ID)                 | Sí                 | límites de páginas/archivos; preguntas por nombre de archivo |
 | OneDrive/SharePoint unstructured | Sí (para indexación)     | Media‑Alta (sync)      | Validación de acceso          | Sí                 | consumo de storage; sensibilidad labels bloquean indexación  |
 | Archivos subidos como knowledge  | Sí                       | Baja (estático)        | No (exposición amplia)        | Sí                 | fuga de contenido a usuarios no autorizados                  |
 | Web corporativa (dominio)        | No                       | Depende de Bing        | No (es público)               | Sí                 | contenido fuera de dominio, ruido, SEO                       |
-| Dataverse tablas                 | No (dato local)          | Alta                   | Sí (según permisos Dataverse) | Variable           | semántica pobre en columnas con códigos si no hay synonyms   |
 | Azure AI Search                  | No (externo)             | Alta (pipeline propio) | Depende (tu auth)             | Sí (si mapeas URL) | sin URL/citation mapping, citaciones vacías                  |
 
 ---
@@ -332,9 +313,6 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents
 Unstructured data & OneDrive connector behavior:
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-unstructured-data
-
-Dataverse tables as knowledge:
-https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse
 
 Azure AI Search as knowledge:
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-azure-ai-search

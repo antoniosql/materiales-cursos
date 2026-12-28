@@ -1,4 +1,4 @@
-# Caso FraSoHome — Laboratorios (Copilot Studio + RAG + Dataverse)
+# Caso FraSoHome — Laboratorios (Copilot Studio + RAG + datos por MCP)
 
 ## Introducción del caso
 
@@ -11,7 +11,7 @@
 El objetivo del taller es construir un **asistente en Copilot Studio** con enfoque **híbrido**:
 
 - **RAG (documentos)** para preguntas “documentales” (políticas, procedimientos, definiciones de KPI).
-- **Tools / acciones (Dataverse)** para preguntas “métricas” (ventas, devoluciones, stock) que requieren cálculos o consulta a datos estructurados.
+- **Herramientas de datos (servidor MCP de FraSoHome)** para preguntas “métricas” (ventas, devoluciones, stock) y para la memoria de atención: el cálculo lo hace el servidor, no el agente.
 - **Respuesta con evidencia**: citaciones para lo documental y trazabilidad de la consulta para lo métrico.
 
 > Nota: Estos laboratorios empiezan en **LAB 2** .
@@ -24,7 +24,7 @@ El objetivo del taller es construir un **asistente en Copilot Studio** con enfoq
 Un agente capaz de:
 
 1. Responder preguntas internas con **citaciones** desde conocimiento controlado.
-2. Consultar datos en Dataverse mediante **Tools** y devolver métricas con supuestos claros.
+2. Consultar datos estructurados mediante **herramientas** (un servidor MCP) y devolver métricas con fórmula y fuente.
 3. Integrar “métrica + definición/política” en respuestas mixtas.
 4. Recordar lo que pasó con cada cliente en una **memoria episódica** que escribe el propio agente, con el glosario de negocio en sus instrucciones.
 5. Pasar una evaluación básica con test sets y aplicar controles mínimos de seguridad.
@@ -37,11 +37,11 @@ Un agente capaz de:
 - [LAB 3 — Prompting, citaciones y seguridad (control de versionado + prompt injection)](LAB3_Prompting_Citaciones_y_Control_de_Fallback.md)  
     Instrucciones del agente, prompt modification, formato, abstención y pruebas de seguridad.
 
-- [LAB 4 — Dataverse: crear tablas e importar datos estructurados (CSV)](LAB4_Dataverse_y_Datos_Estructurados.md)  
-    Creación de tablas y carga de CSV para ventas, devoluciones y stock.
+- [LAB 4 — Conectar el servidor de datos de FraSoHome (MCP)](LAB4_Conectar_Servidor_Datos_MCP.md)  
+    Añadir al agente una herramienta MCP con la URL y la clave que da el profesor. Sin importar tablas.
 
-- [LAB 5 — Arquitectura híbrida: Tools (Dataverse) + RAG (documentos)](LAB5_Arquitectura_Hibrida_Tools_y_RAG.md)  
-    Añadir Tools de Dataverse (solo lectura), crear topic métrico y responder preguntas con datos + definiciones.
+- [LAB 5 — Arquitectura híbrida: datos por MCP + RAG (documentos)](LAB5_Arquitectura_Hibrida_MCP_y_RAG.md)  
+    Preguntas métricas con la cifra del servidor y la definición citada de FS-KB-03, trazabilidad y un ejercicio de calidad de datos.
 
 - [LAB 5b — Cuatro piezas: RAG, memoria, glosario y datos vivos](LAB5b_Memoria_Glosario_y_Datos_Vivos.md)  
     Ver fallar "RAG como memoria", crear una tabla de memoria episódica con herramientas de leer y añadir, y mover el glosario a las instrucciones.
@@ -215,10 +215,10 @@ Al final, subir **FS-KB-02** para provocar conflicto controlado.
 
 ---
 
-## LAB 4 (Dataverse)
+## LAB 4 (Servidor de datos)
 
 Sin cambios en documentos.  
-Se preparan tablas y CSV.
+Se conecta el servidor de datos (URL y clave personal).
 
 ---
 
@@ -226,7 +226,7 @@ Se preparan tablas y CSV.
 
 - Asegurar FS-KB-03 para definiciones KPI.
 - Mantener FS-KB-08 por reglas de permisos al usar datos.
-- Datos: usar las tablas FS Ventas Resumen Diario, FS Devoluciones y FS Alertas Stockout del LAB 4.
+- Datos: herramientas `ventas_netas`, `tasa_devolucion_importe`, `buscar_devoluciones` y `alertas_quiebra_stock` del servidor.
 
 ---
 
@@ -234,7 +234,7 @@ Se preparan tablas y CSV.
 
 - Subir temporalmente **FS-KB-11** para ver fallar "RAG como memoria" y retirarlo después.
 - Mantener FS-KB-01, FS-KB-03 y FS-KB-07 para comprobar que la política y la fuente oficial del glosario se siguen citando.
-- Datos: importar `FS_InteraccionesCliente.csv` como tabla de memoria episódica.
+- Datos: la memoria de partida (`FS_InteraccionesCliente.csv`) ya está en el servidor; se usa con `historial_cliente` y `registrar_interaccion`.
 
 ---
 

@@ -21,7 +21,7 @@ fragmentados entre CRM, POS, e-commerce y ERP.
 - Implementar y operar un agente en **Copilot Studio** con conocimiento,
   citaciones y evaluación básica.
 - Identificar cuándo RAG no es suficiente y conviene un enfoque **híbrido** con
-  herramientas (*tools*) y datos estructurados en Dataverse, y cuándo dejar que el
+  herramientas (*tools*) y datos estructurados servidos por MCP, y cuándo dejar que el
   agente decida qué fuente consultar (**Agentic RAG**).
 - Medir y mejorar: **evaluación**, **seguridad y gobierno**, **citaciones y trazabilidad**.
 
@@ -43,9 +43,9 @@ Empiezan en el LAB 2 ([índice completo](<docs/99 Laboratorios/00 indice.md>)):
 |---|---|
 | [LAB 2](<docs/99 Laboratorios/LAB2_Base_de_conocimiento_RAG_en_Copilot_Studio.md>) | Base de conocimiento RAG: carga de documentos, citaciones y conflicto de versiones |
 | [LAB 3](<docs/99 Laboratorios/LAB3_Prompting_Citaciones_y_Control_de_Fallback.md>) | Prompting, citaciones, abstención y pruebas de *prompt injection* |
-| [LAB 4](<docs/99 Laboratorios/LAB4_Dataverse_y_Datos_Estructurados.md>) | Dataverse: crear tablas e importar los CSV de ventas, devoluciones y stock |
-| [LAB 5](<docs/99 Laboratorios/LAB5_Arquitectura_Hibrida_Tools_y_RAG.md>) | Arquitectura híbrida: Tools de Dataverse + RAG documental |
-| [LAB 5b](<docs/99 Laboratorios/LAB5b_Memoria_Glosario_y_Datos_Vivos.md>) | Cuatro piezas: RAG, memoria episódica en Dataverse, glosario en instrucciones y datos vivos |
+| [LAB 4](<docs/99 Laboratorios/LAB4_Conectar_Servidor_Datos_MCP.md>) | Conectar el servidor de datos de FraSoHome (MCP) con la URL y la clave del profesor |
+| [LAB 5](<docs/99 Laboratorios/LAB5_Arquitectura_Hibrida_MCP_y_RAG.md>) | Arquitectura híbrida: métricas del servidor de datos + RAG documental |
+| [LAB 5b](<docs/99 Laboratorios/LAB5b_Memoria_Glosario_y_Datos_Vivos.md>) | Cuatro piezas: RAG, memoria episódica en el servidor, glosario en instrucciones y datos vivos |
 | [LAB 6](<docs/99 Laboratorios/LAB6_Evaluacion_Seguridad_y_Gobierno.md>) | Evaluación con test sets, seguridad y gobierno |
 
 ## Materiales del caso FraSoHome
@@ -61,7 +61,7 @@ materiales/
 │   ├── 06_Gobierno_y_Seguridad/         # Política de datos y permisos del asistente
 │   ├── 07_Test_Security/                # Documento de prueba de prompt injection (NO producción)
 │   └── 08_Test_Memoria/                 # Transcripciones para ver fallar "RAG como memoria" (NO producción)
-├── Datos_Estructurados/                 # CSV para Dataverse: ventas, stock, clientes, tiendas, interacciones…
+├── Datos_Estructurados/                 # CSV del caso: los sirve el servidor de datos
 └── TestSets/                            # Conjuntos de preguntas para la evaluación (LAB 5b y LAB 6)
 ```
 
@@ -69,10 +69,18 @@ materiales/
 > **intencionada**. Se usa únicamente en el LAB 3 para comprobar que el agente
 > resiste el ataque; no lo cargues en un entorno productivo.
 
+## Servidor de datos (para el profesor)
+
+[`servidor-datos/`](servidor-datos/) contiene el servidor **MCP** que da a los agentes
+los datos estructurados y la memoria de atención del caso. Se despliega una vez en
+Azure Container Apps con `desplegar.sh`, y cada alumno recibe su clave. Instrucciones
+completas en [servidor-datos/README.md](servidor-datos/README.md).
+
 ## Requisitos
 
-- Licencia o prueba de **Microsoft Copilot Studio** y acceso a un entorno de
-  **Power Platform / Dataverse** con permisos para crear tablas.
+- Licencia o prueba de **Microsoft Copilot Studio**, en un entorno que permita
+  conectores personalizados (el entorno de prueba los permite).
+- La **URL del servidor de datos** y una **clave personal**, que facilita el profesor.
 - Los agentes se crean con el **harness estándar** y no se publican. No uses el harness
   *Microsoft Copilot*: consume créditos desde que empiezas a crear el agente y no tiene
   *topics*. El LAB 2 explica cómo elegir el correcto.
