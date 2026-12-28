@@ -20,3 +20,7 @@ site/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Documentos internos (solo en local)
+CLAUDE.md
+/*/ediciones/
