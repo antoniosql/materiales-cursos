@@ -1,0 +1,77 @@
+site_name: RAG sin código con Dify
+site_url: ""
+theme:
+  name: material
+  language: es
+  font:
+    text: Poppins
+    code: JetBrains Mono
+  logo: assets/brand/dataging-isotype-mono-white.svg
+  favicon: assets/brand/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.expand
+    - navigation.sections
+    - navigation.tabs
+    - navigation.path
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - attr_list
+  - sane_lists
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+docs_dir: docs
+extra_css:
+  - assets/brand/dataging.css
+nav:
+  - Inicio: index.md
+  - "Sesión 1 · Del documento al índice":
+      - 1.1 Qué es RAG: 01 Del documento al indice/sesion1_1_que_es_rag.md
+      - 1.2 Fuentes y extracción: 01 Del documento al indice/sesion1_2_fuentes_extraccion_limpieza.md
+      - 1.3 Chunking: 01 Del documento al indice/sesion1_3_chunking.md
+      - 1.4 Embeddings e índices: 01 Del documento al indice/sesion1_4_embeddings_indices.md
+  - "Sesión 2 · De la pregunta a la respuesta":
+      - 2.1 Recuperación: 02 De la pregunta a la respuesta/sesion2_1_recuperacion.md
+      - 2.2 Generación y orquestación: 02 De la pregunta a la respuesta/sesion2_2_generacion_orquestacion.md
+      - 2.3 Agentic RAG: 02 De la pregunta a la respuesta/sesion2_3_agentic_rag.md
+      - 2.4 Evaluación y mejora: 02 De la pregunta a la respuesta/sesion2_4_evaluacion_mejora.md
+      - 2.5 Seguridad y operación: 02 De la pregunta a la respuesta/sesion2_5_seguridad_gobierno_operacion.md
+  - Vídeos: 03 Videos/index.md
+  - Laboratorios:
+      - Índice y materiales: 99 Laboratorios/00_indice.md
+      - LAB 0 · Entorno: 99 Laboratorios/LAB0_Preparar_el_Entorno.md
+      - LAB 1 · Chunking: 99 Laboratorios/LAB1_Chunking.md
+      - LAB 2 · Recuperación: 99 Laboratorios/LAB2_Indices_y_Recuperacion.md
+      - LAB 3 · Chatflow: 99 Laboratorios/LAB3_Primer_Chatflow_RAG.md
+      - LAB 4 · Metadatos y rutas: 99 Laboratorios/LAB4_Metadatos_Versiones_y_Rutas.md
+      - LAB 5 · Evaluación y seguridad: 99 Laboratorios/LAB5_Evaluacion_y_Seguridad.md
+      - LAB 6 · Agentic RAG: 99 Laboratorios/LAB6_Agentic_RAG.md
+      - LAB 7 · Pipeline (opcional): 99 Laboratorios/LAB7_Knowledge_Pipeline.md
+      - Proyecto final: 99 Laboratorios/PROYECTO_Final.md
+      - Mapa de conceptos: 99 Laboratorios/mapa_de_conceptos.md

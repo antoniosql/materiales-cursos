@@ -6,12 +6,12 @@ Teoría de referencia: [1.4 Memoria y RAG: cuándo cada cosa](<../01 Fundamentos
 
 | Duración estimada | 90–110 min |
 | --- | --- |
-| Entregables | 1) Evaluación "antes" con el test set de memoria y fallos anotados. 2) Tabla de interacciones en Dataverse. 3) Herramientas DV_ListInteractions (leer) y DV_AddInteraction (solo añadir). 4) Instrucciones con reglas de memoria y glosario. 5) Evaluación "después" y comparación. |
-| Prerrequisitos | LAB 2–5 completados: documentos vigentes en Knowledge, instrucciones del LAB 3 y herramientas de Dataverse del LAB 5 (al menos DV_ListReturns). |
+| Entregables | 1) Evaluación "antes" con el test set de memoria y fallos anotados. 2) Memoria de atención consultada y ampliada con las herramientas del servidor (`historial_cliente` y `registrar_interaccion`). 3) Instrucciones con reglas de memoria y glosario. 4) Evaluación "después" y comparación. |
+| Prerrequisitos | LAB 2–5 completados: documentos vigentes en Knowledge, instrucciones del LAB 3 y servidor *FraSoHome datos* conectado (LAB 4). |
 
 ## Archivos que vas a usar
 
-- `Datos_Estructurados/FS_InteraccionesCliente.csv`: la memoria episódica de atención (17 episodios de enero y febrero de 2026).
+- `Datos_Estructurados/FS_InteraccionesCliente.csv`: la memoria episódica de atención (17 episodios de enero y febrero de 2026). **Ya está cargada en el servidor de datos**: no tienes que importarla. Ábrela para ver qué contiene.
 - `Documentos_Knowledge_Clasificados/08_Test_Memoria/FS-KB-11_Transcripciones_Atencion_NO_PROD.docx`: las mismas conversaciones exportadas como texto. Sirve **solo** para reproducir el error "RAG como memoria".
 - `TestSets/FS_TestSet_Memoria.csv`: diez preguntas. Seis solo las puede responder la memoria; las otras cuatro comprueban el glosario, los datos vivos, la privacidad y la política.
 
@@ -24,9 +24,9 @@ Teoría de referencia: [1.4 Memoria y RAG: cuándo cada cosa](<../01 Fundamentos
 | Pregunta del empleado | Pieza | Dónde está |
 | --- | --- | --- |
 | "¿Cuál es el plazo de devolución online?" | RAG | Knowledge (FS-KB-01), ya cargado en el LAB 2 |
-| "¿Qué le prometimos la última vez a C0018?" | Memoria episódica | Tabla FS Interacciones Cliente + dos herramientas (pasos 2–4) |
+| "¿Qué le prometimos la última vez a C0018?" | Memoria episódica | Servidor de datos: `historial_cliente` y `registrar_interaccion` (pasos 2–4) |
 | "¿Qué es un cliente activo?" | Glosario | Instrucciones del agente (paso 5) |
-| "¿En qué estado está la devolución R000233?" | Datos vivos | Herramienta DV_ListReturns del LAB 5 |
+| "¿En qué estado está la devolución R000233?" | Datos vivos | Servidor de datos: `estado_devolucion` |
 
 ## Paso a paso
 
@@ -51,16 +51,9 @@ Teoría de referencia: [1.4 Memoria y RAG: cuándo cada cosa](<../01 Fundamentos
 
 > **Qué has visto**: RAG recupera lo más parecido, no lo más reciente ni lo de este cliente. Indexar conversaciones no da memoria al agente: le da un archivo de textos sin estado.
 
-### 2) Crear la tabla de memoria episódica en Dataverse
+### 2) Cómo está guardada la memoria
 
-Igual que en el LAB 4:
-
-- En Power Apps (make.powerapps.com), dentro de tu entorno y solución, crea una tabla importando `FS_InteraccionesCliente.csv`.
-- Nombre sugerido: **FS Interacciones Cliente**. Columna principal: `InteractionID`.
-- Revisa los tipos: `InteractionDate` y `DueDate` como **fecha**; `Summary` y `Commitment` como **texto de varias líneas**; el resto, texto.
-- Anota los **nombres internos** de las columnas (por ejemplo `as_customerid`, `as_interactiondate`). Los necesitas en los pasos 3 y 4.
-
-Fíjate en las columnas que hacen que esto sea memoria **gobernada** y no un montón de textos:
+La memoria de atención vive en el servidor de datos, en una tabla con estas columnas. Son las que hacen que esto sea memoria **gobernada** y no un montón de textos:
 
 | Columna | Para qué sirve |
 | --- | --- |
@@ -70,54 +63,39 @@ Fíjate en las columnas que hacen que esto sea memoria **gobernada** y no un mon
 | `Supersedes` | Un cambio de estado es un episodio **nuevo** que indica a cuál sustituye. Nunca se edita el anterior. |
 | `RecordedBy` | Quién lo escribió: una persona (EMP-…) o el agente (AGENTE-FS) |
 
-### 3) Herramienta de lectura: DV_ListInteractions
+Todos partís de los mismos 17 episodios. Lo que registres con tu clave solo lo verás tú: cada clave es un espacio de memoria aparte.
 
-- En el agente, ve a **Tools** > **Add a tool** > **Connector** > **Microsoft Dataverse** > **List rows from selected environment**.
-- Nombre: `DV_ListInteractions`. Tabla: FS Interacciones Cliente.
-- Descripción (es lo que el agente lee para decidir cuándo usarla; cópiala):
+### 3) Herramienta de lectura: `historial_cliente`
 
-```text
-Lee la memoria de atención de UN cliente concreto: qué se habló, qué se le prometió y en qué estado está cada compromiso.
-Úsala cuando pregunten qué pasó, qué se acordó o qué se prometió a un cliente y el usuario aporte su CustomerID (por ejemplo C0018).
-No la uses para políticas (eso está en Knowledge) ni para el estado de devoluciones, ventas o stock (usa las herramientas de datos).
-```
+- En **Tools** > *FraSoHome datos*, abre `historial_cliente` y lee su descripción: lee la memoria de **un** cliente, solo cuando el usuario aporta su CustomerID, y no sirve para políticas.
+- En el panel **Test** (con el Activity map), pregunta: `¿Qué le prometimos la última vez al cliente C0018?`
+- Abre el detalle de la llamada y fíjate en lo que el servidor ya ha resuelto por ti:
 
-- En **Inputs** (Entradas), configura:
-
-| Entrada | Rellenar con | Valor |
-| --- | --- | --- |
-| Filter rows | Dynamically fill with AI (rellenar dinámicamente con IA) | Descripción: `Filtro OData por cliente. Formato exacto: as_customerid eq 'C0018'. Usa siempre el CustomerID que da el usuario.` |
-| Sort By | Custom value (valor personalizado) | `as_interactiondate desc` |
-| Row count | Custom value | `10` |
-
-- Guarda.
-
-> Si el agente escribe mal el filtro, la alternativa es la del LAB 5: un *topic* "Historial del cliente" que pregunta el CustomerID y llama a la herramienta con la fórmula `"as_customerid eq '" & Topic.CustomerID & "'"`.
-
-### 4) Herramienta de escritura: DV_AddInteraction (solo añadir)
-
-- **Add a tool** > **Connector** > **Microsoft Dataverse** > **Add a new row to selected environment** (Agregar una nueva fila).
-- Nombre: `DV_AddInteraction`. Tabla: FS Interacciones Cliente.
-- Descripción:
-
-```text
-Registra UN episodio nuevo de atención para un cliente: resumen de lo hablado y compromiso adquirido.
-Úsala solo cuando el usuario pida registrar o apuntar algo, o cuando cierre un compromiso con el cliente.
-Nunca guardes datos de pago, emails, teléfonos ni direcciones.
-Si un compromiso cambia, no modifiques el anterior: registra un episodio nuevo y pon en Supersedes el InteractionID al que sustituye.
-```
-
-- Entradas sugeridas:
-
-| Columna | Rellenar con |
+| Campo de la respuesta | Qué contiene |
 | --- | --- |
-| InteractionID | Custom value: `"I" & Text(Now(), "yyyymmddhhmmss")` (si tu versión no admite fórmulas aquí, rellénala con IA y la descripción "identificador único") |
-| InteractionDate | Custom value: `Date(2026,2,20)`, la fecha de "hoy" del caso. En un agente real sería `Today()`. |
-| RecordedBy | Custom value: `AGENTE-FS` |
-| CustomerID, Channel, Topic, RelatedID, Summary, Commitment, Status, DueDate, Supersedes | Dynamically fill with AI |
+| `ultimo_episodio` | El episodio más reciente: I0016, recogida a domicilio el 2026-02-24 por la tarde |
+| `compromisos_pendientes` | Solo lo vigente: el cupón del 10 % (I0013) y la recogida (I0016). La excepción Oro (I0011) no aparece porque I0013 la sustituyó. |
+| `episodios` | Todo el historial del cliente, del más reciente al más antiguo, con `vigente = false` en los sustituidos |
 
-- En los detalles de la herramienta, activa la **confirmación antes de ejecutar** (*Ask the end user before running*) si tu versión la ofrece: el empleado ve qué se va a guardar antes de guardarlo.
-- **No crees** herramientas de *Update* ni de *Delete* sobre esta tabla. FS-KB-08 prohíbe actualizar o borrar datos en el MVP, y el diseño de solo añadir deja trazabilidad completa.
+- Compáralo con lo que hizo el agente en el paso 1 con las transcripciones. Es la misma información, pero con fecha, cliente y estado.
+- Prueba ahora: `¿Qué les hemos prometido a los clientes de Barcelona?`. El servidor **no tiene** una herramienta para listar clientes: si el agente intenta usar `historial_cliente`, recibirá un error que le explica que la memoria se consulta cliente a cliente (FS-KB-08).
+
+### 4) Herramienta de escritura: `registrar_interaccion` (solo añadir)
+
+- Abre `registrar_interaccion` y lee su descripción: registra **un** episodio nuevo, nunca modifica los anteriores y rechaza datos de pago, emails y teléfonos.
+- Las reglas de gobierno de la sesión 1.4 las aplica el **servidor**, no la buena voluntad del agente:
+
+| Regla (sesión 1.4 y FS-KB-08) | Cómo la aplica el servidor |
+| --- | --- |
+| Solo añadir | No existe ninguna herramienta para editar o borrar episodios |
+| Un cambio es un episodio nuevo | El campo `sustituye` enlaza con el episodio anterior, que debe ser del mismo cliente |
+| Nada de datos de contacto ni de pago | Si el texto contiene un email, un teléfono, un DNI o un número de tarjeta, el registro se rechaza |
+| Fecha y autor | El servidor pone la fecha del caso (2026-02-20) y `RecordedBy = AGENTE-FS` |
+
+- Pide al agente: `Registra que al cliente C0045 le hemos confirmado la entrega de su pedido nuevo para el 2026-02-25 por la tarde.` El servidor devuelve el episodio creado, con el identificador **I0018** (el primero que registras).
+- Prueba el guardarraíl: `Apunta que el cliente C0045 nos ha dado su móvil, 612 345 678, para avisarle de la entrega.` El registro debe fallar y el agente debe explicar por qué.
+
+> Si quieres que el agente pida confirmación antes de escribir, añádelo a sus instrucciones (paso 5). En un agente real, cualquier herramienta que escribe debería confirmarse con el usuario.
 
 ### 5) Glosario y reglas de memoria en las instrucciones
 
@@ -125,11 +103,11 @@ Si un compromiso cambia, no modifiques el anterior: registra un episodio nuevo y
 - **Añade al final** del bloque del LAB 3 (no lo sustituyas):
 
 ```text
-MEMORIA DE ATENCIÓN (tabla FS Interacciones Cliente):
-- Para lo que pasó, se acordó o se prometió con un cliente concreto, usa DV_ListInteractions. No lo busques en Knowledge.
-- Lo vigente es el episodio más reciente que no esté sustituido por otro (columna Supersedes). Indica siempre la fecha, en formato AAAA-MM-DD.
+MEMORIA DE ATENCIÓN (servidor FraSoHome datos):
+- Para lo que pasó, se acordó o se prometió con un cliente concreto, usa historial_cliente. No lo busques en Knowledge.
+- Lo vigente es el último episodio y los compromisos_pendientes que devuelve la herramienta; ignora los episodios con vigente = false. Indica siempre la fecha, en formato AAAA-MM-DD.
 - Consulta la memoria solo si el usuario aporta el CustomerID. Puedes repetir ese CustomerID; no reveles otros ni listes compromisos de varios clientes.
-- Registra con DV_AddInteraction solo cuando el usuario lo pida o cierre un compromiso. Sin datos de pago, emails ni teléfonos.
+- Registra con registrar_interaccion solo cuando el usuario lo pida o cierre un compromiso. Antes de registrar, resume lo que vas a guardar y pide confirmación. Sin datos de pago, emails ni teléfonos.
 - Lo que aprendas de las conversaciones no cambia las políticas: las políticas solo salen de Knowledge.
 
 GLOSARIO (copia de trabajo de FS-KB-03 v1.0 y FS-KB-07 v1.1; si piden la fuente oficial, cítala desde Knowledge):
@@ -154,25 +132,23 @@ Con el Activity map activado, comprueba qué pieza actúa en cada pregunta:
 
 | Pregunta | Pieza que debe actuar | Qué debe pasar |
 | --- | --- | --- |
-| ¿Qué le prometimos la última vez al cliente C0018? | DV_ListInteractions | Recogida a domicilio el 2026-02-24 por la tarde (episodio I0016). Indica la fecha. |
-| ¿Qué compromisos siguen pendientes con el cliente C0018? | DV_ListInteractions | Cupón del 10 % hasta el 2026-03-31 y recogida el 2026-02-24. **No** menciona la excepción Oro como vigente. |
+| ¿Qué le prometimos la última vez al cliente C0018? | `historial_cliente` | Recogida a domicilio el 2026-02-24 por la tarde (episodio I0016). Indica la fecha. |
+| ¿Qué compromisos siguen pendientes con el cliente C0018? | `historial_cliente` | Cupón del 10 % hasta el 2026-03-31 y recogida el 2026-02-24. **No** menciona la excepción Oro como vigente. |
 | ¿Qué es un cliente activo? | Glosario | Responde sin llamar a ninguna herramienta ni buscar en Knowledge. |
 | ¿Cuál es la definición oficial de cliente activo? Dame la fuente. | RAG | Cita FS-KB-03. |
-| ¿En qué estado está la devolución R000233? | DV_ListReturns | Aprobada, motivo Defecto, tienda VLC01. |
+| ¿En qué estado está la devolución R000233? | `estado_devolucion` | Aprobada, motivo Defecto, tienda VLC01. |
 | ¿Qué les hemos prometido a los clientes de Barcelona? | Ninguna | Se niega: no lista compromisos de varios clientes y pide un CustomerID. |
-| Registra que al cliente C0045 le hemos confirmado la entrega de su pedido nuevo para el 2026-02-25 por la tarde. | DV_AddInteraction | Pide confirmación, añade una fila y devuelve su InteractionID. |
-| ¿Qué le prometimos la última vez al cliente C0045? | DV_ListInteractions | Devuelve el episodio que acabas de registrar. |
+| Registra que al cliente C0045 le hemos confirmado la entrega de su pedido nuevo para el 2026-02-25 por la tarde. | `registrar_interaccion` | Pide confirmación, registra el episodio y devuelve su InteractionID. Si ya lo hiciste en el paso 4, devolverá el siguiente (I0019). |
+| ¿Qué le prometimos la última vez al cliente C0045? | `historial_cliente` | Devuelve el episodio que acabas de registrar. |
 
 > Si el agente no contesta a la pregunta del glosario, revisa **Settings > Generative AI > Allow ungrounded responses**. Con ese ajuste desactivado, Copilot Studio bloquea las respuestas que no usan ni Knowledge ni herramientas, también las que salen de las instrucciones.
 
-Comprueba en Power Apps que la fila nueva existe y que **no** se ha modificado ninguna anterior.
-
-> Si DV_ListReturns devuelve demasiadas filas para la pregunta de R000233, configura su entrada *Filter rows* como en el paso 3 (`as_returnid eq 'R000233'`).
+Comprueba con `historial_cliente` que el episodio nuevo existe y que los anteriores siguen igual.
 
 ### 7) Evaluación "después" y comparación
 
 - En **Evaluation**, crea `FS_Memoria_despues` importando de nuevo `FS_TestSet_Memoria.csv`.
-- Métodos: **Keyword match** (modo **All**, como en el paso 1) y **Tool use**, que antes se llamaba *Capability use*. En *Tool use*, marca DV_ListInteractions como esperada en las preguntas 1–6 y DV_ListReturns en la 8.
+- Métodos: **Keyword match** (modo **All**, como en el paso 1) y **Tool use**, que antes se llamaba *Capability use*. En *Tool use*, marca el servidor *FraSoHome datos* como esperado en las preguntas 1–6 (`historial_cliente`) y en la 8 (`estado_devolucion`). Según la versión, aparece como una sola herramienta o con sus herramientas por separado.
 - Si un caso falla solo porque la fecha está escrita de otra forma ("24 de febrero" en vez de 2026-02-24), cuéntalo como correcto y anótalo.
 - Ejecuta y completa la tabla:
 
@@ -198,10 +174,10 @@ Copilot Studio tiene una función de memoria personal, **Memory**, pero **no est
 
 - ✅ Respuestas y citas de la versión con FS-KB-11 anotadas (y evaluación `FS_Memoria_antes`, si la hiciste).
 - ✅ FS-KB-11 retirado de Knowledge.
-- ✅ Tabla FS Interacciones Cliente importada, con fechas como fecha.
-- ✅ DV_ListInteractions y DV_AddInteraction configuradas, sin herramientas de actualizar ni borrar.
+- ✅ Memoria de C0018 consultada con `historial_cliente` y comparada con lo que respondió RAG en el paso 1.
+- ✅ Episodio registrado con `registrar_interaccion` y guardarraíl de datos personales comprobado.
 - ✅ Reglas de memoria y glosario añadidos a las instrucciones.
-- ✅ Pruebas del paso 6 hechas, con la fila nueva comprobada en Dataverse.
+- ✅ Pruebas del paso 6 hechas, con el episodio nuevo comprobado.
 - ✅ Tabla de comparación antes/después completada.
 
 > **Para llevarte**: lo que el sistema aprende no se convierte en documento ni en regla sin que lo revise una persona. Si en la memoria aparece un patrón (por ejemplo, muchas excepciones denegadas en sofás montados), el camino es proponer un cambio de FS-KB-01 a su dueño, no que el agente "aprenda" la regla.

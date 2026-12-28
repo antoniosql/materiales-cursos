@@ -6,7 +6,7 @@ Objetivo: cargar documentos de conocimiento clasificados, activar respuestas gen
 | --- | --- |
 | Nivel | Intermedio (guiado paso a paso) |
 | Entregables | 1) Agente creado/abierto en Copilot Studio. 2) 8 documentos VIGENTES cargados como Knowledge. 3) Pruebas con citaciones (capturas o registro). 4) Documento OBSOLETO cargado para prueba de versionado. |
-| Prerrequisitos | Acceso a un entorno de Microsoft Copilot Studio con Dataverse habilitado. Pack FraSoHome descargado y descomprimido. |
+| Prerrequisitos | Acceso a un entorno de Microsoft Copilot Studio (el de prueba sirve). Pack FraSoHome descargado y descomprimido. |
 
 !!! warning "Usa siempre el harness estándar y no publiques el agente"
     Al crear un agente, Copilot Studio permite elegir el *harness*, es decir, el motor que lo ejecuta. **Todos los laboratorios se hacen con el harness estándar**, por dos motivos:
@@ -49,7 +49,7 @@ Carga primero SOLO los documentos VIGENTES (no cargues todavía el documento de 
 
 - Abre tu navegador e inicia sesión en Copilot Studio.
 
-- En la parte superior (o selector de entorno), verifica que estás en el entorno del curso/taller (el mismo que usarás para Dataverse en el LAB 4).
+- En la parte superior (o selector de entorno), verifica que estás en el entorno del curso/taller (el mismo en el que conectarás el servidor de datos en el LAB 4).
 
 - En el menú izquierdo, entra a Agents (Agentes).
 
@@ -65,7 +65,7 @@ Carga primero SOLO los documentos VIGENTES (no cargues todavía el documento de 
 
 - Idioma: Español.
 
-- Descripción (copia y pega): 'Asistente interno para FraSoHome que responde preguntas sobre políticas, operaciones y definiciones KPI con citaciones, y posteriormente consultará Dataverse para métricas.'
+- Descripción (copia y pega): 'Asistente interno para FraSoHome que responde preguntas sobre políticas, operaciones y definiciones KPI con citaciones, y posteriormente consultará el servidor de datos para métricas.'
 
 - Pulsa Create / Crear. Espera a que se abra el agente.
 

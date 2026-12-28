@@ -37,7 +37,7 @@ En un RAG corporativo, el riesgo no es solo que “invente”: es que **muestre 
 1. **Fuentes de conocimiento**  
     - documentos internos
     - intranet
-    - repositorios (SharePoint/Dataverse)
+    - repositorios (SharePoint, bases de datos)
 
 2. **Herramientas / acciones**  
     - conectores, Power Automate, HTTP, skills
@@ -61,13 +61,12 @@ Si no, el agente se convierte en un “puente” involuntario de datos.
 En Copilot Studio, algunas fuentes soportan autenticación por usuario (Entra ID) y otras no:
 
 - **SharePoint** como knowledge source suele usar autenticación del usuario del agente (Entra ID).  
-- **Dataverse** como knowledge source también soporta Entra ID (en escenarios de autenticación).  
-- **Documents subidos a Dataverse** (documents knowledge source) no requieren autenticación y, por tanto, si se usan, debes tratarlos como “conocimiento accesible para cualquier usuario del agente”.
+- **Archivos subidos** como knowledge source no requieren autenticación y, por tanto, si se usan, debes tratarlos como “conocimiento accesible para cualquier usuario del agente”.
 
 > Regla práctica:  
 >
 > - para contenido “sensible por persona/grupo”, preferir fuentes con auth del usuario.  
-> - para contenido “apto para todos los usuarios del agente”, Documents/Dataverse puede ser correcto.
+> - para contenido “apto para todos los usuarios del agente”, los archivos subidos pueden ser correctos.
 
 ### 3.3 Diseño recomendado de permisos
 
@@ -165,7 +164,7 @@ En Copilot Studio, según la documentación de Microsoft Purview:
 > - activar políticas de prevención (según configuración de Purview).
 
 ### 5.2 Limitaciones
-- Solo se admiten con SharePoint (incluido OneDrive) y con Dataverse mediante políticas de etiquetado automático.
+- Solo se admiten con SharePoint (incluido OneDrive) y con los archivos que el entorno etiqueta mediante políticas de etiquetado automático.
 - El cifrado solo se admite aplicado por una etiqueta y con SharePoint como fuente.
 - Los archivos subidos como knowledge no pueden estar cifrados ni protegidos con etiqueta o contraseña.
 - En la ingesta de archivos de SharePoint/OneDrive, los documentos *confidential* o *highly confidential* pueden aparecer como “Ready” y no dar respuestas.
@@ -279,8 +278,8 @@ entonces el flujo debe pedir **confirmación explícita** y registrar auditoría
 ```mermaid
 flowchart LR
   U[Usuario autenticado] -->|Teams/SharePoint| A[Agente Copilot Studio]
-  A -->|Retrieval con permisos| SP[SharePoint/Dataverse con Entra ID]
-  A -->|Docs públicos internos| DV[Documents en Dataverse]
+  A -->|Retrieval con permisos| SP[SharePoint con Entra ID]
+  A -->|Docs públicos internos| DV[Archivos subidos al agente]
   A -->|Tools allow-listed| T[Acciones / Flujos]
   A -->|Logs| P[Purview / Sentinel]
   P -->|Políticas| D[DLP / Data policies]

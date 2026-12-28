@@ -25,7 +25,7 @@ Un pipeline “mínimo viable” para RAG suele tener estas etapas:
 
 ```mermaid
 flowchart LR
-  S[Fuentes: SharePoint/Web/Files/Dataverse] --> EX[Extracción de texto + estructura]
+  S[Fuentes: SharePoint/Web/Files/Wikis] --> EX[Extracción de texto + estructura]
   EX --> CL[Limpieza y normalización]
   CL --> CH[Chunking: fragmentación + solape]
   CH --> EM[Embeddings por chunk]
@@ -53,7 +53,7 @@ Para cada *chunk* (fragmento) deberías terminar con algo como:
 ### 3.1 Tipos de fuentes habituales (empresa)
 
 - Repositorios documentales: SharePoint / OneDrive / Teams
-- Bases internas: Dataverse / repositorios de conocimiento / wikis
+- Bases internas: repositorios de conocimiento / wikis
 - Web corporativa (páginas estáticas, bases de conocimiento públicas)
 - PDFs y ofimática (DOCX, PPTX, etc.)
 - Sistemas externos vía conectores
@@ -246,7 +246,7 @@ Esto se hace con metadatos.
 **Identidad y trazabilidad**
 
 - `doc_id` (estable)
-- `source_system` (SharePoint, Web, Dataverse…)
+- `source_system` (SharePoint, Web, Wiki…)
 - `source_url` (o ruta)
 - `title`
 - `section_path` (p. ej., `Política RRHH > Vacaciones > España`)

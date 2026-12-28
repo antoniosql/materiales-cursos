@@ -12,8 +12,7 @@ Al finalizar este bloque, el participante podrá:
 1. Evaluar la **calidad y estructura** de documentos desde la óptica de recuperación (no de estética).
 2. Reconocer patrones de degradación por **duplicidad** y por **mezcla de versiones**.
 3. Diseñar y usar metadatos/semántica disponible en Copilot Studio:
-    - descripción de knowledge sources (orquestación),
-    - synonyms/glossary en Dataverse.
+    - descripción de knowledge sources (orquestación).
 4. Delimitar correctamente el **alcance del conocimiento** (scoping) y evitar “RAG que responde de todo”.
 5. Aplicar un método de troubleshooting: **síntoma → causa probable → intervención**.
 
@@ -100,7 +99,7 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-up
 - Añadir índices y títulos (al menos H2).
 - Reescribir secciones “mega” en subsecciones de 1–2 páginas.
 - Mover anexos a documentos separados si no se consultan a menudo.
-- Insertar glosario y acrónimos en el propio documento (si no usas Dataverse glossary).
+- Insertar glosario y acrónimos en el propio documento, o en las instrucciones del agente si son pocos (sesión 1.4).
 
 ---
 
@@ -188,7 +187,6 @@ Copilot Studio recomienda describir la fuente “con detalle”, porque la descr
 Fuente:
 ```text
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload
-https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse
 ```
 
 **Plantilla de descripción recomendada**
@@ -202,27 +200,6 @@ Ejemplo:
 > “Política de vacaciones para empleados en España. Aplica a contratos indefinidos y temporales. Vigente desde 2025‑09‑01. No aplica a Portugal.”
 
 ---
-
-### 5.2 Synonyms y Glossary en Dataverse (mejora intent detection)
-
-Para Dataverse tables:
-
-- puedes añadir **synonyms** a columnas,
-- y **glossary terms** para acrónimos/jerga interna,
-- y esto mejora la interpretación de la consulta y la generación de respuesta.  
-Fuente:
-```text
-https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse
-```
-
-**Caso típico**  
-Columnas con nombres técnicos o códigos (`cr_123_abc`) requieren sinónimos y descripción para que la IA entienda qué significan (especialmente si contienen números).  
-Fuente: *Add Dataverse tables as a knowledge source*.
-
-**Latencia de actualización**
-
-- Puede tardar hasta ~15 min en estar disponible una actualización de glossary.  
-Fuente: *Add Dataverse tables as a knowledge source*.
 
 ---
 
@@ -363,7 +340,6 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-generative-answe
 **Metadatos**
 
 - [ ] Descripción detallada por knowledge source
-- [ ] Synonyms/glossary en Dataverse (si aplica)
 
 **Scope**
 
@@ -380,9 +356,6 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructure
 
 Upload files & cómo influyen descripciones:
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload
-
-Dataverse tables: synonyms + glossary:
-https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse
 
 SharePoint limits & restricciones:
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas

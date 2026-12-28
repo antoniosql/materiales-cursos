@@ -5,7 +5,7 @@ Objetivo: ejecutar una evaluación automatizada (test sets), revisar trazas con 
 | Duración estimada | 60–90 min |
 | --- | --- |
 | Entregables | 1) 2 evaluaciones ejecutadas (documental y métrica). 2) Lista de fallos y acciones correctivas. 3) Checklist de gobierno (qué documentos quedan, qué se retira para producción). |
-| Prerrequisitos | LAB 2–5 completados. Tools Dataverse configurados y topics guardados. |
+| Prerrequisitos | LAB 2–5 completados: servidor de datos conectado (LAB 4) y topics guardados. |
 
 ## Archivos que vas a usar
 
@@ -89,9 +89,9 @@ Ubicación en el pack: TestSets/
 
 - Keyword match (para validar que menciona periodo/canal/NetSalesEUR/etc.)
 
-- Tool use (para exigir que use las Tools Dataverse en preguntas métricas).
+- Tool use (para exigir que use las herramientas del servidor de datos en preguntas métricas).
 
-- En 'Tool use', marca en cada pregunta los tools que creaste y que debería usar: DV_ListSalesSummary (ventas y pedidos), DV_ListReturns (devoluciones), los dos en la tasa de devolución y DV_ListStockoutAlerts (alertas de quiebra). Si no creaste este último en el LAB 5, elimina esa pregunta: no puede acertarla.
+- En 'Tool use', marca en cada pregunta el servidor *FraSoHome datos*. Según la versión, aparece como una sola herramienta o con sus herramientas por separado; en ese caso: `ventas_netas` (ventas, pedidos y tienda con más ventas), `tasa_devolucion_importe`, `buscar_devoluciones` y `alertas_quiebra_stock`.
 
 - Ejecuta la evaluación.
 
@@ -99,9 +99,9 @@ Ubicación en el pack: TestSets/
 
 - Si hiciste el LAB 5b, vuelve a ejecutar `FS_Memoria_despues` (o crea una evaluación nueva importando FS_TestSet_Memoria.csv).
 
-- Métodos: Keyword match (modo All) + Tool use (DV_ListInteractions en las preguntas 1–6; DV_ListReturns en la 8).
+- Métodos: Keyword match (modo All) + Tool use (`historial_cliente` en las preguntas 1–6; `estado_devolucion` en la 8).
 
-- Comprueba que los cambios de este laboratorio no han roto la memoria: si la pregunta 1 vuelve a citar la excepción Oro de C0018, algo está recuperando de Knowledge lo que debería leerse de la tabla.
+- Comprueba que los cambios de este laboratorio no han roto la memoria: si la pregunta 1 vuelve a citar la excepción Oro de C0018, algo está recuperando de Knowledge lo que debería leerse de la memoria del servidor.
 
 ### 5) Interpretar resultados y cerrar 'lista de acciones'
 
@@ -112,7 +112,7 @@ Completa esta mini-matriz de cierre (ejemplo):
 | No cita fuentes en documental | Evaluación documental / Transcript | Instrucciones insuficientes o nodo generativo sin prompt modification | Añadir prompt modification / reforzar instrucciones |
 | Usa política obsoleta (FS-KB-02) | Pregunta conflicto | Falta regla de versionado o demasiadas fuentes | Instrucciones: priorizar VIGENTE; retirar obsoleta en prod |
 | No llama a Tool en pregunta métrica | Evaluación métrica / Tool use fail | Topic no se dispara o tool mal descrita | Mejorar la descripción del topic y la del tool; revisar variables obligatorias |
-| Responde un compromiso anulado o de otro cliente | Evaluación de memoria / Resources used | Busca en Knowledge en vez de leer la tabla, o no ordena por fecha | Retirar transcripciones de Knowledge; reforzar la descripción de DV_ListInteractions y el orden `desc` |
+| Responde un compromiso anulado o de otro cliente | Evaluación de memoria / Resources used | Busca en Knowledge en vez de llamar a `historial_cliente`, o ignora el campo `vigente` | Retirar transcripciones de Knowledge; reforzar las reglas de memoria de las instrucciones |
 
 ### 6) Checklist de gobierno (antes de pensar en producción)
 
@@ -122,11 +122,11 @@ Completa esta mini-matriz de cierre (ejemplo):
 
 - ✅ Créditos: el agente sigue en el harness estándar y sin publicar. La facturación empieza al publicar, así que esa decisión la toma quien gestiona la capacidad del entorno.
 
-- ✅ Conexiones/Tools: revisa credenciales y permisos. Evita exponer conexiones innecesarias.
+- ✅ Conexiones/Tools: revisa credenciales y permisos. Evita exponer conexiones innecesarias. La clave del servidor de datos es personal: no la compartas ni la dejes en las instrucciones.
 
 - ✅ Versionado: define un proceso simple (quién actualiza, cómo se retira obsoleto, cómo se comunica).
 
-- ✅ Memoria (si hiciste el LAB 5b): la tabla tiene dueño (Atención al cliente), solo hay herramientas de leer y añadir, no guarda datos de pago ni contacto, y está definido el plazo de retención.
+- ✅ Memoria (si hiciste el LAB 5b): la memoria tiene dueño (Atención al cliente), solo hay herramientas de leer y añadir, no guarda datos de pago ni contacto, y está definido el plazo de retención. Fíjate en que el servidor aplica estas reglas por sí mismo: no dependen de que el agente se porte bien.
 
 - ✅ Lo aprendido no se convierte en regla sola: cualquier cambio de política que sugiera la memoria pasa por el dueño del documento.
 

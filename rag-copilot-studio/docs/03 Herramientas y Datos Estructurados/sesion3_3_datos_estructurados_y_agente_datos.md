@@ -11,7 +11,7 @@
 Al finalizar este bloque, el participante podrá:
 
 1. Explicar la diferencia entre **conocimiento no estructurado** (RAG) y **datos estructurados** (tablas/registros).
-2. Entender por qué Dataverse se usa como repositorio de datos y cómo se integra desde Copilot Studio.
+2. Entender las formas de llevar datos estructurados a un agente de Copilot Studio: conectores, flujos y servidores MCP.
 3. Reconocer el patrón “**agente de datos**” y su separación de responsabilidades.
 4. Aplicar criterios de decisión (visión general) para escoger entre:
     - RAG documental,
@@ -59,7 +59,7 @@ Al finalizar este bloque, el participante podrá:
 
 **Cómo se usa en un agente**
 
-- una consulta (Dataverse/SQL/API) devuelve datos exactos,
+- una consulta (SQL/API/servidor MCP) devuelve datos exactos,
 - el LLM **no inventa**; solo interpreta y presenta.
 
 **Qué preguntas resuelve bien**
@@ -76,34 +76,27 @@ Al finalizar este bloque, el participante podrá:
 
 ---
 
-## 3) Dataverse como fuente estructurada (visión general)
+## 3) Cómo llega el dato estructurado al agente (visión general)
 
-### 3.1 Qué aporta Dataverse en un entorno corporativo
-- Modelo de datos con tablas, relaciones y roles.
-- Gobernanza y seguridad del entorno Power Platform.
-- Integración natural con Power Apps / Power Automate / Dynamics 365.
+### 3.1 Dónde están los datos
+En una empresa, los datos estructurados viven en sus sistemas: ERP, CRM, bases de datos operacionales, el almacén de datos. El agente **no los copia**: los consulta en el momento a través de una herramienta.
 
-### 3.2 Formas habituales de integrar Dataverse con Copilot Studio (visión general)
+### 3.2 Formas habituales de conectarlos con Copilot Studio
 
-> Dependiendo del caso, Dataverse puede usarse como:
->
-> 1. **conocimiento** (RAG sobre datos indexados/buscables) o  
-> 2. **fuente estructurada** (consulta de filas/registro).
+#### A) Conector como herramienta
+- Copilot Studio ofrece conectores ya hechos para muchos sistemas (SQL Server, Salesforce, ServiceNow…).
+- Útil cuando el conector existe y la consulta es sencilla.
 
-#### A) Dataverse como conocimiento “tipo RAG”
-- El agente puede usar datos como “enterprise knowledge” bajo ciertas capacidades del producto.
-- Útil para: respuestas tipo “insights” y explicaciones a partir de información de negocio.
+#### B) Flujo del agente (agent flow)
+- Un flujo consulta el sistema, filtra y devuelve un JSON compacto.
+- Útil cuando hay que encadenar pasos o aplicar reglas antes de responder.
 
-**Cuándo NO usarlo**  
+#### C) Servidor MCP
+- Un servidor publica herramientas con nombre, descripción y parámetros; el agente las descubre al conectarse.
+- El cálculo y las reglas viven en el servidor, no en el agente.
+- Es lo que usas en los laboratorios: el **servidor de datos de FraSoHome** (LAB 4) devuelve ventas, devoluciones, stock y la memoria de atención, cada cifra con su fórmula, su fuente y su consulta.
 
-- cuando necesitas exactitud de campo en tiempo real y/o filtros complejos.
-
-#### B) Dataverse como fuente estructurada mediante herramientas
-- Usar:
-    - **conector de Dataverse** como herramienta, o
-    - **agent flow** (Power Automate) que consulta Dataverse y devuelve un JSON compacto.
-
-**Ventajas**
+**Ventajas comunes**
 
 - Controlas exactamente qué campos devuelves.
 - Puedes aplicar reglas, filtros, paginación y seguridad.
@@ -177,7 +170,7 @@ flowchart LR
   U[Usuario] --> CA[Agente conversacional]
   CA -->|si es documental| RAG[RAG: recuperación + citaciones]
   CA -->|si es datos| DA[Agente de datos / Tools]
-  DA --> SYS[(Dataverse/SQL/APIs)]
+  DA --> SYS[(ERP/CRM/SQL/APIs)]
   SYS --> DA --> CA
   CA --> OUT[Respuesta final]
 ```
@@ -241,9 +234,6 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors
 Copilot Studio — Añadir herramientas a agentes (tipos: connectors, flows, prompts):
 https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
 
-Dataverse MCP con Copilot Studio (interacción NL con datos; introducción):
-https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-copilot-studio
-
-Power Platform release plan — Dataverse como enterprise knowledge en Copilot Studio (contexto):
-https://learn.microsoft.com/en-us/power-platform/release-plan/2025wave1/data-platform/add-dataverse-as-enterprise-knowledge-copilot-studio
+Copilot Studio — Conectar un servidor MCP existente:
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
 ```

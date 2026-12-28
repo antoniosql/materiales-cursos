@@ -30,7 +30,7 @@ Al finalizar este bloque, el participante será capaz de:
     - Limitación operativa: no tiene acceso nativo a documentación interna a menos que se le provea contexto (RAG) o herramientas.
 
 - **Conocimiento (Knowledge)**  
-    - Son **fuentes controladas**: políticas internas, procedimientos, manuales, SharePoint, Dataverse, webs corporativas, etc.
+    - Son **fuentes controladas**: políticas internas, procedimientos, manuales, SharePoint, bases de datos, webs corporativas, etc.
     - Aporta: exactitud, trazabilidad, actualización y gobierno (versiones, permisos, auditoría).
 
 **Beneficios empresariales de la separación**

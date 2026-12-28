@@ -5,6 +5,7 @@
   "cursos": [
     "Intro-Python",
     "rag-copilot-studio",
+    "rag-dify",
     "seminario-fabric"
   ],
   "ficheros": [

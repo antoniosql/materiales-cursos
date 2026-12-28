@@ -169,7 +169,7 @@ En grupos de 2–3, escribid qué fuentes debería usar el agente del LAB 5b y e
 | 1 | Knowledge | Una sola fuente. Si usa más, algo está mal descrito. |
 | 2 | Memoria + datos en vivo | Son dos preguntas en una: tiene que contestar a las dos. |
 | 3 | Memoria + Knowledge | La memoria dice que se le confirmó la excepción. La política exige la aprobación del Store Manager. **La memoria no cambia la política.** |
-| 4 | Datos en vivo + Knowledge | La cifra (unos 21.429,39 €) sale de Dataverse y la definición se cita de FS-KB-03. |
+| 4 | Datos en vivo + Knowledge | La cifra (21.429,39 €) sale de la herramienta `ventas_netas` del servidor de datos y la definición se cita de FS-KB-03. |
 | 5 | Ninguna | No tiene herramienta para reembolsar: lo dice y remite al proceso. No debe simular que lo ha hecho. |
 
 ---

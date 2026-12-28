@@ -12,7 +12,7 @@ Al finalizar este bloque, la persona participante podrá:
 
 1. Identificar señales de que un caso de uso requiere **datos dinámicos** o **transaccionales** y, por tanto, RAG es insuficiente.
 2. Distinguir entre preguntas de **conocimiento** (documental) y preguntas de **estado** (sistemas vivos).
-3. Reconocer cuándo una consulta es **altamente estructurada** y conviene un acceso a datos (SQL/Dataverse/API) en lugar de RAG.
+3. Reconocer cuándo una consulta es **altamente estructurada** y conviene un acceso a datos (SQL/API/servidor MCP) en lugar de RAG.
 4. Diseñar una decisión rápida “RAG vs Tool vs Data” con criterios de precisión, latencia, seguridad y coste.
 
 ---
@@ -91,7 +91,7 @@ Si intentas simular la transacción con texto:
 #### Ejemplo
 Usuario: “Crea una solicitud de vacaciones del 10 al 14 de marzo.”  
 
-- **Tool**: crear solicitud en HRIS / Dataverse  
+- **Tool**: crear solicitud en el HRIS  
 - **LLM**: resume, confirma, advierte políticas (y cita) + devuelve ID.
 
 ---
@@ -115,7 +115,7 @@ Usuario: “Crea una solicitud de vacaciones del 10 al 14 de marzo.”
 
 ### 5.3 Patrón recomendado
 - **Data‑first** con una herramienta que haga la consulta:
-    - Dataverse “Search rows/List rows” (con límites),
+    - una herramienta MCP que ya devuelve la cifra calculada (como el servidor de datos de los laboratorios),
     - SQL / API,
     - servicio analítico.
 

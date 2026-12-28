@@ -113,7 +113,7 @@ Algunos entornos permiten “prompt tools”:
 
 - MCP es un protocolo estándar para que un agente use las herramientas y los recursos que publica un servidor.
 - El agente se conecta al servidor y ve sus herramientas con su nombre y su descripción, sin que tengas que definirlas una a una.
-- Ejemplo: el servidor MCP de Dataverse (ver las referencias de la sesión 3.3).
+- Ejemplo: el servidor de datos de FraSoHome que usas en los LAB 4, 5 y 5b.
 
 **Ventaja**: una sola conexión da acceso a varias herramientas mantenidas por el proveedor.  
 **Riesgo**: puede exponer más capacidades de las que necesitas. Activa solo las herramientas del caso de uso y revisa cuáles escriben datos.

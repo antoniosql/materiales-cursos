@@ -1,0 +1,4 @@
+# Versiones probadas con Copilot Studio (MCP Streamable HTTP). mcp 2.x cambia la API: no actualizar sin probar.
+mcp==1.30.0
+uvicorn==0.58.0
+azure-data-tables==12.7.0
